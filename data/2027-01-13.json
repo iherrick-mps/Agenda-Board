@@ -1,0 +1,37 @@
+{
+  "schedule": "shortened",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the OR page today.",
+      "smartGoal": "By the end of class, I can fill in an OR truth table and say how it is different from AND.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (3 min)",
+        "Mini-lesson: OR is true if either one is true (6 min)",
+        "You do: your OR table + 2 OR rules (10 min)",
+        "Exit Ticket: AND or OR? (6 min)"
+      ],
+      "connections": "Yesterday you filled in AND. Today you fill in OR. Tomorrow you sort real rules into AND and OR."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the OR page today.",
+      "smartGoal": "By the end of class, I can fill in an OR truth table and say how it is different from AND.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (3 min)",
+        "Mini-lesson: OR is true if either one is true (6 min)",
+        "You do: your OR table + 2 OR rules (10 min)",
+        "Exit Ticket: AND or OR? (6 min)"
+      ],
+      "connections": "Yesterday you filled in AND. Today you fill in OR. Tomorrow you sort real rules into AND and OR."
+    }
+  }
+}

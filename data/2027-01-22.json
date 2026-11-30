@@ -1,0 +1,41 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 4: match each gate symbol to its table. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I can draw the 6 gate symbols, match each one to its table, and my Logic Gates worksheet is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: the shape tells you the rule (7 min)",
+        "You do: match symbols to tables (13 min)",
+        "Partner check: one symbol each (5 min)",
+        "Final check + turn in (10 min)",
+        "Spoken share-out: the gate I'd give a robot (5 min)"
+      ],
+      "connections": "This week you combined gates and met XOR and NAND. Today you turn in once. Next week you design a rule for your own robot."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 4: match each gate symbol to its table. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I can draw the 6 gate symbols, match each one to its table, and my Logic Gates worksheet is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: the shape tells you the rule (7 min)",
+        "You do: match symbols to tables (13 min)",
+        "Partner check: one symbol each (5 min)",
+        "Final check + turn in (10 min)",
+        "Spoken share-out: the gate I'd give a robot (5 min)"
+      ],
+      "connections": "This week you combined gates and met XOR and NAND. Today you turn in once. Next week you design a rule for your own robot."
+    }
+  }
+}

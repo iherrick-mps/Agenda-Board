@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Finish every page, check one row with a partner, then turn in once at the end of class.",
+      "smartGoal": "By the end of class, my Truth Table Basics doc has NOT, AND and OR tables and 3 rule tables, and it is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Finish your tables (15 min)",
+        "Partner check: trade docs and test one row (10 min)",
+        "Final check + turn in (10 min)",
+        "Spoken share-out: one rule from real life (5 min)"
+      ],
+      "connections": "This week you built NOT, AND and OR tables. Today you turn in once. Next week you combine them and meet the logic gates."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Finish every page, check one row with a partner, then turn in once at the end of class.",
+      "smartGoal": "By the end of class, my Truth Table Basics doc has NOT, AND and OR tables and 3 rule tables, and it is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Finish your tables (15 min)",
+        "Partner check: trade docs and test one row (10 min)",
+        "Final check + turn in (10 min)",
+        "Spoken share-out: one rule from real life (5 min)"
+      ],
+      "connections": "This week you built NOT, AND and OR tables. Today you turn in once. Next week you combine them and meet the logic gates."
+    }
+  }
+}

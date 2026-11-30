@@ -1,0 +1,35 @@
+{
+  "schedule": "shortened",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Join Google Classroom, open Class Links, then join our TinkerCAD class with the link in Google Classroom.",
+      "smartGoal": "By the end of class, I am in Google Classroom and our TinkerCAD class, and I can find Class Links.",
+      "contentStandard": "CA CS Standards 6-8.IC.20 — Keep login credentials and personal information private when using networked devices and online tools.",
+      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "agenda": [
+        "Review the expectations + today's goal (3 min)",
+        "We do: join Google Classroom + open Class Links (8 min)",
+        "We do: join our TinkerCAD class with the class link (13 min)",
+        "Exit Ticket: one link you'll use and why (6 min)"
+      ],
+      "connections": "Yesterday you learned the routines. Today you sign in to everything. Tomorrow you find out what makes a robot a robot."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Join Google Classroom, open Class Links, then join our TinkerCAD class with the link in Google Classroom.",
+      "smartGoal": "By the end of class, I am in Google Classroom and our TinkerCAD class, and I can find Class Links.",
+      "contentStandard": "CA CS Standards 6-8.IC.20 — Keep login credentials and personal information private when using networked devices and online tools.",
+      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "agenda": [
+        "Review the expectations + today's goal (3 min)",
+        "We do: join Google Classroom + open Class Links (8 min)",
+        "We do: join our TinkerCAD class with the class link (13 min)",
+        "Exit Ticket: one link you'll use and why (6 min)"
+      ],
+      "connections": "Yesterday you learned the routines. Today you sign in to everything. Tomorrow you find out what makes a robot a robot."
+    }
+  }
+}

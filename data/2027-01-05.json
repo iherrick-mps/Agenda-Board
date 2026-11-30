@@ -1,0 +1,41 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Find your seat, then open Google Classroom if you're already in it. Today is about how this class works.",
+      "smartGoal": "By the end of class, I can name 3 routines in this class (help queue, transition timer, clean-up) and why each one helps.",
+      "contentStandard": "CA CS Standards 6-8.IC.22 — Collaborate with many contributors when creating a computational artifact.",
+      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "agenda": [
+        "Welcome + find your seat (5 min)",
+        "Wayground: classroom expectations (10 min)",
+        "How this class works: the board, help queue, timer, game time (10 min)",
+        "We do: practice a transition with the timer (5 min)",
+        "This semester: logic, circuits, code, then real Arduinos (7 min)",
+        "Getting to know you survey (5 min)",
+        "Exit Ticket: which routine helps you most, and why? (8 min)"
+      ],
+      "connections": "Welcome to Robotics! Today you learn how this class runs. Tomorrow you sign in to Google Classroom and our TinkerCAD class."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Find your seat, then open Google Classroom if you're already in it. Today is about how this class works.",
+      "smartGoal": "By the end of class, I can name 3 routines in this class (help queue, transition timer, clean-up) and why each one helps.",
+      "contentStandard": "CA CS Standards 6-8.IC.22 — Collaborate with many contributors when creating a computational artifact.",
+      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "agenda": [
+        "Welcome + find your seat (5 min)",
+        "Wayground: classroom expectations (10 min)",
+        "How this class works: the board, help queue, timer, game time (10 min)",
+        "We do: practice a transition with the timer (5 min)",
+        "This semester: logic, circuits, code, then real Arduinos (7 min)",
+        "Getting to know you survey (5 min)",
+        "Exit Ticket: which routine helps you most, and why? (8 min)"
+      ],
+      "connections": "Welcome to Robotics! Today you learn how this class runs. Tomorrow you sign in to Google Classroom and our TinkerCAD class."
+    }
+  }
+}

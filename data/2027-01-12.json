@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the AND page today.",
+      "smartGoal": "By the end of class, I can fill in an AND truth table and explain why AND is true only when both inputs are true.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: AND has 4 rows (8 min)",
+        "We do: the two-key box: does it open? (7 min)",
+        "You do: your AND table + 3 AND rules (17 min)",
+        "Exit Ticket: when is AND true? (8 min)"
+      ],
+      "connections": "Yesterday NOT flipped one input. Today AND needs two. Tomorrow OR needs just one of them."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the AND page today.",
+      "smartGoal": "By the end of class, I can fill in an AND truth table and explain why AND is true only when both inputs are true.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: AND has 4 rows (8 min)",
+        "We do: the two-key box: does it open? (7 min)",
+        "You do: your AND table + 3 AND rules (17 min)",
+        "Exit Ticket: when is AND true? (8 min)"
+      ],
+      "connections": "Yesterday NOT flipped one input. Today AND needs two. Tomorrow OR needs just one of them."
+    }
+  }
+}

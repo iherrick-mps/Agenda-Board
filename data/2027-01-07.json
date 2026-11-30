@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Sense, Think, Act. Do Part 1 today: sort each robot's parts into sense, think and act.",
+      "smartGoal": "By the end of class, I can sort a robot's parts into sense, think and act.",
+      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: every robot senses, thinks and acts (8 min)",
+        "We do: a robot vacuum, sorted together (7 min)",
+        "You do: sort 3 robots on your sheet (17 min)",
+        "Exit Ticket: sense, think or act? (8 min)"
+      ],
+      "connections": "Yesterday you signed in. Today you learn what every robot does. Tomorrow you look closer at how a robot thinks."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Sense, Think, Act. Do Part 1 today: sort each robot's parts into sense, think and act.",
+      "smartGoal": "By the end of class, I can sort a robot's parts into sense, think and act.",
+      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: every robot senses, thinks and acts (8 min)",
+        "We do: a robot vacuum, sorted together (7 min)",
+        "You do: sort 3 robots on your sheet (17 min)",
+        "Exit Ticket: sense, think or act? (8 min)"
+      ],
+      "connections": "Yesterday you signed in. Today you learn what every robot does. Tomorrow you look closer at how a robot thinks."
+    }
+  }
+}

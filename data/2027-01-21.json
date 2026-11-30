@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 3 today: XOR and NAND.",
+      "smartGoal": "By the end of class, I can fill in XOR and NAND tables and give a real example of each.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: XOR (one or the other, not both) and NAND (NOT AND) (8 min)",
+        "We do: the hallway light with two switches is XOR (7 min)",
+        "You do: XOR and NAND tables + one example each (17 min)",
+        "Exit Ticket: XOR or OR? (8 min)"
+      ],
+      "connections": "Yesterday you used 3 inputs. Today you meet two new gates. Tomorrow you draw every gate and turn in once."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 3 today: XOR and NAND.",
+      "smartGoal": "By the end of class, I can fill in XOR and NAND tables and give a real example of each.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: XOR (one or the other, not both) and NAND (NOT AND) (8 min)",
+        "We do: the hallway light with two switches is XOR (7 min)",
+        "You do: XOR and NAND tables + one example each (17 min)",
+        "Exit Ticket: XOR or OR? (8 min)"
+      ],
+      "connections": "Yesterday you used 3 inputs. Today you meet two new gates. Tomorrow you draw every gate and turn in once."
+    }
+  }
+}

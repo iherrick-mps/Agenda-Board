@@ -1,0 +1,41 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Sense, Think, Act. Do Part 2: write 3 yes/no questions a robot asks. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I can write 3 yes/no questions a robot asks, and my Sense, Think, Act sheet is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.10 — Use flowcharts and/or pseudocode to design solutions to complex problems.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: a robot thinks in yes/no questions: true or false (7 min)",
+        "Game: true or false? Stand up or sit down (8 min)",
+        "You do: 3 yes/no questions on your sheet (12 min)",
+        "Final check + turn in (8 min)",
+        "Spoken share-out: my best robot question (5 min)"
+      ],
+      "connections": "This week you learned how a robot senses, thinks and acts. Today you turn in once. Next week you write a robot's yes/no thinking as truth tables."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Sense, Think, Act sheet (3 robots: what each one senses, decides and does, plus 3 yes/no questions a robot asks). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Sense, Think, Act. Do Part 2: write 3 yes/no questions a robot asks. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I can write 3 yes/no questions a robot asks, and my Sense, Think, Act sheet is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.10 — Use flowcharts and/or pseudocode to design solutions to complex problems.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: a robot thinks in yes/no questions: true or false (7 min)",
+        "Game: true or false? Stand up or sit down (8 min)",
+        "You do: 3 yes/no questions on your sheet (12 min)",
+        "Final check + turn in (8 min)",
+        "Spoken share-out: my best robot question (5 min)"
+      ],
+      "connections": "This week you learned how a robot senses, thinks and acts. Today you turn in once. Next week you write a robot's yes/no thinking as truth tables."
+    }
+  }
+}

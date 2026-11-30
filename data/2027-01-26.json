@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Do Part 2 today: your robot's state diagram.",
+      "smartGoal": "By the end of class, I can draw a state diagram for my robot with at least 3 states and the rule that switches each one.",
+      "contentStandard": "CA CS Standards 6-8.AP.10 — Use flowcharts and/or pseudocode to design solutions to complex problems.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: states and triggers (8 min)",
+        "We do: a robot vacuum's states: cleaning, turning, charging (8 min)",
+        "You do: your robot's state diagram (16 min)",
+        "Exit Ticket: one trigger and the state it changes (8 min)"
+      ],
+      "connections": "Yesterday you wrote your robot's rule. Today you map its states. Wednesday is a minimum day, so Thursday you show your rule three ways."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Do Part 2 today: your robot's state diagram.",
+      "smartGoal": "By the end of class, I can draw a state diagram for my robot with at least 3 states and the rule that switches each one.",
+      "contentStandard": "CA CS Standards 6-8.AP.10 — Use flowcharts and/or pseudocode to design solutions to complex problems.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: states and triggers (8 min)",
+        "We do: a robot vacuum's states: cleaning, turning, charging (8 min)",
+        "You do: your robot's state diagram (16 min)",
+        "Exit Ticket: one trigger and the state it changes (8 min)"
+      ],
+      "connections": "Yesterday you wrote your robot's rule. Today you map its states. Wednesday is a minimum day, so Thursday you show your rule three ways."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Do Part 3 today: your rule as an expression, a table and a gate diagram.",
+      "smartGoal": "By the end of class, I can show my robot rule as an expression, a table and a gate diagram that all match.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: three ways to show one rule (8 min)",
+        "We do: one rule three ways (7 min)",
+        "You do: your rule three ways (17 min)",
+        "Exit Ticket: do all three match? (8 min)"
+      ],
+      "connections": "Tuesday you mapped your robot's states. Today you show its rule three ways. Tomorrow you finish and turn in once."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Do Part 3 today: your rule as an expression, a table and a gate diagram.",
+      "smartGoal": "By the end of class, I can show my robot rule as an expression, a table and a gate diagram that all match.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: three ways to show one rule (8 min)",
+        "We do: one rule three ways (7 min)",
+        "You do: your rule three ways (17 min)",
+        "Exit Ticket: do all three match? (8 min)"
+      ],
+      "connections": "Tuesday you mapped your robot's states. Today you show its rule three ways. Tomorrow you finish and turn in once."
+    }
+  }
+}

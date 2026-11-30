@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Finish every part and the reflection, then turn in once at the end of class.",
+      "smartGoal": "By the end of class, my Design a Robot Rule doc is finished, with my reflection, and turned in once.",
+      "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Finish your rule, table and diagram (15 min)",
+        "Reflection: what I built, learned and will do next (10 min)",
+        "Final check + turn in (10 min)",
+        "Spoken share-out: my robot's rule (5 min)"
+      ],
+      "connections": "For four weeks you learned how robots think in true and false. Today you turn in once. Next week you build real circuits in TinkerCAD."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Finish every part and the reflection, then turn in once at the end of class.",
+      "smartGoal": "By the end of class, my Design a Robot Rule doc is finished, with my reflection, and turned in once.",
+      "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Finish your rule, table and diagram (15 min)",
+        "Reflection: what I built, learned and will do next (10 min)",
+        "Final check + turn in (10 min)",
+        "Spoken share-out: my robot's rule (5 min)"
+      ],
+      "connections": "For four weeks you learned how robots think in true and false. Today you turn in once. Next week you build real circuits in TinkerCAD."
+    }
+  }
+}

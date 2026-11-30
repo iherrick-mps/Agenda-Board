@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the NOT page today.",
+      "smartGoal": "By the end of class, I can say if a statement is true or false and flip it with NOT.",
+      "contentStandard": "CA CS Standards 6-8.AP.10 — Use flowcharts and/or pseudocode to design solutions to complex problems.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Wayground: classroom expectations (5 min)",
+        "Review answers + today's goal (5 min)",
+        "Mini-lesson: statements, true and false, NOT flips it (8 min)",
+        "We do: the NOT table with a light switch (7 min)",
+        "You do: 6 statements and their NOT + your NOT table (15 min)",
+        "Exit Ticket: if A is true, what is NOT A? (10 min)"
+      ],
+      "connections": "Last week a robot asked yes/no questions. Today you flip true and false with NOT. Tomorrow: AND."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the NOT page today.",
+      "smartGoal": "By the end of class, I can say if a statement is true or false and flip it with NOT.",
+      "contentStandard": "CA CS Standards 6-8.AP.10 — Use flowcharts and/or pseudocode to design solutions to complex problems.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Wayground: classroom expectations (5 min)",
+        "Review answers + today's goal (5 min)",
+        "Mini-lesson: statements, true and false, NOT flips it (8 min)",
+        "We do: the NOT table with a light switch (7 min)",
+        "You do: 6 statements and their NOT + your NOT table (15 min)",
+        "Exit Ticket: if A is true, what is NOT A? (10 min)"
+      ],
+      "connections": "Last week a robot asked yes/no questions. Today you flip true and false with NOT. Tomorrow: AND."
+    }
+  }
+}

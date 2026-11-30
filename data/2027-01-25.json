@@ -1,0 +1,41 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Do Part 1 today: pick your robot and write its rule.",
+      "smartGoal": "By the end of class, I can write one rule my robot follows as a truth table.",
+      "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Wayground: classroom expectations (5 min)",
+        "Review answers + today's goal (5 min)",
+        "Grade check: Infinite Campus + form (6 min)",
+        "Mini-lesson: a robot rule has inputs (sensors) and an output (action) (8 min)",
+        "We do: move forward if the path is clear AND the battery is OK (8 min)",
+        "You do: your own robot rule + its table (12 min)",
+        "Exit Ticket: your robot's inputs and output (6 min)"
+      ],
+      "connections": "Last week you learned every gate. This week you design a rule for your own robot. Tomorrow you map its states."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Design a Robot Rule doc (your 2-input robot rule, its truth table, its gate diagram, and what you built, learned and will do next). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Design a Robot Rule. Do Part 1 today: pick your robot and write its rule.",
+      "smartGoal": "By the end of class, I can write one rule my robot follows as a truth table.",
+      "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Wayground: classroom expectations (5 min)",
+        "Review answers + today's goal (5 min)",
+        "Grade check: Infinite Campus + form (6 min)",
+        "Mini-lesson: a robot rule has inputs (sensors) and an output (action) (8 min)",
+        "We do: move forward if the path is clear AND the battery is OK (8 min)",
+        "You do: your own robot rule + its table (12 min)",
+        "Exit Ticket: your robot's inputs and output (6 min)"
+      ],
+      "connections": "Last week you learned every gate. This week you design a rule for your own robot. Tomorrow you map its states."
+    }
+  }
+}

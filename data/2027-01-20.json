@@ -1,0 +1,37 @@
+{
+  "schedule": "shortened",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 2 today: a 3-input table.",
+      "smartGoal": "By the end of class, I can list all 8 rows of a 3-input truth table in order.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (3 min)",
+        "Mini-lesson: the 8-row pattern (6 min)",
+        "You do: a 3-input AND table (10 min)",
+        "Exit Ticket: how many rows for 3 inputs, and why? (6 min)"
+      ],
+      "connections": "Yesterday you combined two steps. Today you use 3 inputs. Tomorrow you meet XOR and NAND."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 2 today: a 3-input table.",
+      "smartGoal": "By the end of class, I can list all 8 rows of a 3-input truth table in order.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (3 min)",
+        "Mini-lesson: the 8-row pattern (6 min)",
+        "You do: a 3-input AND table (10 min)",
+        "Exit Ticket: how many rows for 3 inputs, and why? (6 min)"
+      ],
+      "connections": "Yesterday you combined two steps. Today you use 3 inputs. Tomorrow you meet XOR and NAND."
+    }
+  }
+}

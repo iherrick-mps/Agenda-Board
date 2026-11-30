@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the Real Rules page today.",
+      "smartGoal": "By the end of class, I can sort 8 real-world rules into AND or OR and write a truth table for one of them.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "We do: one rule out loud: AND or OR? (5 min)",
+        "You do in pairs: sort 8 rule cards (15 min)",
+        "You do: a truth table for your favorite rule (12 min)",
+        "Exit Ticket: your rule and its table (8 min)"
+      ],
+      "connections": "This week you learned NOT, AND and OR. Today you find them in real rules. Tomorrow you finish and turn in once."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Truth Table Basics doc (NOT, AND and OR tables, and 3 real-world rules written as tables). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Truth Table Basics. Do the Real Rules page today.",
+      "smartGoal": "By the end of class, I can sort 8 real-world rules into AND or OR and write a truth table for one of them.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "We do: one rule out loud: AND or OR? (5 min)",
+        "You do in pairs: sort 8 rule cards (15 min)",
+        "You do: a truth table for your favorite rule (12 min)",
+        "Exit Ticket: your rule and its table (8 min)"
+      ],
+      "connections": "This week you learned NOT, AND and OR. Today you find them in real rules. Tomorrow you finish and turn in once."
+    }
+  }
+}

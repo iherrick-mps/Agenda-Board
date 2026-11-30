@@ -1,0 +1,39 @@
+{
+  "schedule": "regular",
+  "periods": {
+    "6th Period": {
+      "grade": "7th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 1 today: two-step rules.",
+      "smartGoal": "By the end of class, I can fill in a truth table for a two-step rule like A AND NOT B.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: one column for each step (8 min)",
+        "We do: A AND NOT B (8 min)",
+        "You do: 2 two-step rules (16 min)",
+        "Exit Ticket: finish one row (8 min)"
+      ],
+      "connections": "Last week you learned NOT, AND and OR one at a time. Today you combine them. Tomorrow you add a third input."
+    },
+    "7th Period": {
+      "grade": "6th Grade",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates worksheet (the gate symbols, XOR and NAND tables, and one 3-input table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Do Part 1 today: two-step rules.",
+      "smartGoal": "By the end of class, I can fill in a truth table for a two-step rule like A AND NOT B.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "agenda": [
+        "Blooket quiz (5 min)",
+        "Review quiz answers + today's goal (5 min)",
+        "Mini-lesson: one column for each step (8 min)",
+        "We do: A AND NOT B (8 min)",
+        "You do: 2 two-step rules (16 min)",
+        "Exit Ticket: finish one row (8 min)"
+      ],
+      "connections": "Last week you learned NOT, AND and OR one at a time. Today you combine them. Tomorrow you add a third input."
+    }
+  }
+}
