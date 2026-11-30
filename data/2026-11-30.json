@@ -4,13 +4,13 @@
     "4th Period": {
       "grade": "8th Grade",
       "weeklyDeliverable": "Turned in Sunday night: your Virtual Robot Brain doc (TinkerCAD circuit link, your code, 3 answers) and your radar circuit working in the simulator. You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Servo handout in Google Classroom (it is attached to How Electricity Works). Build one servo and turn it with code, then fill out the exit ticket. Done early? Try Circuits 5: Two Servos.",
+      "workingNow": "Open today's exit ticket on Google Classroom: How does your servo know where to go? The Circuits 4: Servo handout is attached. Build Round 1, then Round 2, then answer with your circuit link. Done early? Pick a Future Engineer option.",
       "smartGoal": "By the end of class, my servo turns to the angles my code tells it, like a radar arm.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
-        "Blooket quiz (5 min)",
-        "Review quiz answers + today's goal (5 min)",
+        "Wayground: classroom expectations (5 min)",
+        "Review answers + today's goal (5 min)",
         "I do: one servo, one pin, write the angle (8 min)",
         "You do: build the servo circuit and move it (17 min)",
         "Share your circuit link (5 min)",
