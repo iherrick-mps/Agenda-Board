@@ -45,11 +45,14 @@ const VEX_SESSION_LABEL = 'VEX';   // renders as "VEX ends in ..."
                                   no progress; it just records the team's
                                   best and crowns whoever is highest.
 
-   `derivedFrom` is a points threshold on the High Score. A column with one
-   isn't stored or ticked by hand at all — it reads off that team's high
-   score, so the board can't end up saying a team can score 30 while its
-   best on record is 12. Only driver-run targets can work this way; the
-   autonomous column stays manual, since the high score isn't an auto score.
+   `derivedFrom` is a points threshold on a score column, and
+   `derivedFromStage` names which one (the driver High Score if left
+   out). A column with a threshold isn't stored or ticked by hand at all
+   — it reads off that team's score, so the board can't end up saying a
+   team can score 30 while its best on record is 12. The autonomous
+   target reads the Auto High Score the same way the driver targets read
+   the driver one; before there was a column to record an auto score, it
+   had to be ticked by hand.
 
    `note` is what has to be true to tick the column off, shown on hover over
    its header. Only columns whose bar is something other than "we did this"
@@ -75,13 +78,21 @@ const VEX_SCRUM_STAGES = [
     id: 'highScore',
     name: 'High Score',
     type: 'score',
-    note: "The team's best score so far. The highest score on the board wears the crown."
+    note: "The team's best driver score so far. The highest score on the board wears the crown."
+  },
+  {
+    id: 'autoHighScore',
+    name: 'Auto High Score',
+    type: 'score',
+    note: "The team's best autonomous score so far. The 30-point autonomous column ticks itself off this."
   },
   {
     id: 'auto30',
     name: 'Score 30 Autonomous Pts',
     type: 'binary',
-    note: 'Ticked off when the team can score 30 points in the autonomous period.'
+    derivedFrom: 30,
+    derivedFromStage: 'autoHighScore',
+    note: 'Ticks itself once the team\u2019s Auto High Score reaches 30. Not ticked by hand.'
   },
 ];
 
@@ -128,15 +139,31 @@ function vexStageThreshold(stage) {
   const t = typeof stage === 'object' && stage ? stage.derivedFrom : null;
   return typeof t === 'number' ? t : null;
 }
-/* What a column reads for one team: a derived column answers off the high
-   score, every other column answers with what was stored. */
+/* Which score column a derived column reads. Defaults to the driver high
+   score, which is what every derived column read when there was only one
+   score column to read. */
+function vexStageSource(stage) {
+  const src = typeof stage === 'object' && stage ? stage.derivedFromStage : null;
+  return typeof src === 'string' && src ? src : 'highScore';
+}
+
+/* What a column reads for one team: a derived column answers off its
+   source score, every other column answers with what was stored. */
 function vexStageValueFor(row, stage) {
   if (!row) return 0;
   const threshold = vexStageThreshold(stage);
   if (threshold !== null) {
-    return typeof row.highScore === 'number' && row.highScore >= threshold ? 2 : 0;
+    const v = vexRowScore(row, vexStageSource(stage));
+    return typeof v === 'number' && v >= threshold ? 2 : 0;
   }
   return row.stages[vexStageId(stage)] || 0;
+}
+
+// one row's value for a score column, or null if nothing is typed in yet
+function vexRowScore(row, stageId) {
+  if (!row || !row.scores) return null;
+  const v = row.scores[stageId];
+  return typeof v === 'number' ? v : null;
 }
 
 const VEX_SCRUM_KEY = 'agendaBoard.vexScrum';
@@ -536,8 +563,11 @@ function vexStageValue(v, type) {
    team or column that no longer exists is ignored rather than deleted, so
    putting a dropped column back brings its ticks back with it.
 
-   A row is { stages: { <columnId>: 0|1|2 }, highScore: number|null }. An
-   array is the pre-id shape and gets mapped through VEX_SCRUM_LEGACY_IDS. */
+   A row is { stages: { <columnId>: 0|1|2 },
+              scores: { <scoreColumnId>: number|null } }.
+   An array is the pre-id shape and gets mapped through
+   VEX_SCRUM_LEGACY_IDS; a bare `highScore` is the shape from when there
+   was only one score column, and becomes scores.highScore. */
 function vexLoadScrumState() {
   let saved = {};
   try {
@@ -549,7 +579,7 @@ function vexLoadScrumState() {
   VEX_TEAMS.forEach(t => {
     const prev = saved[t.name];
     const stages = {};
-    let highScore = null;
+    const scores = {};
 
     const typeOf = (id) => vexStageType(vexStageById(id) || '');
 
@@ -560,14 +590,27 @@ function vexLoadScrumState() {
     } else if (prev && typeof prev === 'object') {
       const src = prev.stages && typeof prev.stages === 'object' ? prev.stages : {};
       Object.keys(src).forEach(id => { stages[id] = vexStageValue(src[id], typeOf(id)); });
-      highScore = vexScoreValue(prev.highScore);
+
+      const savedScores = prev.scores && typeof prev.scores === 'object' ? prev.scores : {};
+      Object.keys(savedScores).forEach(id => { scores[id] = vexScoreValue(savedScores[id]); });
+      // the shape from when High Score was the only score column — read it
+      // only if the new shape hasn't already supplied that column, so a
+      // stale top-level value can't overwrite a newer one
+      if (scores.highScore === undefined || scores.highScore === null) {
+        const legacy = vexScoreValue(prev.highScore);
+        if (legacy !== null) scores.highScore = legacy;
+      }
     }
 
     // only the columns on the board today end up in the row
-    const row = { stages: {}, highScore };
+    const row = { stages: {}, scores: {} };
     VEX_SCRUM_STAGES.forEach(st => {
-      if (vexStageType(st) === 'score' || vexStageThreshold(st) !== null) return;
       const id = vexStageId(st);
+      if (vexStageType(st) === 'score') {
+        row.scores[id] = scores[id] === undefined ? null : scores[id];
+        return;
+      }
+      if (vexStageThreshold(st) !== null) return;   // derived — nothing to store
       row.stages[id] = stages[id] || 0;
     });
     state[t.name] = row;
@@ -601,19 +644,23 @@ function vexScrumPercent(row) {
   return Math.round((earned / stages.length) * 100);
 }
 
-/* Whoever is top of the High Score column, as a Set so a tie crowns every
-   team that reached it. A board with no scores yet crowns nobody — zero is
-   not a lead. */
+/* Whoever is top of the driver High Score column, as a Set so a tie
+   crowns every team that reached it. A board with no scores yet crowns
+   nobody — zero is not a lead.
+
+   Deliberately still the driver score alone, now that there are two:
+   one crown on the board means something, and two would just be two
+   stickers. */
 function vexHighScoreLeaders(state) {
   let best = 0;
   VEX_TEAMS.forEach(t => {
-    const v = state[t.name] && state[t.name].highScore;
+    const v = vexRowScore(state[t.name], 'highScore');
     if (typeof v === 'number' && v > best) best = v;
   });
   const leaders = new Set();
   if (best <= 0) return leaders;
   VEX_TEAMS.forEach(t => {
-    if (state[t.name] && state[t.name].highScore === best) leaders.add(t.name);
+    if (vexRowScore(state[t.name], 'highScore') === best) leaders.add(t.name);
   });
   return leaders;
 }
@@ -1032,7 +1079,8 @@ function initVexScrumBoard() {
         scoreInput.step = '1';
         scoreInput.className = 'vex-scrum-score-input';
         scoreInput.placeholder = '\u2014';
-        scoreInput.value = state[team.name].highScore === null ? '' : String(state[team.name].highScore);
+        const shown = vexRowScore(state[team.name], stageId);
+        scoreInput.value = shown === null ? '' : String(shown);
         scoreInput.dataset.team = team.name;
         scoreInput.dataset.score = stageId;
         scoreInput.setAttribute('aria-label', `${team.name} \u2014 ${vexStageName(stage)}`);
@@ -1107,15 +1155,21 @@ function initVexScrumBoard() {
     const cb = e.target;
     if (!(cb instanceof HTMLInputElement)) return;
 
-    // a typed high score — store it, echo back what was actually stored
-    // (blank for anything that isn't a score), then re-crown the board
+    /* A typed score — store it under the column it was typed into, echo
+       back what was actually stored (blank for anything that isn't a
+       score), then repaint. paintDerived redraws every derived column,
+       not just the ones reading this score, which costs nothing and
+       means neither side has to know which column feeds which. */
     if (cb.dataset.score) {
       const scoreTeam = cb.dataset.team;
+      const scoreId = cb.dataset.score;
       if (!scoreTeam || !state[scoreTeam]) return;
-      state[scoreTeam].highScore = vexScoreValue(cb.value.trim());
-      cb.value = state[scoreTeam].highScore === null ? '' : String(state[scoreTeam].highScore);
+      if (!state[scoreTeam].scores) state[scoreTeam].scores = {};
+      const stored = vexScoreValue(cb.value.trim());
+      state[scoreTeam].scores[scoreId] = stored;
+      cb.value = stored === null ? '' : String(stored);
       vexSaveScrumState(state);
-      paintDerived(scoreTeam);   // the driver-run columns read off this number
+      paintDerived(scoreTeam);   // the columns that tick off a score
       paintRow(scoreTeam);       // ...so the progress fill moves with it too
       paintCrowns();
       return;
