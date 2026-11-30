@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VEX Robotics Club — Robotics &amp; Coding</title>
-<link rel="stylesheet" href="styles.css?v=202611162337">
+<link rel="stylesheet" href="styles.css?v=202611302316">
 </head>
 <body class="board-page">
 
@@ -44,8 +44,12 @@
     <div class="vex-countdown-sub" id="vex-countdown-sub">Loading&hellip;</div>
   </div>
 
-  <div class="agenda-box box-banner box-work">
-    <div class="vex-work-text">You should be working on your robot!</div>
+  <!-- Mondays show this on its own; Saturdays alternate it with the
+       schedule box below (vex.js). The image carries its own "Starting
+       Positions" heading, so this bento has no label of its own. -->
+  <div class="agenda-box box-banner box-start" id="box-start">
+    <img class="vex-start-img" src="images/vex-starting-positions.png"
+         alt="VEX IQ field diagram showing where each robot and the bean bags start a match">
   </div>
 
   <div class="agenda-box box-banner box-schedule">
@@ -143,7 +147,7 @@
      wiped by it. -->
 <div class="vex-burst-layer" id="vex-burst-layer" aria-hidden="true"></div>
 
-<script src="script.js?v=202611162337"></script>
-<script src="vex.js?v=202611162337"></script>
+<script src="script.js?v=202611302316"></script>
+<script src="vex.js?v=202611302316"></script>
 </body>
 </html>

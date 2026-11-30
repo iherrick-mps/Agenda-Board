@@ -1158,17 +1158,47 @@ function initVexScrumBoard() {
   });
 }
 
-/* ---------- Saturday-only bell schedule ---------- */
+/* ---------- Saturday-only bell schedule ----------
+   The slot along the top of the board holds the starting-positions
+   diagram. On Mondays that is all it holds. On Saturdays the schedule
+   wants the same space, so the two take turns in it rather than one
+   losing out: .show-schedule on the grid picks which is up, and the
+   timer below flips it.
+
+   Monday never adds the class, so the diagram just stays put — no timer
+   runs, and nothing can leave the board showing an empty slot. */
+const VEX_SAT_ALTERNATE_MS = 20000; // 20s each — long enough to read a schedule
 
 async function initVexSaturdaySchedule() {
   const grid = document.getElementById('board-grid');
   const listEl = document.getElementById('vex-schedule-list');
   if (!grid) return;
 
+  let alternateTimer = null;
+
+  function startAlternating() {
+    if (alternateTimer) return;   // already running — don't stack timers
+    alternateTimer = setInterval(() => {
+      grid.classList.toggle('show-schedule');
+      // both boxes size their text to fit, and the one coming up was
+      // display:none a moment ago, so it has never been measured
+      requestAnimationFrame(() => requestAnimationFrame(fitAllBoxes));
+    }, VEX_SAT_ALTERNATE_MS);
+  }
+
+  function stopAlternating() {
+    if (alternateTimer) { clearInterval(alternateTimer); alternateTimer = null; }
+    // leave the slot on the diagram, which is the Monday state
+    grid.classList.remove('show-schedule');
+  }
+
   async function paint() {
     const pt = getPacificNow();
     const isSaturday = pt.weekdayName === 'Saturday';
     grid.classList.toggle('is-saturday', isSaturday);
+    // a board left open overnight has to pick the alternation up on
+    // Saturday morning and drop it again afterwards, without a reload
+    if (isSaturday) startAlternating(); else stopAlternating();
     if (!isSaturday || !listEl) return;
 
     const bells = await loadBells();

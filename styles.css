@@ -664,8 +664,7 @@ body.board-page {
 .board-grid.has-focus .box-name.is-focused,
 .board-grid.has-focus .box-nowplaying.is-focused,
 .board-grid.has-focus .box-queue.is-focused,
-.board-grid.has-focus .box-countdown.is-focused,
-.board-grid.has-focus .box-work.is-focused {
+.board-grid.has-focus .box-countdown.is-focused {
   animation-name: bento-pulse-dark;
 }
 
@@ -2211,13 +2210,15 @@ body.board-page {
 
 /* the work banner and Saturday schedule share one grid slot — only one
    is ever visible at a time, toggled by .is-saturday below */
-.vex-grid .box-work,
+.vex-grid .box-start,
 .vex-grid .box-schedule { grid-column: 16 / 39; grid-row: 1 / 5; }
-.box-work      { --box-color: var(--c-goal); }
+.box-start     { --box-color: var(--c-goal); }
 .box-schedule  { --box-color: var(--c-eld); display: none; }
 
-.board-grid.vex-grid.is-saturday .box-work     { display: none; }
-.board-grid.vex-grid.is-saturday .box-schedule { display: flex; }
+/* Saturdays alternate the two; Mondays never add .show-schedule, so the
+   starting positions simply stay up. */
+.board-grid.vex-grid.is-saturday.show-schedule .box-start    { display: none; }
+.board-grid.vex-grid.is-saturday.show-schedule .box-schedule { display: flex; }
 
 /* ---- Clock box on this page only. Same cell width as before, but the
    VEX board gives it a whole 4-row block with far less to say than the
@@ -2280,24 +2281,34 @@ body.board-page {
   letter-spacing: 0.03em;
 }
 
-/* ---- "Get to work" banner — solid accent card, no rainbow, just a
-   loud reminder along the top of the board ---- */
-.box-work {
-  background: var(--c-goal);
+/* ---- Starting positions — the field diagram, sized to fill its slot ----
+   White rather than the accent colour the "get to work" banner used: the
+   diagram has its own white background, and any other colour framed it
+   in a band. Padding is tight because this is read from across the room
+   — every pixel spent on margin comes off the field. */
+.box-start {
+  background: #fff;
   border: none;
-  color: #fff;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  padding: 0.5vh 0.5vw;
   container-type: size;
   box-shadow: 0 10px 28px rgba(22, 32, 43, 0.18);
 }
-.vex-work-text {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1rem, min(30cqh, 4.2cqw), 2.6rem);
-  line-height: 1.15;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.18);
+
+/* contain, not cover: this is a diagram, and cropping the field to fill
+   the box would cut off the very corners the starting positions sit in */
+.vex-start-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* the mobile stack gives the boxes a min-height but no definite height,
+   so the image needs a real one to have something to be contained by */
+@media (max-width: 760px) {
+  .vex-start-img { height: auto; max-height: 46vh; }
 }
 
 /* ---- Saturday schedule — standard tinted-white list box ---- */
@@ -2839,7 +2850,7 @@ body.board-page {
 .board-grid.vex-grid.game-mode-active .box-scrum,
 .board-grid.vex-grid.game-mode-active .box-faq,
 .board-grid.vex-grid.game-mode-active .box-schedule,
-.board-grid.vex-grid.game-mode-active .box-work {
+.board-grid.vex-grid.game-mode-active .box-start {
   display: none;
 }
 .vex-grid.game-mode-active .box-vex-nowplaying {
@@ -2869,7 +2880,7 @@ body.board-page {
 .board-grid.vex-grid.packup-mode-active .box-scrum,
 .board-grid.vex-grid.packup-mode-active .box-faq,
 .board-grid.vex-grid.packup-mode-active .box-schedule,
-.board-grid.vex-grid.packup-mode-active .box-work,
+.board-grid.vex-grid.packup-mode-active .box-start,
 .board-grid.vex-grid.packup-mode-active .box-vex-nowplaying,
 .board-grid.vex-grid.packup-mode-active .box-gamemode {
   display: none;
@@ -3716,9 +3727,8 @@ body.board-page {
   }
   /* container queries need a definite host height, which auto-height
      mobile stacking doesn't give them — same fix as gamemode-body below */
-  .box-countdown, .box-work, .vex-title-panel { container-type: normal; }
+  .box-countdown, .box-start, .vex-title-panel { container-type: normal; }
   .vex-countdown-number { font-size: 3rem; }
-  .vex-work-text { font-size: 1.8rem; }
   .vex-title-text { font-size: 1.3rem; }
   .box-scrum { min-height: 320px; }
 
