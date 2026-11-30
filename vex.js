@@ -1226,29 +1226,43 @@ async function initVexSaturdaySchedule() {
   setInterval(paint, 30 * 1000);
 }
 
-/* ---------- Auto Game Mode during the Saturday "Break" period ---------- */
+/* ---------- Auto Game Mode during the club's break ----------
+   Saturday's break is a real bell: the Saturday schedule in bells.json
+   has a period named "Break" and this reads it straight off. Monday
+   club has no bell schedule of its own — the school day's bells have
+   ended by 3pm — so its break is the fixed window below, and it has to
+   be written down somewhere. Here and in vex-sessions.json 'blocks',
+   which leaves the same quarter hour out of the build-time countdown:
+   a break is not build time, the same way Saturday's is not. Change one
+   and change the other. ---- */
+const VEX_MONDAY_BREAK = { start: '15:00', end: '15:15' };
 
 function initVexBreakAutoGameMode() {
   let activatedByAuto = false;
+
+  async function isBreakNow(pt) {
+    const nowMin = minutesSinceMidnight(pt);
+
+    if (pt.weekdayName === 'Monday') {
+      return nowMin >= hhmmToMinutes(VEX_MONDAY_BREAK.start)
+          && nowMin < hhmmToMinutes(VEX_MONDAY_BREAK.end);
+    }
+    if (pt.weekdayName !== 'Saturday') return false;
+
+    const scheduleKey = await resolveTodaysSchedule(pt);
+    const bells = await loadBells();
+    const scheduleData = bells[scheduleKey];
+    if (!scheduleData) return false;
+
+    const { current } = findCurrentAndNext(scheduleData.periods, nowMin);
+    return !!(current && current.name.trim().toLowerCase() === 'break');
+  }
 
   async function check() {
     const gm = window.__gameMode;
     if (!gm) return;
 
-    const pt = getPacificNow();
-    if (pt.weekdayName !== 'Saturday') {
-      if (activatedByAuto && gm.isActive()) { gm.turnOff(); activatedByAuto = false; }
-      return;
-    }
-
-    const scheduleKey = await resolveTodaysSchedule(pt);
-    const bells = await loadBells();
-    const scheduleData = bells[scheduleKey];
-    if (!scheduleData) return;
-
-    const nowMin = minutesSinceMidnight(pt);
-    const { current } = findCurrentAndNext(scheduleData.periods, nowMin);
-    const isBreak = !!(current && current.name.trim().toLowerCase() === 'break');
+    const isBreak = await isBreakNow(getPacificNow());
 
     if (isBreak && !gm.isActive()) {
       gm.turnOn();
