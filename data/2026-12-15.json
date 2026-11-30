@@ -3,33 +3,33 @@
   "periods": {
     "4th Period": {
       "grade": "8th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Choose your own adventure: pick any circuit you built this unit (radar, night-light, series and parallel, RGB) and make it better.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Work on the project you picked. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have made one real improvement to my project.",
+      "weeklyDeliverable": "Nothing graded this week! Circuit upgrade: pick any circuit you built this unit (radar, night-light, series and parallel, RGB, servo) and add one new part or behavior.",
+      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Duplicate the circuit you picked in TinkerCAD and work on your upgrade. There is nothing to turn in this week.",
+      "smartGoal": "By the end of class, my circuit has one new part or one new behavior that works in the simulator.",
       "contentStandard": "NGSS MS-ETS1-4 — Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
       "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: work on your goal (30 min)",
-        "Spoken share-out: one change (10 min)"
+        "You do: build your upgrade (30 min)",
+        "Spoken share-out: what I changed in the code or wiring (10 min)"
       ],
-      "connections": "Yesterday you picked a project and a goal. Today you work on it. Missing work? Today is a good day to catch up."
+      "connections": "Yesterday you picked a circuit and an upgrade. Today you build it. Missing work? Today is a good day to catch up."
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Choose your own adventure: pick anything you learned this semester (TinkerCAD designs, your bridge, your cam, your circuits) and make it better.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Work on the project you picked. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have made one real improvement to my project.",
+      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
+      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
+      "smartGoal": "By the end of class, my challenge circuit works in the simulation.",
       "contentStandard": "NGSS MS-ETS1-4 — Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
       "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: work on your goal (30 min)",
-        "Spoken share-out: one change (10 min)"
+        "You do: wire and test (30 min)",
+        "Spoken share-out: what fixed it (10 min)"
       ],
-      "connections": "Yesterday you picked a project and a goal. Today you work on it. Missing work? Today is a good day to catch up."
+      "connections": "Yesterday you picked a challenge. Today you get it working. Missing work? Today is a good day to catch up."
     },
     "7th Period": {
       "grade": "6th Grade",

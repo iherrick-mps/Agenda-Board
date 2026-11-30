@@ -3,9 +3,9 @@
   "periods": {
     "4th Period": {
       "grade": "8th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Choose your own adventure: pick any circuit you built this unit (radar, night-light, series and parallel, RGB) and make it better.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Work on the project you picked. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have picked a project from this semester and written one goal for making it better.",
+      "weeklyDeliverable": "Nothing graded this week! Circuit upgrade: pick any circuit you built this unit (radar, night-light, series and parallel, RGB, servo) and add one new part or behavior.",
+      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Duplicate the circuit you picked in TinkerCAD and work on your upgrade. There is nothing to turn in this week.",
+      "smartGoal": "By the end of class, I have picked one circuit from this unit and written one upgrade it will have by Thursday.",
       "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
       "eldStandard": "ELD.PI.6-8.3 — Offering and supporting opinions and negotiating with others in communicative exchanges.",
       "agenda": [
@@ -13,18 +13,18 @@
         "Review answers + today's goal (5 min)",
         "Grade check: Infinite Campus + form (6 min)",
         "This week: nothing graded (3 min)",
-        "Menu: pick your project (8 min)",
-        "Write one goal (6 min)",
-        "You do: start (12 min)",
-        "Spoken share-out: my goal (5 min)"
+        "Menu: pick your circuit and an upgrade (8 min)",
+        "Write one upgrade goal (6 min)",
+        "You do: duplicate your circuit and start (12 min)",
+        "Spoken share-out: my upgrade (5 min)"
       ],
-      "connections": "This semester you built a lot. This week you pick one circuit and make it better, with no grade. Today: pick and set a goal. Wednesday and Thursday you keep going, and Thursday you share."
+      "connections": "This unit you built Blink, Button, Dial, Servo, a radar, a night-light and an RGB LED. This week you pick one circuit and upgrade it, with no grade. Today: pick and set a goal. Tuesday and Wednesday you build, and Thursday you share."
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Choose your own adventure: pick anything you learned this semester (TinkerCAD designs, your bridge, your cam, your circuits) and make it better.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Work on the project you picked. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have picked a project from this semester and written one goal for making it better.",
+      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
+      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
+      "smartGoal": "By the end of class, I have picked a circuit challenge and wired its first part.",
       "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
       "eldStandard": "ELD.PI.6-8.3 — Offering and supporting opinions and negotiating with others in communicative exchanges.",
       "agenda": [
@@ -32,12 +32,11 @@
         "Review answers + today's goal (5 min)",
         "Grade check: Infinite Campus + form (6 min)",
         "This week: nothing graded (3 min)",
-        "Menu: pick your project (8 min)",
-        "Write one goal (6 min)",
-        "You do: start (12 min)",
-        "Spoken share-out: my goal (5 min)"
+        "Menu: pick your circuit challenge (6 min)",
+        "You do: start wiring (20 min)",
+        "Spoken share-out: my challenge (5 min)"
       ],
-      "connections": "This semester you built a lot. This week you pick one thing and make it better, with no grade. Today: pick and set a goal. Wednesday and Thursday you keep going, and Thursday you share."
+      "connections": "For two weeks you built circuits: an LED, then a switch. This week you pick a harder circuit and wire it, with no grade. Today: pick and start."
     },
     "7th Period": {
       "grade": "6th Grade",
