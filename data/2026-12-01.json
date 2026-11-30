@@ -20,35 +20,37 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled.",
-      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my battery, resistor, and LED circuit lights up in the simulation.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open TinkerCAD Circuits. Wire a battery, a resistor, an LED and a slide switch, then fill in your first truth table: switch off or on, light off or on.",
+      "smartGoal": "By the end of class, my LED turns on and off with a switch, and I can fill in a truth table for it.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "We do: battery, resistor, LED (23 min)",
-        "Start Simulation and check (7 min)",
-        "Exit Ticket: why the resistor? (10 min)"
+        "We do: battery, resistor, LED + a switch (15 min)",
+        "Mini-lesson: a truth table lists every input and what the light does: 0 = off, 1 = on (7 min)",
+        "You do: the truth table for your switch circuit (8 min)",
+        "Exit Ticket: if the light is ON when the switch is OFF, what would the table look like? (10 min)"
       ],
-      "connections": "Yesterday you learned what a circuit needs. Today you build one and light it up. Wednesday you test what happens when you break the loop."
+      "connections": "Yesterday you learned what a circuit needs. Today you wire it with a switch and write your first truth table. Tomorrow you build logic gates in logic.ly."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled. You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my battery, resistor, and LED circuit lights up in the simulation.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open TinkerCAD Circuits. Wire a battery, a resistor, an LED and a slide switch, then fill in your first truth table: switch off or on, light off or on.",
+      "smartGoal": "By the end of class, my LED turns on and off with a switch, and I can fill in a truth table for it.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "We do: battery, resistor, LED (23 min)",
-        "Start Simulation and check (7 min)",
-        "Exit Ticket: why the resistor? (10 min)"
+        "We do: battery, resistor, LED + a switch (15 min)",
+        "Mini-lesson: a truth table lists every input and what the light does: 0 = off, 1 = on (7 min)",
+        "You do: the truth table for your switch circuit (8 min)",
+        "Exit Ticket: if the light is ON when the switch is OFF, what would the table look like? (10 min)"
       ],
-      "connections": "Yesterday you learned what a circuit needs. Today you build one and light it up. Wednesday you test what happens when you break the loop."
+      "connections": "Yesterday you learned what a circuit needs. Today you wire it with a switch and write your first truth table. Tomorrow you build logic gates in logic.ly."
     }
   }
 }

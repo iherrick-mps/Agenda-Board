@@ -20,37 +20,37 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
-      "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, fill in the Answers tab, and turn in once at the end of class.",
-      "smartGoal": "By the end of class, my labeled switch circuit is in a screenshot and turned in once.",
+      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open the Google Classroom assignment called Two-Color Light. One button = red, both buttons = green. Fill in the truth table first, then build it, test every row, and turn in once.",
+      "smartGoal": "By the end of class, my light is red when one button is pressed and green when both are, and my Two-Color Light is turned in once.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "Screenshot with the LED on (13 min)",
-        "Fill in the Answers tab (12 min)",
-        "Gallery walk: 2 classmates (10 min)",
-        "Turn in on Google Classroom (5 min)"
+        "You do: the 3-column truth table: buttons, red, green (7 min)",
+        "Hint: red = XOR (74HC86), green = AND (74HC08) (3 min)",
+        "You do: build it and test all 4 rows (20 min)",
+        "Screenshot + final check + turn in (10 min)"
       ],
-      "connections": "This week you added a switch to your circuit. Today you turn in once. Next week is choose your own adventure: nothing graded."
+      "connections": "This week your gates became real chips. Today you combine two chips into a two-color light and turn in once. Next week is Circuit Challenges: nothing graded."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
-      "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, fill in the Answers tab, and turn in once at the end of class.",
-      "smartGoal": "By the end of class, my labeled switch circuit is in a screenshot and turned in once.",
+      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open the Google Classroom assignment called Two-Color Light. One button = red, both buttons = green. Fill in the truth table first, then build it, test every row, and turn in once.",
+      "smartGoal": "By the end of class, my light is red when one button is pressed and green when both are, and my Two-Color Light is turned in once.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "Screenshot with the LED on (13 min)",
-        "Fill in the Answers tab (12 min)",
-        "Gallery walk: 2 classmates (10 min)",
-        "Turn in on Google Classroom (5 min)"
+        "You do: the 3-column truth table: buttons, red, green (7 min)",
+        "Hint: red = XOR (74HC86), green = AND (74HC08) (3 min)",
+        "You do: build it and test all 4 rows (20 min)",
+        "Screenshot + final check + turn in (10 min)"
       ],
-      "connections": "This week you added a switch to your circuit. Today you turn in once. Next week is choose your own adventure: nothing graded."
+      "connections": "This week your gates became real chips. Today you combine two chips into a two-color light and turn in once. Next week is Circuit Challenges: nothing graded."
     }
   }
 }

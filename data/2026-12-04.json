@@ -20,37 +20,37 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled.",
-      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, fill in the Answers tab, and turn in once at the end of class.",
-      "smartGoal": "By the end of class, my labeled circuit is lit up in a screenshot and turned in once.",
-      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Fill in the table for the circuit on the board, then build NAND, NOR, XOR or XNOR from AND, OR and NOT in logic.ly. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I have filled in the truth table for the circuit on the board, built a harder gate from AND, OR and NOT, and turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "Screenshot while the simulation runs (13 min)",
-        "Fill in the Answers tab (12 min)",
-        "Gallery walk: 2 classmates (10 min)",
-        "Turn in on Google Classroom (5 min)"
+        "You do: the truth table for the circuit on the board (8 min)",
+        "Pick your gate: NAND, NOR, XOR or XNOR, and its target table (5 min)",
+        "You do: build it from AND, OR and NOT; test all 4 rows (17 min)",
+        "Screenshot + final check + turn in (10 min)"
       ],
-      "connections": "This week you built and labeled your first circuit. Today you turn in once. Next week you add a switch."
+      "connections": "This week you wired an LED and built AND, OR and NOT. Today you build a harder gate and turn in once. Next week the gates become real chips in TinkerCAD."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled. You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, fill in the Answers tab, and turn in once at the end of class.",
-      "smartGoal": "By the end of class, my labeled circuit is lit up in a screenshot and turned in once.",
-      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Fill in the table for the circuit on the board, then build NAND, NOR, XOR or XNOR from AND, OR and NOT in logic.ly. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I have filled in the truth table for the circuit on the board, built a harder gate from AND, OR and NOT, and turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "Screenshot while the simulation runs (13 min)",
-        "Fill in the Answers tab (12 min)",
-        "Gallery walk: 2 classmates (10 min)",
-        "Turn in on Google Classroom (5 min)"
+        "You do: the truth table for the circuit on the board (8 min)",
+        "Pick your gate: NAND, NOR, XOR or XNOR, and its target table (5 min)",
+        "You do: build it from AND, OR and NOT; test all 4 rows (17 min)",
+        "Screenshot + final check + turn in (10 min)"
       ],
-      "connections": "This week you built and labeled your first circuit. Today you turn in once. Next week you add a switch."
+      "connections": "This week you wired an LED and built AND, OR and NOT. Today you build a harder gate and turn in once. Next week the gates become real chips in TinkerCAD."
     }
   }
 }

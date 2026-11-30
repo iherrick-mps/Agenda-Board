@@ -20,35 +20,37 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
-      "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my switch turns my LED on and off in the simulation.",
+      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open your AND circuit, Duplicate it, and swap the 74HC08 for the 74HC32 OR chip. Test all 4 rows.",
+      "smartGoal": "By the end of class, my 74HC32 OR chip lights an LED when either button is pressed, and its table matches OR.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "We do: add a slide switch into the loop (20 min)",
-        "You do: test on and off (12 min)",
-        "Exit Ticket: where did the switch go? (8 min)"
+        "We do: Duplicate yesterday's circuit (5 min)",
+        "You do: swap in the 74HC32 and test all 4 rows (20 min)",
+        "Partner check: press every row on a partner's circuit (7 min)",
+        "Exit Ticket: AND vs OR on a chip (8 min)"
       ],
-      "connections": "Yesterday you learned how a switch works. Today you add one. Wednesday you label it, and Thursday you turn in."
+      "connections": "Yesterday you wired an AND chip. Today you swap in OR. Tomorrow you make NOT, even though there is no NOT chip."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
-      "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my switch turns my LED on and off in the simulation.",
+      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open your AND circuit, Duplicate it, and swap the 74HC08 for the 74HC32 OR chip. Test all 4 rows.",
+      "smartGoal": "By the end of class, my 74HC32 OR chip lights an LED when either button is pressed, and its table matches OR.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
+      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "We do: add a slide switch into the loop (20 min)",
-        "You do: test on and off (12 min)",
-        "Exit Ticket: where did the switch go? (8 min)"
+        "We do: Duplicate yesterday's circuit (5 min)",
+        "You do: swap in the 74HC32 and test all 4 rows (20 min)",
+        "Partner check: press every row on a partner's circuit (7 min)",
+        "Exit Ticket: AND vs OR on a chip (8 min)"
       ],
-      "connections": "Yesterday you learned how a switch works. Today you add one. Wednesday you label it, and Thursday you turn in."
+      "connections": "Yesterday you wired an AND chip. Today you swap in OR. Tomorrow you make NOT, even though there is no NOT chip."
     }
   }
 }

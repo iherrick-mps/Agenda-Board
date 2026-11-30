@@ -20,35 +20,37 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled.",
-      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, every part of my circuit is labeled.",
-      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open logic.ly/demo. Build OR and NOT, fill in both truth tables, then try one 2-input combo like A AND NOT B.",
+      "smartGoal": "By the end of class, I can fill in OR and NOT truth tables and read a 2-input circuit that uses AND, OR and NOT.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "We do: add labels (10 min)",
-        "You do: label battery, resistor, LED, wires (22 min)",
-        "Exit Ticket: name the parts (8 min)"
+        "Mini-lesson: OR (either one) and NOT (the opposite) (7 min)",
+        "You do: build OR, then NOT, and fill in both tables (15 min)",
+        "We do: A AND NOT B, one row at a time (8 min)",
+        "Exit Ticket: the table for the circuit on the board (10 min)"
       ],
-      "connections": "Yesterday you broke the loop and fixed it. Today you label every part. Tomorrow you screenshot it lit up and turn in."
+      "connections": "This week you built AND. Today you add OR and NOT. Tomorrow you build a harder gate out of these three and turn in once."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled. You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, every part of my circuit is labeled.",
-      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open logic.ly/demo. Build OR and NOT, fill in both truth tables, then try one 2-input combo like A AND NOT B.",
+      "smartGoal": "By the end of class, I can fill in OR and NOT truth tables and read a 2-input circuit that uses AND, OR and NOT.",
+      "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "We do: add labels (10 min)",
-        "You do: label battery, resistor, LED, wires (22 min)",
-        "Exit Ticket: name the parts (8 min)"
+        "Mini-lesson: OR (either one) and NOT (the opposite) (7 min)",
+        "You do: build OR, then NOT, and fill in both tables (15 min)",
+        "We do: A AND NOT B, one row at a time (8 min)",
+        "Exit Ticket: the table for the circuit on the board (10 min)"
       ],
-      "connections": "Yesterday you broke the loop and fixed it. Today you label every part. Tomorrow you screenshot it lit up and turn in."
+      "connections": "This week you built AND. Today you add OR and NOT. Tomorrow you build a harder gate out of these three and turn in once."
     }
   }
 }

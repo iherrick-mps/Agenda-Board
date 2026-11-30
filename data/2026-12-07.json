@@ -20,41 +20,37 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
-      "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, I can explain how a switch opens and closes a circuit.",
+      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open TinkerCAD Circuits. Put the 74HC08 AND chip on a breadboard, power it from 5 V, add two pushbuttons and an LED, and test all 4 rows of the AND table.",
+      "smartGoal": "By the end of class, my 74HC08 chip lights an LED only when both buttons are pressed.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Wayground: classroom expectations (5 min)",
         "Review answers + today's goal (5 min)",
         "Grade check: Infinite Campus + form (6 min)",
-        "This week (4 days) and the points (3 min)",
-        "Mini-lesson: open vs. closed (7 min)",
-        "Open last week's circuit (7 min)",
-        "Partner talk: where would a switch go? (10 min)",
-        "Exit Ticket: what does a switch do? (7 min)"
+        "Mini-lesson: a logic chip is 4 gates in one: the notch, pin 14 = power, pin 7 = ground (6 min)",
+        "We do: 5 V power, chip, two buttons, LED (18 min)",
+        "Exit Ticket: does your chip match the AND table? (10 min)"
       ],
-      "connections": "Last week you lit an LED. This week you control it with a switch. Today: open and closed circuits. Thursday is turn-in day (no class Friday)."
+      "connections": "Last week you built gates in logic.ly. This week they're real chips. Today: AND. Tomorrow you swap in OR."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
-      "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, I can explain how a switch opens and closes a circuit.",
+      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open TinkerCAD Circuits. Put the 74HC08 AND chip on a breadboard, power it from 5 V, add two pushbuttons and an LED, and test all 4 rows of the AND table.",
+      "smartGoal": "By the end of class, my 74HC08 chip lights an LED only when both buttons are pressed.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
-      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Wayground: classroom expectations (5 min)",
         "Review answers + today's goal (5 min)",
         "Grade check: Infinite Campus + form (6 min)",
-        "This week (4 days) and the points (3 min)",
-        "Mini-lesson: open vs. closed (7 min)",
-        "Open last week's circuit (7 min)",
-        "Partner talk: where would a switch go? (10 min)",
-        "Exit Ticket: what does a switch do? (7 min)"
+        "Mini-lesson: a logic chip is 4 gates in one: the notch, pin 14 = power, pin 7 = ground (6 min)",
+        "We do: 5 V power, chip, two buttons, LED (18 min)",
+        "Exit Ticket: does your chip match the AND table? (10 min)"
       ],
-      "connections": "Last week you lit an LED. This week you control it with a switch. Today: open and closed circuits. Thursday is turn-in day (no class Friday)."
+      "connections": "Last week you built gates in logic.ly. This week they're real chips. Today: AND. Tomorrow you swap in OR."
     }
   }
 }
