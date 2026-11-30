@@ -4,19 +4,20 @@
     "4th Period": {
       "grade": "8th Grade",
       "weeklyDeliverable": "Turned in Sunday night: your Virtual Robot Brain doc (TinkerCAD circuit link, your code, 3 answers) and your radar circuit working in the simulator. You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Google Classroom assignment called Circuits 5: Two Servos. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, two servos move from one sketch, like a radar arm.",
+      "workingNow": "Open the Servo handout in Google Classroom (it is attached to How Electricity Works). Build one servo and turn it with code, then fill out the exit ticket. Done early? Try Circuits 5: Two Servos.",
+      "smartGoal": "By the end of class, my servo turns to the angles my code tells it, like a radar arm.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "I do: two servos, two pins, one sketch (8 min)",
-        "You do: build the two-servo circuit (22 min)",
+        "I do: one servo, one pin, write the angle (8 min)",
+        "You do: build the servo circuit and move it (17 min)",
         "Share your circuit link (5 min)",
+        "Missing How Electricity Works? Finish and turn it in (5 min)",
         "Exit Ticket: how does each servo know where to go? (5 min)"
       ],
-      "connections": "Before break you moved one servo with a dial. Today you control two from one sketch. Tomorrow you add a sensor that reads the world. Friday you turn in your Virtual Robot Brain."
+      "connections": "Before break you built blink, button and dial. Today you make a servo move with code (two servos if you finish early). Tomorrow you add a sensor that reads the world. Friday you turn in your Virtual Robot Brain."
     },
     "6th Period": {
       "grade": "7th Grade",

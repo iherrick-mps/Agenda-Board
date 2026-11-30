@@ -16,7 +16,7 @@
         "Test at 3 distances and check the numbers (5 min)",
         "Exit Ticket: what does the sensor measure? (5 min)"
       ],
-      "connections": "Yesterday you moved two servos. Today you add an ultrasonic sensor that measures distance. Tomorrow a servo sweeps it, like a radar."
+      "connections": "Yesterday you moved a servo. Today you add an ultrasonic sensor that measures distance. Tomorrow a servo sweeps it, like a radar."
     },
     "6th Period": {
       "grade": "7th Grade",
