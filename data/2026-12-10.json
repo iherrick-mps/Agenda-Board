@@ -37,21 +37,20 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your LED and switch circuit, with the parts labeled.",
+      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
       "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, fill in the Answers tab, and turn in once at the end of class.",
-      "smartGoal": "By the end of class, my labeled circuit is in a screenshot and turned in once.",
+      "smartGoal": "By the end of class, my labeled switch circuit is in a screenshot and turned in once.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "Label all 4 parts (10 min)",
-        "Screenshot with the LED on (5 min)",
-        "Fill in the Answers page (10 min)",
-        "Gallery walk (10 min)",
+        "Screenshot with the LED on (13 min)",
+        "Fill in the Answers tab (12 min)",
+        "Gallery walk: 2 classmates (10 min)",
         "Turn in on Google Classroom (5 min)"
       ],
-      "connections": "This week you built a circuit with a switch. Today you turn in once. Next week is choose your own adventure: nothing graded."
+      "connections": "This week you added a switch to your circuit. Today you turn in once. Next week is choose your own adventure: nothing graded."
     }
   }
 }

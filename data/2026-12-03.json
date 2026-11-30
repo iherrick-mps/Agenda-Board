@@ -36,19 +36,19 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a short video of your group's 5-step chain reaction, with each energy transfer named.",
-      "workingNow": "Open the Google Classroom assignment called Chain Reaction. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, all 5 steps run in a row at least once.",
-      "contentStandard": "NGSS MS-PS3-5 — Construct, use, and present arguments to support the claim that when the kinetic energy of an object changes, energy is transferred to or from the object.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled. You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, follow them, then fill out the exit ticket when you are done.",
+      "smartGoal": "By the end of class, every part of my circuit is labeled.",
+      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: build steps 4-5 (20 min)",
-        "Full run test (10 min)",
-        "Exit Ticket: name all 5 transfers (10 min)"
+        "We do: add labels (10 min)",
+        "You do: label battery, resistor, LED, wires (22 min)",
+        "Exit Ticket: name the parts (8 min)"
       ],
-      "connections": "Yesterday you fixed your weakest step. Today you finish all 5. Tomorrow you record it and turn in."
+      "connections": "Yesterday you broke the loop and fixed it. Today you label every part. Tomorrow you screenshot it lit up and turn in."
     }
   }
 }

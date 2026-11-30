@@ -33,18 +33,18 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Choose your own adventure: pick anything you learned this semester (your bridge, cam toy, tensegrity, chain reaction, circuits) and make it better.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Work on the project you picked. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I can show one change I made and say why.",
+      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
+      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
+      "smartGoal": "By the end of class, I can show my circuit working and say what each part does.",
       "contentStandard": "NGSS MS-ETS1-4 — Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
       "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (3 min)",
-        "You do: keep going (17 min)",
+        "You do: finish or add one more part (17 min)",
         "Spoken share-out: partner (5 min)"
       ],
-      "connections": "Yesterday you made an improvement. Today you keep going. Tomorrow is the last class of the semester: share what you made."
+      "connections": "Yesterday your circuit worked. Today you finish it or add one more part. Tomorrow is the last class of the semester: share what you built."
     }
   }
 }

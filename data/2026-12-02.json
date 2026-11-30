@@ -35,19 +35,19 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a short video of your group's 5-step chain reaction, with each energy transfer named.",
-      "workingNow": "Open the Google Classroom assignment called Chain Reaction. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my group has tested steps 1 to 3 three times and fixed the weakest step.",
-      "contentStandard": "NGSS MS-ETS1-3 — Analyze data from tests to determine similarities and differences among several design solutions to identify the best characteristics of each.",
+      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled. You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, follow them, then fill out the exit ticket when you are done.",
+      "smartGoal": "By the end of class, I can predict what happens when one wire is removed, and test it.",
+      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.3 — Offering and supporting opinions and negotiating with others in communicative exchanges.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (3 min)",
-        "Run it 3 times, Recorder tallies (12 min)",
-        "Fix the weakest step (5 min)",
-        "Exit Ticket: which step fails most? (5 min)"
+        "Predict, remove a wire, test (12 min)",
+        "Put it back (5 min)",
+        "Exit Ticket: what happened and why? (5 min)"
       ],
-      "connections": "Yesterday you built steps 1 to 3. Today you test them three times. Tomorrow you add steps 4 and 5."
+      "connections": "Yesterday your LED lit up. Today you break the loop on purpose and see why it matters. Tomorrow you label every part."
     }
   }
 }

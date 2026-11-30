@@ -1,0 +1,310 @@
+{
+ "title": "Monday Teacher Plan",
+ "note": "First day back from Thanksgiving. Expectations Wayground for all three classes; grade check in 6th and 7th Period. 6th grade now follows 7th: electricity for the rest of the semester. Exit ticket is the only turn-in.",
+ "periods": {
+  "4th Period": {
+   "grade": "8th Grade",
+   "topic": "Circuits 4: Servo (one servo, angles from code)",
+   "goal": "By the end of class, my servo turns to the angles my code tells it, like a radar arm.",
+   "bloom": "Apply",
+   "exitTicket": "How does your servo know where to go? (1–2 sentences + circuit link)",
+   "prep": [
+    "Post 8th_Mon_Nov30_Circuits4_Servo as today's handout (the older Servo doc attached to How Electricity Works has a turn-in tab and Thursday's date)",
+    "Post the exit ticket question with its two sentence frames",
+    "Have a blank TinkerCAD circuit open for the I do",
+    "Know who is still missing How Electricity Works"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Wayground: classroom expectations",
+     "do": "Run the expectations Wayground. Students log in as they sit down.",
+     "why": "First day back from a week off: reset the routine before anything new (Maslow: predictability).",
+     "tips": [
+      "Monday is always the expectations Wayground, never a review quiz.",
+      "The board says Blooket for this period; no Blooket was built because it is Monday."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review answers + today's goal",
+     "do": "Re-teach the most-missed expectation, then read the goal aloud and have students say it to a neighbor.",
+     "why": "Students know the target before they start; partner talk gives ELs a rehearsal.",
+     "tips": [
+      "Come back to the goal mid-lesson and again before the exit ticket."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "I do: one servo, one pin, write the angle",
+     "do": "Build live: Arduino Uno R3 + Micro Servo. Power to 5V, Ground to GND, Signal to pin 9. Type the sketch, Start Simulation, show 0, 90, 180.",
+     "why": "Worked round before they try (gradual release). The servo is the first output that moves.",
+     "tips": [
+      "Say the key rule twice: the code decides the angle; arm.write sends it down the signal wire.",
+      "Change one number live (90 to 45) and ask them to predict first."
+     ]
+    },
+    {
+     "min": 17,
+     "title": "You do: build the servo circuit and move it",
+     "do": "Round 1: students follow steps 1–12 exactly. Round 2: they pick 4 angles and one pause over 2 seconds, predict out loud to a neighbor, then run it.",
+     "why": "Round 1 guarantees success; Round 2 is real experimentation with a stated success check (Bloom: Apply).",
+     "tips": [
+      "Most common: Servo.h typed with a lowercase s, or Signal on the wrong pin.",
+      "Code panel in Blocks: switch the dropdown to Text.",
+      "Do not give Round 2 angles. Ask: where will it go first?",
+      "Assign competence: name a student whose prediction matched exactly."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Copy your circuit link",
+     "do": "Share, copy link, keep it for the exit ticket.",
+     "why": "The link rides inside the exit ticket so there is one turn-in for the lesson.",
+     "tips": [
+      "If Share looks different, any link the Share window gives is fine."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Missing How Electricity Works? Finish and turn it in",
+     "do": "Students missing it finish and turn it in. Everyone else starts Future Engineer (Two Servos, smooth sweep, or dial control).",
+     "why": "Catch-up after the sick week without holding the class back.",
+     "tips": [
+      "This is a second turn-in today for those students only. Say it plainly: this is last week's work, the exit ticket is today's."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Exit Ticket: how does your servo know where to go?",
+     "do": "Recap the goal, then students answer on Google Classroom with a frame and paste their link.",
+     "why": "Explain in their own words (ELD: collaborative talk before writing).",
+     "tips": [
+      "Answer key: the code tells it. arm.write(angle) sends the angle through the signal wire on pin 9, and the servo turns to that angle.",
+      "Future Engineer link pasted too = 1 KB point."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students who missed Blink/Button/Dial getting lost at Create, then Circuit",
+    "Copying the Round 1 angles for Round 2",
+    "Wires on 3.3V instead of 5V"
+   ]
+  },
+  "6th Period": {
+   "grade": "7th Grade",
+   "topic": "TinkerCAD Circuits: what a circuit needs",
+   "goal": "By the end of class, I can explain what a circuit needs to light an LED: a power source, a closed loop, and a resistor.",
+   "bloom": "Remember / Understand",
+   "exitTicket": "What does a circuit need to light an LED?",
+   "prep": [
+    "Copies of 7th_Mon_Nov30_What_a_Circuit_Needs",
+    "Post the exit ticket question with its two frames",
+    "Have the class code ready for Google sign-in failures",
+    "Check that Create, then Circuit is open to student accounts"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Wayground: classroom expectations",
+     "do": "Run the expectations Wayground. Students log in as they sit down.",
+     "why": "First day back from a week off: reset the routine before anything new (Maslow: predictability).",
+     "tips": [
+      "Monday is always the expectations Wayground, never a review quiz."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review answers + today's goal",
+     "do": "Re-teach the most-missed expectation, then read the goal aloud and have students say it to a neighbor.",
+     "why": "Students know the target before they start; partner talk gives ELs a rehearsal.",
+     "tips": [
+      "Come back to the goal mid-lesson and again before the exit ticket."
+     ]
+    },
+    {
+     "min": 6,
+     "title": "Grade check: Infinite Campus + form",
+     "do": "Students open Infinite Campus, find their overall grade, and fill out the Weekly Grade Check-In form: https://docs.google.com/forms/d/e/1FAIpQLSc7aOcYeQCYbcaK7_ulLeXIof-YKjW72hPA15cpJvm6ED1nIw/viewform",
+     "why": "Three weeks left in the semester; students see what is missing while there is still time.",
+     "tips": [
+      "Keep grades private: screens toward themselves.",
+      "Below 70%: point to the regrade form and Tuesday tutoring 3:15–4:00. Missing work still earns full credit; exit tickets cannot be redone."
+     ]
+    },
+    {
+     "min": 3,
+     "title": "This week and the points",
+     "do": "Read the THIS WEEK box: light an LED, break the loop, label it, turn in once Friday. Turning in anything earns at least 70.",
+     "why": "The floor and the single turn-in are shown before any work starts (Maslow: safety).",
+     "tips": []
+    },
+    {
+     "min": 8,
+     "title": "Mini-lesson: a circuit is a loop",
+     "do": "Walk the loop diagram with a finger: battery, resistor, LED, back to the battery. Then the 3-row table. Turn and talk: what happens with a gap?",
+     "why": "Vocabulary tied to a picture; 2 minutes of processing after input (10-2).",
+     "tips": [
+      "Have students trace the loop on their own page.",
+      "Each word gets read, heard, said and written: power source, closed loop, resistor."
+     ]
+    },
+    {
+     "min": 15,
+     "title": "We do: open TinkerCAD Circuits",
+     "do": "Step by step together: sign in, Create, Circuit, rename, drag out a 9V battery, a resistor and an LED. No wires today.",
+     "why": "Getting into a new tool is the hard part; today's bar stays tiny on purpose.",
+     "tips": [
+      "Never suggest changing a birth year; use the class code.",
+      "Leave the resistor at its default value. It works with the 9V battery tomorrow.",
+      "Done early: hover over the LED legs and read anode / cathode (Future Engineer)."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "Exit Ticket: what does a circuit need?",
+     "do": "Recap the goal, then students answer on Google Classroom with a frame.",
+     "why": "Checks the goal directly.",
+     "tips": [
+      "Answer key: a power source (battery), a closed loop with no gaps, and a resistor. With a gap the LED stays off because electricity cannot get back to the battery."
+     ]
+    }
+   ],
+   "watchFor": [
+    "35 logins at once: pair fast finishers with stuck neighbors",
+    "Students who land in 3D Design instead of Circuits",
+    "Students wiring ahead; fine, but they still answer today's question"
+   ]
+  },
+  "7th Period": {
+   "grade": "6th Grade",
+   "topic": "TinkerCAD Circuits: join the class + what a circuit needs",
+   "goal": "By the end of class, I can explain what a circuit needs to light an LED: a power source, a closed loop, and a resistor.",
+   "bloom": "Remember / Understand",
+   "exitTicket": "What does a circuit need to light an LED?",
+   "prep": [
+    "Create or pick the TinkerCAD class 6th grade will join, and post its link in the Google Classroom assignment TinkerCAD Circuits: LED",
+    "Have the class code on the board for sign-in failures",
+    "Copies of 6th_Mon_Nov30_What_a_Circuit_Needs",
+    "Post the exit ticket question with its two frames"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Wayground: classroom expectations",
+     "do": "Run the expectations Wayground. Students log in as they sit down.",
+     "why": "First day back from a week off: reset the routine before anything new (Maslow: predictability).",
+     "tips": [
+      "Monday is always the expectations Wayground, never a review quiz."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review answers + today's goal",
+     "do": "Re-teach the most-missed expectation, then read the goal aloud and have students say it to a neighbor.",
+     "why": "Students know the target before they start; partner talk gives ELs a rehearsal.",
+     "tips": [
+      "Come back to the goal mid-lesson and again before the exit ticket."
+     ]
+    },
+    {
+     "min": 6,
+     "title": "Grade check: Infinite Campus + form",
+     "do": "Students open Infinite Campus, find their overall grade, and fill out the Weekly Grade Check-In form: https://docs.google.com/forms/d/e/1FAIpQLSc7aOcYeQCYbcaK7_ulLeXIof-YKjW72hPA15cpJvm6ED1nIw/viewform",
+     "why": "Three weeks left in the semester; students see what is missing while there is still time.",
+     "tips": [
+      "Keep grades private: screens toward themselves.",
+      "Below 70%: point to the regrade form and Tuesday tutoring 3:15–4:00. Missing work still earns full credit; exit tickets cannot be redone."
+     ]
+    },
+    {
+     "min": 3,
+     "title": "This week and the points",
+     "do": "Read the THIS WEEK box: light an LED, break the loop, label it, turn in once Friday. Turning in anything earns at least 70. Say that the rest of the semester is electricity.",
+     "why": "The floor and the single turn-in are shown before any work starts (Maslow: safety).",
+     "tips": []
+    },
+    {
+     "min": 6,
+     "title": "Mini-lesson: a circuit is a loop",
+     "do": "Walk the loop diagram with a finger: battery, resistor, LED, back to the battery. Then the 3-row table. Turn and talk: what happens with a gap?",
+     "why": "Vocabulary tied to a picture; 2 minutes of processing after input (10-2).",
+     "tips": [
+      "Have students trace the loop on their own page.",
+      "Each word gets read, heard, said and written: power source, closed loop, resistor."
+     ]
+    },
+    {
+     "min": 19,
+     "title": "We do: join TinkerCAD and open a circuit",
+     "do": "Step by step together: open the class link from Google Classroom, sign in, land on the dashboard, Create, Circuit, rename, drag out a 9V battery, a resistor and an LED. No wires today.",
+     "why": "First time in TinkerCAD for this class. Getting in is the hard part, so today's bar stays tiny on purpose.",
+     "tips": [
+      "They are under 13: they must come in through your class link or class code. Never suggest changing a birth year.",
+      "If a screen asks for a birthday or a parent email, the student stops and raises a hand.",
+      "Seat students who finish sign-in first next to ones who are stuck.",
+      "Leave the resistor at its default value. It works with the 9V battery tomorrow."
+     ]
+    },
+    {
+     "min": 6,
+     "title": "Exit Ticket: what does a circuit need?",
+     "do": "Recap the goal, then students answer on Google Classroom with a frame.",
+     "why": "Checks the goal directly.",
+     "tips": [
+      "Answer key: a power source (battery), a closed loop with no gaps, and a resistor. With a gap the LED stays off because electricity cannot get back to the battery."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Sign-in is the whole risk today: if half the class is not in by minute 12 of the We do, finish the mini-lesson content and exit ticket on paper and retry tomorrow",
+    "Students who land in 3D Design instead of Circuits",
+    "This class wants challenge: point fast finishers to Future Engineer, not to wiring ahead"
+   ]
+  }
+ },
+ "accommodations": [
+  [
+   "All students",
+   "Agenda on the board, goal read after the quiz and again before the exit ticket, numbered steps, a worked first round, checklists, sentence frames on every exit ticket, frequent check-ins."
+  ],
+  [
+   "English learners",
+   "Key words tied to diagrams (servo wiring, the loop, the example chain), two frames per exit ticket, partner talk before writing, Immersive Reader on Google Classroom."
+  ],
+  [
+   "Dyslexic learners",
+   "Lexend Deca at 13 pt with 1.5 spacing, steps read aloud, speech-to-text OK for exit tickets, spelling not graded."
+  ],
+  [
+   "ADHD learners",
+   "Short timed chunks with a visual timer, predict-then-run in 8th, trace-the-loop with a finger in 6th and 7th, break pass, discreet redirection."
+  ],
+  [
+   "IEP / 504",
+   "Extended time, dictated answers, intentional partners. Floors: 8th gets Round 1 running + 1 sentence; 7th and 6th have the 3 parts on the work area + 1 sentence (6th: signed in counts if sign-in fails)."
+  ],
+  [
+   "Advanced",
+   "Future Engineer (OPTIONAL) in each handout: pick one, 1 KB point."
+  ]
+ ],
+ "frameworks": [
+  [
+   "Project-Based Learning",
+   "Each grade starts a week that ends in one product: a radar 'Virtual Robot Brain' (8th) and a lit, labeled LED circuit (7th and 6th)."
+  ],
+  [
+   "Complex Instruction",
+   "Turn-and-talk on the loop; fast finishers become sign-in helpers; publicly assign competence for a sharp prediction or a clear explanation of the gap."
+  ],
+  [
+   "Maslow's Hierarchy",
+   "Expectations reset after break, points floor shown up front, one turn-in, 'you are not behind', catch-up time for missing work."
+  ],
+  [
+   "Bloom's Taxonomy",
+   "Monday sits at Remember/Understand (6th, 7th) and Apply (8th); the week climbs to Evaluate on Friday."
+  ]
+ ]
+}

@@ -36,19 +36,19 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your LED and switch circuit, with the parts labeled.",
+      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
       "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my battery, resistor, and LED circuit lights up in the simulation.",
+      "smartGoal": "By the end of class, my switch turns my LED on and off in the simulation.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "We do: battery, resistor, LED (23 min)",
-        "Start Simulation and check (7 min)",
-        "Exit Ticket: why the resistor? (10 min)"
+        "We do: add a slide switch into the loop (20 min)",
+        "You do: test on and off (12 min)",
+        "Exit Ticket: where did the switch go? (8 min)"
       ],
-      "connections": "Yesterday you opened TinkerCAD Circuits. Today you light an LED. Wednesday you add a switch."
+      "connections": "Yesterday you learned how a switch works. Today you add one. Wednesday you label it, and Thursday you turn in."
     }
   }
 }

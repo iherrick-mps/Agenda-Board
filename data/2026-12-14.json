@@ -41,9 +41,9 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Choose your own adventure: pick anything you learned this semester (your bridge, cam toy, tensegrity, chain reaction, circuits) and make it better.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Work on the project you picked. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have picked a project from this semester and written one goal for making it better.",
+      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
+      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
+      "smartGoal": "By the end of class, I have picked a circuit challenge and wired its first part.",
       "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
       "eldStandard": "ELD.PI.6-8.3 — Offering and supporting opinions and negotiating with others in communicative exchanges.",
       "agenda": [
@@ -51,12 +51,11 @@
         "Review answers + today's goal (5 min)",
         "Grade check: Infinite Campus + form (6 min)",
         "This week: nothing graded (3 min)",
-        "Menu: pick your project (8 min)",
-        "Write one goal (6 min)",
-        "You do: start (12 min)",
-        "Spoken share-out: my goal (5 min)"
+        "Menu: pick your circuit challenge (6 min)",
+        "You do: start wiring (20 min)",
+        "Spoken share-out: my challenge (5 min)"
       ],
-      "connections": "This semester you built a lot. This week you pick one thing and make it better, with no grade. Today: pick and set a goal. Wednesday and Thursday you keep going, and Thursday you share."
+      "connections": "For two weeks you built circuits: an LED, then a switch. This week you pick a harder circuit and wire it, with no grade. Today: pick and start."
     }
   }
 }

@@ -35,19 +35,19 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your LED and switch circuit, with the parts labeled.",
+      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your labeled LED and switch circuit, and 1 sentence on what the switch does.",
       "workingNow": "Open the Google Classroom assignment called LED and Switch Circuit. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my switch turns my LED on and off.",
+      "smartGoal": "By the end of class, every part of my switch circuit is labeled.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (3 min)",
-        "We do: add a slide switch (14 min)",
-        "Test on and off (3 min)",
-        "Exit Ticket: what does the switch do? (5 min)"
+        "You do: label all 4 parts (14 min)",
+        "Check: on and off still work (3 min)",
+        "Exit Ticket: name the 4 parts (5 min)"
       ],
-      "connections": "Yesterday your LED lit up. Today a switch controls it. Tomorrow you label it and turn in."
+      "connections": "Yesterday your switch worked. Today you label everything. Tomorrow you turn in."
     }
   }
 }

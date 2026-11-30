@@ -36,19 +36,19 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a short video of your group's 5-step chain reaction, with each energy transfer named.",
-      "workingNow": "Open the Google Classroom assignment called Chain Reaction. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, steps 1 to 3 of my group's chain reaction work in a row.",
-      "contentStandard": "NGSS MS-PS3-5 — Construct, use, and present arguments to support the claim that when the kinetic energy of an object changes, energy is transferred to or from the object.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled. You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called TinkerCAD Circuits: LED. Read the instructions, follow them, then fill out the exit ticket when you are done.",
+      "smartGoal": "By the end of class, my battery, resistor, and LED circuit lights up in the simulation.",
+      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: build steps 1-3 (22 min)",
-        "Test steps 1-3 (8 min)",
-        "Exit Ticket: what failed, what fixed it? (10 min)"
+        "We do: battery, resistor, LED (23 min)",
+        "Start Simulation and check (7 min)",
+        "Exit Ticket: why the resistor? (10 min)"
       ],
-      "connections": "Yesterday you planned 5 steps. Today you build the first 3. Wednesday you test and fix."
+      "connections": "Yesterday you learned what a circuit needs. Today you build one and light it up. Wednesday you test what happens when you break the loop."
     }
   }
 }

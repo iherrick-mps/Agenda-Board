@@ -39,22 +39,21 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: a short video of your group's 5-step chain reaction, with each energy transfer named.",
-      "workingNow": "Open the Google Classroom assignment called Chain Reaction. Read the instructions, follow them, then fill out the exit ticket when you are done.",
-      "smartGoal": "By the end of class, my group has planned a 5-step chain reaction and named each energy transfer.",
-      "contentStandard": "NGSS MS-PS3-2 — Develop a model to describe that when the arrangement of objects interacting at a distance changes, different amounts of potential energy are stored in the system.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Turned in Sunday night: a screenshot of your lit LED circuit in TinkerCAD Circuits, with the battery, resistor and LED labeled. You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open today's exit ticket on Google Classroom. Click the TinkerCAD class link in it (or go to tinkercad.com/joinclass and type WST QDF NJL), then follow the handout. Answer the exit ticket when you are done.",
+      "smartGoal": "By the end of class, I can explain what a circuit needs to light an LED: a power source, a closed loop, and a resistor.",
+      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "eldStandard": "ELD.PI.6-8.5 — Listening actively to spoken English in a range of social and academic contexts.",
       "agenda": [
         "Wayground: classroom expectations (5 min)",
         "Review answers + today's goal (5 min)",
         "Grade check: Infinite Campus + form (6 min)",
         "This week and the points (3 min)",
-        "Mini-lesson: energy passes along (6 min)",
-        "Roles by birthday (2 min)",
-        "You do: plan your 5 steps (17 min)",
-        "Exit Ticket: name one energy transfer (6 min)"
+        "Mini-lesson: a circuit is a loop (6 min)",
+        "We do: join TinkerCAD and open a circuit (19 min)",
+        "Exit Ticket: what does a circuit need? (6 min)"
       ],
-      "connections": "Before break you built a tensegrity. This week your group designs and builds a 5-step chain reaction. Today: plan it."
+      "connections": "Before break you built a tensegrity. For the rest of the semester we learn electricity. Today: join TinkerCAD and learn what a circuit needs. Tomorrow you build one."
     }
   }
 }

@@ -35,19 +35,19 @@
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Choose your own adventure: pick anything you learned this semester (your bridge, cam toy, tensegrity, chain reaction, circuits) and make it better.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Work on the project you picked. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have shown my project to classmates and said one thing I'm proud of from this semester.",
+      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
+      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
+      "smartGoal": "By the end of class, I have shown my circuit to classmates and said one thing I'm proud of from this semester.",
       "contentStandard": "NGSS MS-ETS1-2 — Evaluate competing design solutions using a systematic process to determine how well they meet the criteria and constraints of the problem.",
       "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
         "Finish up (15 min)",
-        "Gallery share-out (15 min)",
+        "Gallery: run 2 classmates' circuits (15 min)",
         "Semester reflection: one thing I'm proud of (10 min)"
       ],
-      "connections": "This semester you went from your first project to things you designed yourself. Today you share and celebrate. Happy winter break!"
+      "connections": "This semester you went from bridges to real circuits. Today you share and celebrate. Happy winter break!"
     }
   }
 }
