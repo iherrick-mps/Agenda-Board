@@ -46,9 +46,18 @@ const LUNCH_THEMES = {
     label: 'Gumball',
     triviaLabel: 'Gumball Trivia',
     trivia: 'gumball-trivia.json',
-    videoId: '9xgN_532XTk'
+    // "Best Gumball Episodes!" on the official Cartoon Network channel,
+    // 2h 6m. Length is here for the same reason playlistLength is above:
+    // to pick a random starting point. Without one a single video opens
+    // on the same scene every lunch, where the playlist gets a fresh
+    // pick each load.
+    videoId: '9xgN_532XTk',
+    videoLength: 7567
   }
 };
+// how much of a single video must still be ahead of a random start —
+// comfortably longer than a lunch period, so it never runs dry
+const LUNCH_VIDEO_TAIL_SECONDS = 2400; // 40 minutes
 const LUNCH_THEME_KEY = 'agendaBoard.lunchTheme';
 const LUNCH_THEME_DEFAULT = 'scooby';
 
@@ -127,6 +136,15 @@ async function initIndoorLunchVideo() {
     // alone is ignored unless `playlist` names the video to loop over.
     playerVars.loop = 1;
     playerVars.playlist = theme.videoId;
+
+    /* Drop in at a random point, so the board isn't replaying the same
+       opening every lunch. The tail is held back so a late start can't
+       run out mid-period: a lunch is about half an hour, and leaving
+       LUNCH_VIDEO_TAIL_SECONDS of runway keeps the pick comfortably
+       clear of the end. A video too short to spare that just starts at
+       the beginning. */
+    const runway = (theme.videoLength || 0) - LUNCH_VIDEO_TAIL_SECONDS;
+    playerVars.start = runway > 0 ? Math.floor(Math.random() * runway) : 0;
   }
 
   const pinBestQuality = makeBestQualityPinner();
