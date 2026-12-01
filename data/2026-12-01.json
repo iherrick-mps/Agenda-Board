@@ -21,36 +21,36 @@
     "6th Period": {
       "grade": "7th Grade",
       "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open TinkerCAD Circuits. Wire a battery, a resistor, an LED and a slide switch, then fill in your first truth table: switch off or on, light off or on.",
-      "smartGoal": "By the end of class, my LED turns on and off with a switch, and I can fill in a truth table for it.",
+      "workingNow": "Watch the video on the board. Then open your LED Circuit in TinkerCAD, add a slide switch, and test your first logic gate: switch 0, light 0. Switch 1, light 1.",
+      "smartGoal": "By the end of class, my switch and LED work like the simplest logic gate, and I can explain its truth table: switch 1 means light 1.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
+        "Video: computers think in 0s and 1s (8 min)",
         "Blooket quiz (5 min)",
-        "Review quiz answers + today's goal (5 min)",
-        "We do: battery, resistor, LED + a switch (15 min)",
-        "Mini-lesson: a truth table lists every input and what the light does: 0 = off, 1 = on (7 min)",
-        "You do: the truth table for your switch circuit (8 min)",
+        "Exit Ticket Confusion + today's goal (5 min)",
+        "We do: your switch becomes a buffer gate: whatever goes in comes out (15 min)",
+        "Truth table: switch 0 = light 0, switch 1 = light 1 (7 min)",
         "Exit Ticket: if the light is ON when the switch is OFF, what would the table look like? (10 min)"
       ],
-      "connections": "Yesterday you learned what a circuit needs. Today you wire it with a switch and write your first truth table. Tomorrow you build logic gates in logic.ly."
+      "connections": "Yesterday you learned what a circuit needs. Today your switch becomes the simplest logic gate: the light does whatever the switch does. Tomorrow you meet the rest of the gates from the video (NOT, AND, OR and more) in logic.ly."
     },
     "7th Period": {
       "grade": "6th Grade",
       "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open TinkerCAD Circuits. Wire a battery, a resistor, an LED and a slide switch, then fill in your first truth table: switch off or on, light off or on.",
-      "smartGoal": "By the end of class, my LED turns on and off with a switch, and I can fill in a truth table for it.",
+      "workingNow": "Watch the video on the board. Then open your LED Circuit in TinkerCAD, add a slide switch, and test your first logic gate: switch 0, light 0. Switch 1, light 1.",
+      "smartGoal": "By the end of class, my switch and LED work like the simplest logic gate, and I can explain its truth table: switch 1 means light 1.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
+        "Video: computers think in 0s and 1s (8 min)",
         "Blooket quiz (5 min)",
-        "Review quiz answers + today's goal (5 min)",
-        "We do: battery, resistor, LED + a switch (15 min)",
-        "Mini-lesson: a truth table lists every input and what the light does: 0 = off, 1 = on (7 min)",
-        "You do: the truth table for your switch circuit (8 min)",
+        "Exit Ticket Confusion + today's goal (5 min)",
+        "We do: your switch becomes a buffer gate: whatever goes in comes out (15 min)",
+        "Truth table: switch 0 = light 0, switch 1 = light 1 (7 min)",
         "Exit Ticket: if the light is ON when the switch is OFF, what would the table look like? (10 min)"
       ],
-      "connections": "Yesterday you learned what a circuit needs. Today you wire it with a switch and write your first truth table. Tomorrow you build logic gates in logic.ly."
+      "connections": "Yesterday you learned what a circuit needs. Today your switch becomes the simplest logic gate: the light does whatever the switch does. Tomorrow you meet the rest of the gates from the video (NOT, AND, OR and more) in logic.ly."
     }
   }
 }
