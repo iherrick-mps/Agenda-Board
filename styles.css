@@ -490,6 +490,39 @@ body.board-page {
 .nav-day-btn:disabled { opacity: 0.3; cursor: default; }
 
 .hb-date { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+
+/* ---- a setting in the hover bar: a small caption and a dropdown,
+   sized and coloured to sit in the row with the buttons ---- */
+.hb-setting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.hb-setting-label {
+  font-size: 0.68rem;
+  color: #93a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hb-select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #cdd8e6;
+  /* the bar is dark, and a select left to the platform renders as a
+     light control on it — so colours are set on the option list too,
+     which is the only part some browsers draw themselves */
+  background: #1b222b;
+  border: 1px solid #3a4753;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.hb-select:hover { color: #fff; border-color: #fff; }
+.hb-select:focus-visible { outline: 2px solid var(--c-eld, #6ee7b7); outline-offset: 1px; }
+.hb-select option { background: #1b222b; color: #cdd8e6; }
 .hb-schedule {
   font-size: 0.68rem;
   color: #93a3b8;

@@ -4,15 +4,15 @@
    Two independent widgets, both auto-starting on load with no
    student interaction:
 
-   1) Big video box — always plays a random pick from a fixed
-      YouTube playlist (not editable by students, unlike the Now
-      Playing boxes elsewhere in the app). Starts at max volume,
+   1) Big video box — plays the current show's video (not editable
+      by students, unlike the Now Playing boxes elsewhere in the app):
+      a random pick from a playlist, or a single video on loop. Starts at max volume,
       pinned to the best resolution YouTube reports (same
       getAvailableQualityLevels()-based approach as Theater Mode
       in script.js), and with captions on by default.
 
-   2) Scooby-Doo trivia bento — cycles a random question from
-      scooby-trivia.json: 30s showing the question + 4 choices,
+   2) Trivia bento — cycles a random question from the current
+      show's pool: 30s showing the question + 4 choices,
       then 10s highlighting the correct one, then on to a new
       question. Never repeats a question twice in a row; reshuffles
       once every question in the pool has been shown.
@@ -22,10 +22,77 @@
    script.js.
    ============================================================ */
 
-/* ---------- Big video box ---------- */
+/* ---------- Which show the board is running ----------
+   One setting picks the video and the trivia pool together, chosen from
+   the dropdown in the hover bar and remembered per device so the
+   classroom machine keeps whatever was set last.
 
-const LUNCHVIDEO_PLAYLIST_ID = 'PLTue1tY6L2toERPgcq30laM64vVd863F3';
-const LUNCHVIDEO_PLAYLIST_LENGTH = 163; // used only to pick a random start index
+   A theme supplies EITHER a `playlist` (with roughly how many videos are
+   in it, used only to pick a random starting point) or a single
+   `videoId`, which is looped so an unattended board doesn't end up
+   sitting on a stopped player for the rest of lunch.
+
+   Adding another show is one entry here plus its trivia file — the
+   dropdown is built from this object. ---- */
+const LUNCH_THEMES = {
+  scooby: {
+    label: 'Scooby-Doo',
+    triviaLabel: 'Scooby-Doo Trivia',
+    trivia: 'scooby-trivia.json',
+    playlist: 'PLTue1tY6L2toERPgcq30laM64vVd863F3',
+    playlistLength: 163
+  },
+  gumball: {
+    label: 'Gumball',
+    triviaLabel: 'Gumball Trivia',
+    trivia: 'gumball-trivia.json',
+    videoId: '9xgN_532XTk'
+  }
+};
+const LUNCH_THEME_KEY = 'agendaBoard.lunchTheme';
+const LUNCH_THEME_DEFAULT = 'scooby';
+
+function lunchThemeKey() {
+  try {
+    const saved = localStorage.getItem(LUNCH_THEME_KEY);
+    if (saved && LUNCH_THEMES[saved]) return saved;
+  } catch (e) { /* storage disabled — the default it is */ }
+  return LUNCH_THEME_DEFAULT;
+}
+
+function lunchTheme() {
+  return LUNCH_THEMES[lunchThemeKey()];
+}
+
+/* Fills the dropdown from LUNCH_THEMES and reloads on a change. A reload
+   rather than a live swap: the YouTube player is built once and the
+   trivia loop owns an interval and a shuffled queue, so starting the
+   page over is both shorter and safer than unpicking all of that, and
+   switching shows is a once-a-lunch action, not something anyone does
+   mid-episode. */
+function initIndoorLunchThemePicker() {
+  const sel = document.getElementById('lunch-theme-select');
+  if (!sel) return;
+  const current = lunchThemeKey();
+
+  sel.innerHTML = '';
+  Object.keys(LUNCH_THEMES).forEach((key) => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = LUNCH_THEMES[key].label;
+    if (key === current) opt.selected = true;
+    sel.appendChild(opt);
+  });
+
+  sel.addEventListener('change', () => {
+    if (!LUNCH_THEMES[sel.value]) return;
+    try { localStorage.setItem(LUNCH_THEME_KEY, sel.value); }
+    catch (e) { /* storage disabled — this one load only */ }
+    location.reload();
+  });
+}
+
+/* ---------- Big video box ---------- */
 
 async function initIndoorLunchVideo() {
   const embedContainer = document.getElementById('lunchvideo-embed');
@@ -34,8 +101,8 @@ async function initIndoorLunchVideo() {
 
   embedContainer.innerHTML = '<div id="lunchvideo-player"></div>';
 
+  const theme = lunchTheme();
   const YT = await loadYouTubeIframeApi();
-  const startIndex = Math.floor(Math.random() * LUNCHVIDEO_PLAYLIST_LENGTH);
 
   // vq is only a hint (YouTube may ignore it outright) — pinBestQuality
   // below does the real work, same as Theater Mode.
@@ -43,20 +110,31 @@ async function initIndoorLunchVideo() {
     autoplay: 1,
     mute: 1,   // muted autoplay is allowed without a click; unmuted in onReady
     rel: 0,
-    listType: 'playlist',
-    list: LUNCHVIDEO_PLAYLIST_ID,
-    index: startIndex,
     vq: 'hd1080',
     cc_load_policy: 1, // captions/subtitles on by default when available
     cc_lang_pref: 'en',
     hl: 'en'
   };
 
+  if (theme.playlist) {
+    playerVars.listType = 'playlist';
+    playerVars.list = theme.playlist;
+    playerVars.index = Math.floor(Math.random() * (theme.playlistLength || 1));
+  } else {
+    // the video itself goes in the Player options below, not here —
+    // playerVars become query params on the embed, and videoId is not
+    // one of them. Looping a single video takes both of these: `loop`
+    // alone is ignored unless `playlist` names the video to loop over.
+    playerVars.loop = 1;
+    playerVars.playlist = theme.videoId;
+  }
+
   const pinBestQuality = makeBestQualityPinner();
 
   new YT.Player('lunchvideo-player', {
     width: '100%',
     height: '100%',
+    ...(theme.videoId ? { videoId: theme.videoId } : {}),
     playerVars,
     events: {
       onReady: (e) => {
@@ -80,9 +158,8 @@ async function initIndoorLunchVideo() {
   });
 }
 
-/* ---------- Scooby-Doo trivia bento ---------- */
+/* ---------- Trivia bento ---------- */
 
-const TRIVIA_URL = 'scooby-trivia.json';
 const TRIVIA_QUESTION_SECONDS = 30;
 const TRIVIA_ANSWER_SECONDS = 10;
 const TRIVIA_LETTERS = ['A', 'B', 'C', 'D'];
@@ -90,7 +167,7 @@ const TRIVIA_LETTERS = ['A', 'B', 'C', 'D'];
 let triviaListPromise = null;
 function loadTriviaList() {
   if (!triviaListPromise) {
-    triviaListPromise = fetch(TRIVIA_URL)
+    triviaListPromise = fetch(lunchTheme().trivia)
       .then(r => r.ok ? r.json() : [])
       .catch(() => []);
   }
@@ -127,9 +204,13 @@ async function initIndoorLunchTrivia() {
   const timerEl = document.getElementById('trivia-timer');
   if (!box || !questionEl || !optionsEl) return;
 
+  const theme = lunchTheme();
+  const labelEl = document.getElementById('trivia-box-label');
+  if (labelEl) labelEl.textContent = theme.triviaLabel;
+
   const list = await loadTriviaList();
   if (!list.length) {
-    questionEl.textContent = 'Add questions to scooby-trivia.json to use Trivia.';
+    questionEl.textContent = `Add questions to ${theme.trivia} to use Trivia.`;
     optionsEl.innerHTML = '';
     return;
   }
@@ -231,6 +312,7 @@ async function initIndoorLunchTrivia() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initIndoorLunchThemePicker();
   initIndoorLunchVideo();
   initIndoorLunchTrivia();
 });

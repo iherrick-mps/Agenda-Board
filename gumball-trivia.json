@@ -1,0 +1,482 @@
+[
+  {
+    "q": "What kind of animal is Gumball?",
+    "options": [
+      "A fish",
+      "A cat",
+      "A rabbit",
+      "A dog"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "What kind of animal is Darwin?",
+    "options": [
+      "A goldfish",
+      "A turtle",
+      "A penguin",
+      "A frog"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "What kind of animal is Anais?",
+    "options": [
+      "A rabbit",
+      "A mouse",
+      "A cat",
+      "A fox"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "What town do the Wattersons live in?",
+    "options": [
+      "Bikini Bottom",
+      "Endsville",
+      "Elmore",
+      "Peach Creek"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What school do Gumball and Darwin go to?",
+    "options": [
+      "Elmore Junior High",
+      "Elmore Academy",
+      "Elmore High",
+      "Elmore Middle"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "Who is Gumball's best friend?",
+    "options": [
+      "Bobert",
+      "Banana Joe",
+      "Darwin",
+      "Tobias"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "How is Anais related to Gumball?",
+    "options": [
+      "His cousin",
+      "His older sister",
+      "His younger sister",
+      "His neighbour"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What colour is Gumball?",
+    "options": [
+      "Purple",
+      "Green",
+      "Blue",
+      "Orange"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What colour is Darwin?",
+    "options": [
+      "Red",
+      "Yellow",
+      "Orange",
+      "Blue"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What colour is Anais?",
+    "options": [
+      "Grey",
+      "Brown",
+      "Pink",
+      "White"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What is the mother of the family called?",
+    "options": [
+      "Jackie",
+      "Nicole",
+      "Carrie",
+      "Masami"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "What is the father of the family called?",
+    "options": [
+      "Gaylord",
+      "Richard",
+      "Larry",
+      "Harold"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "What kind of animal is Nicole Watterson?",
+    "options": [
+      "A fish",
+      "A rabbit",
+      "A cat",
+      "A dog"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What kind of animal is Richard Watterson?",
+    "options": [
+      "A bear",
+      "A rabbit",
+      "A pig",
+      "A cat"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "Where does Nicole work?",
+    "options": [
+      "The supermarket",
+      "The hospital",
+      "The school",
+      "The Rainbow Factory"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "Which Watterson is famous for not having a job?",
+    "options": [
+      "Nicole",
+      "Darwin",
+      "Anais",
+      "Richard"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "Who is the strict teacher at Elmore Junior High?",
+    "options": [
+      "Miss Simian",
+      "Mr. Corneille",
+      "Mr. Small",
+      "Principal Brown"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "What kind of animal is Miss Simian?",
+    "options": [
+      "A goat",
+      "A lizard",
+      "A crow",
+      "A baboon"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "Who is the principal of the school?",
+    "options": [
+      "Principal Brown",
+      "Mr. Robinson",
+      "Mr. Small",
+      "Rocky"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "What is Bobert?",
+    "options": [
+      "A balloon",
+      "A ghost",
+      "A robot",
+      "A giant"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What is Banana Joe?",
+    "options": [
+      "A donut",
+      "An apple",
+      "A potato",
+      "A banana"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "What is Carrie?",
+    "options": [
+      "A ghost",
+      "A zombie",
+      "A witch",
+      "A vampire"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "What is Alan?",
+    "options": [
+      "A balloon",
+      "A kite",
+      "A cloud",
+      "A bubble"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "What is Tina Rex?",
+    "options": [
+      "A dragon",
+      "A T-Rex",
+      "A crocodile",
+      "A rhino"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "Teri is made of what?",
+    "options": [
+      "Wool",
+      "Glass",
+      "Clay",
+      "Paper"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "What is Masami?",
+    "options": [
+      "A raindrop",
+      "A snowflake",
+      "A cloud",
+      "A star"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What is Leslie?",
+    "options": [
+      "A tree",
+      "A flower",
+      "A cactus",
+      "A mushroom"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "What is Sarah G. Lato?",
+    "options": [
+      "A pizza slice",
+      "A cupcake",
+      "A donut",
+      "An ice cream"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What is Idaho?",
+    "options": [
+      "A potato",
+      "A turnip",
+      "An onion",
+      "A carrot"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "What is Anton?",
+    "options": [
+      "A cracker",
+      "A waffle",
+      "A pancake",
+      "A slice of toast"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "What is Ocho?",
+    "options": [
+      "An octopus",
+      "A beetle",
+      "A crab",
+      "An 8-bit spider"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "What is Hector?",
+    "options": [
+      "A giant",
+      "A dragon",
+      "A robot",
+      "A troll"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "Clayton is made of what?",
+    "options": [
+      "Clay",
+      "Snow",
+      "Sand",
+      "Rubber"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "Clayton is best known for doing what?",
+    "options": [
+      "Telling lies",
+      "Running fast",
+      "Sleeping in class",
+      "Singing"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "Who does Gumball have a crush on?",
+    "options": [
+      "Carrie",
+      "Penny",
+      "Masami",
+      "Teri"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "Penny was first shown as a peanut with what on her head?",
+    "options": [
+      "A bow",
+      "A hat",
+      "Horns",
+      "Antlers"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "What was Darwin before he joined the family?",
+    "options": [
+      "A stray cat",
+      "The family's pet fish",
+      "A classmate",
+      "A neighbour"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "What happened to Darwin that let him join the family?",
+    "options": [
+      "He moved in next door",
+      "He was adopted from school",
+      "He won a contest",
+      "He learned to talk and grew legs"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "Who is the smartest member of the Watterson family?",
+    "options": [
+      "Gumball",
+      "Richard",
+      "Anais",
+      "Darwin"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What is Mr. Small's job at the school?",
+    "options": [
+      "Librarian",
+      "Counsellor",
+      "Coach",
+      "Caretaker"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "Who is the school's janitor and bus driver?",
+    "options": [
+      "Tobias",
+      "Rocky",
+      "Juke",
+      "Hector"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "Rocky is the son of which character?",
+    "options": [
+      "Principal Brown",
+      "Miss Simian",
+      "Mr. Small",
+      "Mr. Robinson"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "Who is the Wattersons' grumpy next-door neighbour?",
+    "options": [
+      "Mr. Corneille",
+      "Mr. Robinson",
+      "Principal Brown",
+      "Mr. Small"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "What channel is The Amazing World of Gumball shown on?",
+    "options": [
+      "Nickelodeon",
+      "Cartoon Network",
+      "PBS Kids",
+      "Disney Channel"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "q": "What is the family's surname?",
+    "options": [
+      "Fitzgerald",
+      "Wilson",
+      "Robinson",
+      "Watterson"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "q": "What was Gumball's name before his mum renamed him?",
+    "options": [
+      "Leo",
+      "Sam",
+      "Zach",
+      "Max"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "q": "What is Tobias Wilson covered in?",
+    "options": [
+      "Rainbow colours",
+      "Spots",
+      "Feathers",
+      "Stripes"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "q": "Which two characters are brothers?",
+    "options": [
+      "Gumball and Banana Joe",
+      "Darwin and Bobert",
+      "Gumball and Tobias",
+      "Gumball and Darwin"
+    ],
+    "correctIndex": 3
+  }
+]
