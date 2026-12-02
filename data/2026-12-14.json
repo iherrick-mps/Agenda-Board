@@ -3,58 +3,51 @@
   "periods": {
     "4th Period": {
       "grade": "8th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Circuit upgrade: pick any circuit you built this unit (radar, night-light, series and parallel, RGB, servo) and add one new part or behavior.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Duplicate the circuit you picked in TinkerCAD and work on your upgrade. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have picked one circuit from this unit and written one upgrade it will have by Thursday.",
-      "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
-      "eldStandard": "ELD.PI.6-8.3 — Offering and supporting opinions and negotiating with others in communicative exchanges.",
+      "weeklyDeliverable": "Career Week! Take the engineering career test, research your top career, and make a career poster in Canva. Your poster is due Thursday at the end of class. Ms. Herrick will print it and put it up in the room.",
+      "workingNow": "Open the Google Classroom assignment called Take the Career Test. Go to iherrick-mps.github.io/testing/career_test, answer every question honestly, then fill in the exit ticket with your top results.",
+      "smartGoal": "By the end of class, I have finished the engineering career test and can name my top 3 careers.",
+      "contentStandard": "CA CTE Anchor Standard 3.0 — Career Planning and Management: explore careers and the education they need.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing short informational texts to present ideas and information.",
       "agenda": [
         "Wayground: classroom expectations (5 min)",
-        "Review answers + today's goal (5 min)",
+        "This week: Career Week and your poster (3 min)",
         "Grade check: Infinite Campus + form (6 min)",
-        "This week: nothing graded (3 min)",
-        "Menu: pick your circuit and an upgrade (8 min)",
-        "Write one upgrade goal (6 min)",
-        "You do: duplicate your circuit and start (12 min)",
-        "Spoken share-out: my upgrade (5 min)"
+        "You do: take the engineering career test (31 min)",
+        "Exit Ticket: my top 3 careers, and is it accurate? (5 min)"
       ],
-      "connections": "This unit you built Blink, Button, Dial, Servo, a radar, a night-light and an RGB LED. This week you pick one circuit and upgrade it, with no grade. Today: pick and set a goal. Tuesday and Wednesday you build, and Thursday you share."
+      "connections": "This semester you built circuits, games and machines the way engineers do. This week you find out which engineering jobs fit you. Today: take the career test."
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
-      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have picked a circuit challenge and wired its first part.",
-      "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
-      "eldStandard": "ELD.PI.6-8.3 — Offering and supporting opinions and negotiating with others in communicative exchanges.",
+      "weeklyDeliverable": "Career Week! Take the engineering career test, research your top career, and make a career poster in Canva. Your poster is due Thursday at the end of class. Ms. Herrick will print it and put it up in the room.",
+      "workingNow": "Open the Google Classroom assignment called Take the Career Test. Go to iherrick-mps.github.io/testing/career_test, answer every question honestly, then fill in the exit ticket with your top results.",
+      "smartGoal": "By the end of class, I have finished the engineering career test and can name my top 3 careers.",
+      "contentStandard": "CA CTE Anchor Standard 3.0 — Career Planning and Management: explore careers and the education they need.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing short informational texts to present ideas and information.",
       "agenda": [
         "Wayground: classroom expectations (5 min)",
-        "Review answers + today's goal (5 min)",
+        "This week: Career Week and your poster (3 min)",
         "Grade check: Infinite Campus + form (6 min)",
-        "This week: nothing graded (3 min)",
-        "Menu: pick your circuit challenge (6 min)",
-        "You do: start wiring (20 min)",
-        "Spoken share-out: my challenge (5 min)"
+        "You do: take the engineering career test (31 min)",
+        "Exit Ticket: my top 3 careers, and is it accurate? (5 min)"
       ],
-      "connections": "For two weeks you built circuits and logic gates: an LED, AND, OR and NOT, then real logic chips. This week you pick a harder circuit and wire it, with no grade. Today: pick and start."
+      "connections": "This semester you built circuits, games and machines the way engineers do. This week you find out which engineering jobs fit you. Today: take the career test."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
-      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, I have picked a circuit challenge and wired its first part.",
-      "contentStandard": "NGSS MS-ETS1-1 — Define the criteria and constraints of a design problem to ensure a successful solution.",
-      "eldStandard": "ELD.PI.6-8.3 — Offering and supporting opinions and negotiating with others in communicative exchanges.",
+      "weeklyDeliverable": "Career Week! Take the engineering career test, research your top career, and make a career poster in Canva. Your poster is due Thursday at the end of class. Ms. Herrick will print it and put it up in the room.",
+      "workingNow": "Open the Google Classroom assignment called Take the Career Test. Go to iherrick-mps.github.io/testing/career_test, answer every question honestly, then fill in the exit ticket with your top results.",
+      "smartGoal": "By the end of class, I have finished the engineering career test and can name my top 3 careers.",
+      "contentStandard": "CA CTE Anchor Standard 3.0 — Career Planning and Management: explore careers and the education they need.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing short informational texts to present ideas and information.",
       "agenda": [
         "Wayground: classroom expectations (5 min)",
-        "Review answers + today's goal (5 min)",
+        "This week: Career Week and your poster (3 min)",
         "Grade check: Infinite Campus + form (6 min)",
-        "This week: nothing graded (3 min)",
-        "Menu: pick your circuit challenge (6 min)",
-        "You do: start wiring (20 min)",
-        "Spoken share-out: my challenge (5 min)"
+        "You do: take the engineering career test (31 min)",
+        "Exit Ticket: my top 3 careers, and is it accurate? (5 min)"
       ],
-      "connections": "For two weeks you built circuits and logic gates: an LED, AND, OR and NOT, then real logic chips. This week you pick a harder circuit and wire it, with no grade. Today: pick and start."
+      "connections": "This semester you built circuits, games and machines the way engineers do. This week you find out which engineering jobs fit you. Today: take the career test."
     }
   }
 }

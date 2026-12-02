@@ -3,48 +3,51 @@
   "periods": {
     "4th Period": {
       "grade": "8th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Circuit upgrade: pick any circuit you built this unit (radar, night-light, series and parallel, RGB, servo) and add one new part or behavior.",
-      "workingNow": "Open the Google Classroom assignment called Choose Your Own Adventure. Duplicate the circuit you picked in TinkerCAD and work on your upgrade. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, my circuit has one new part or one new behavior that works in the simulator.",
-      "contentStandard": "NGSS MS-ETS1-4 — Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Career Week! Take the engineering career test, research your top career, and make a career poster in Canva. Your poster is due Thursday at the end of class. Ms. Herrick will print it and put it up in the room.",
+      "workingNow": "Open the Google Classroom assignment called Career Snapshot. Pick ONE career from your test results and research it: pay, school, a day on the job, teamwork, and risk.",
+      "smartGoal": "By the end of class, I have researched one career from my results: its pay, the school it needs, and what a workday looks like.",
+      "contentStandard": "CA CTE Anchor Standard 3.0 — Career Planning and Management: explore careers and the education they need.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing short informational texts to present ideas and information.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: build your upgrade (30 min)",
-        "Spoken share-out: what I changed in the code or wiring (10 min)"
+        "I do: where to find pay and schooling (BLS, O*NET, CareerOneStop) (5 min)",
+        "You do: Career Snapshot research (30 min)",
+        "Exit Ticket: the one fact that surprised me (5 min)"
       ],
-      "connections": "Yesterday you picked a circuit and an upgrade. Today you build it. Missing work? Today is a good day to catch up."
+      "connections": "Yesterday the career test gave you your top careers. Today you pick one and find the real facts about it. Tomorrow those facts go on your poster."
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
-      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, my challenge circuit works in the simulation.",
-      "contentStandard": "NGSS MS-ETS1-4 — Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Career Week! Take the engineering career test, research your top career, and make a career poster in Canva. Your poster is due Thursday at the end of class. Ms. Herrick will print it and put it up in the room.",
+      "workingNow": "Open the Google Classroom assignment called Career Snapshot. Pick ONE career from your test results and research it: pay, school, a day on the job, teamwork, and risk.",
+      "smartGoal": "By the end of class, I have researched one career from my results: its pay, the school it needs, and what a workday looks like.",
+      "contentStandard": "CA CTE Anchor Standard 3.0 — Career Planning and Management: explore careers and the education they need.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing short informational texts to present ideas and information.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: wire and test (30 min)",
-        "Spoken share-out: what fixed it (10 min)"
+        "I do: where to find pay and schooling (BLS, O*NET, CareerOneStop) (5 min)",
+        "You do: Career Snapshot research (30 min)",
+        "Exit Ticket: the one fact that surprised me (5 min)"
       ],
-      "connections": "Yesterday you picked a challenge. Today you get it working. Missing work? Today is a good day to catch up."
+      "connections": "Yesterday the career test gave you your top careers. Today you pick one and find the real facts about it. Tomorrow those facts go on your poster."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Nothing graded this week! Circuit Challenges: pick a wiring challenge in TinkerCAD Circuits (two LEDs, a pushbutton, a buzzer, a dimmer dial) and build it.",
-      "workingNow": "Open the Google Classroom assignment called Circuit Challenges. Pick a challenge, build it in TinkerCAD Circuits, and test it. There is nothing to turn in this week.",
-      "smartGoal": "By the end of class, my challenge circuit works in the simulation.",
-      "contentStandard": "NGSS MS-ETS1-4 — Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
-      "eldStandard": "ELD.PI.6-8.1 — Exchanging information and ideas with others through oral collaborative discussions on a range of social and academic topics.",
+      "weeklyDeliverable": "Career Week! Take the engineering career test, research your top career, and make a career poster in Canva. Your poster is due Thursday at the end of class. Ms. Herrick will print it and put it up in the room.",
+      "workingNow": "Open the Google Classroom assignment called Career Snapshot. Pick ONE career from your test results and research it: pay, school, a day on the job, teamwork, and risk.",
+      "smartGoal": "By the end of class, I have researched one career from my results: its pay, the school it needs, and what a workday looks like.",
+      "contentStandard": "CA CTE Anchor Standard 3.0 — Career Planning and Management: explore careers and the education they need.",
+      "eldStandard": "ELD.PI.6-8.10 — Writing short informational texts to present ideas and information.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: wire and test (30 min)",
-        "Spoken share-out: what fixed it (10 min)"
+        "I do: where to find pay and schooling (BLS, O*NET, CareerOneStop) (5 min)",
+        "You do: Career Snapshot research (30 min)",
+        "Exit Ticket: the one fact that surprised me (5 min)"
       ],
-      "connections": "Yesterday you picked a challenge. Today you get it working. Missing work? Today is a good day to catch up."
+      "connections": "Yesterday the career test gave you your top careers. Today you pick one and find the real facts about it. Tomorrow those facts go on your poster."
     }
   }
 }
