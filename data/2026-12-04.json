@@ -3,54 +3,54 @@
   "periods": {
     "4th Period": {
       "grade": "8th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Virtual Robot Brain doc (TinkerCAD circuit link, your code, 3 answers) and your radar circuit working in the simulator. You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Google Classroom assignment called Virtual Robot Brain. Read the instructions, follow them, then turn in once at the end of class.",
-      "smartGoal": "By the end of class, my radar circuit works in the simulator and my Virtual Robot Brain doc is turned in once.",
+      "weeklyDeliverable": "Turned in Sunday night: your Virtual Robot Brain doc: a screenshot of your circuit, exactly how you wired your one new component (which leg to which pin), your new code, and 3 answers (what it is, why you picked it, how it reacts to the sensor). You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Virtual Robot Brain. Add one new component that reacts to your sensor, then fill in the Answers tab: screenshot, how you wired it, your new code, 3 answers. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I have added one new component that reacts to my sensor, and my Virtual Robot Brain doc is turned in once.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
       "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "Finish + test your circuit (12 min)",
-        "Fill in the doc: circuit link, code, 3 answers (12 min)",
-        "Gallery play: run 2 classmates' radars (8 min)",
-        "Final check + turn in (8 min)"
+        "I do: add one new part in 3 moves (7 min)",
+        "You do: predict LIMIT 20 vs 100, then pick your part, wire it, code it (18 min)",
+        "Screenshot, wiring, new code: fill in the Answers tab (10 min)",
+        "Final check + turn in once (5 min)"
       ],
-      "connections": "You built a radar one piece at a time. Today you finish and turn it in. Next week: what's really happening inside a circuit. In January this becomes a real Arduino."
+      "connections": "All week you built a radar one piece at a time. Today you add one part of your own and explain it. Next week: what's really happening inside a circuit."
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Google Classroom assignment called Logic Gates. Fill in the table for the circuit on the board, then build NAND, NOR, XOR or XNOR from AND, OR and NOT in logic.ly. Turn in once at the end of class.",
-      "smartGoal": "By the end of class, I have filled in the truth table for the circuit on the board, built a harder gate from AND, OR and NOT, and turned in once.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth tables for NAND, NOR, XOR and XNOR, a screenshot of the logic.ly circuit you designed to match the mystery truth table, and how you figured it out. You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Fill in the NAND, NOR, XOR and XNOR tables, then design a circuit in logic.ly that matches the mystery truth table. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I have filled in the truth tables for NAND, NOR, XOR and XNOR, designed a circuit that matches the mystery truth table, and turned in once.",
       "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
       "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: the truth table for the circuit on the board (8 min)",
-        "Pick your gate: NAND, NOR, XOR or XNOR, and its target table (5 min)",
-        "You do: build it from AND, OR and NOT; test all 4 rows (17 min)",
-        "Screenshot + final check + turn in (10 min)"
+        "Part 1: guess, then test NAND, NOR, XOR and XNOR; fill in 4 tables (12 min)",
+        "Part 2: design a circuit that matches the mystery table (15 min)",
+        "Screenshot + tell how you figured it out (8 min)",
+        "Final check + turn in once (5 min)"
       ],
-      "connections": "This week you wired an LED and built AND, OR and NOT. Today you build a harder gate and turn in once. Next week the gates become real chips in TinkerCAD."
+      "connections": "This week you built YES, AND, OR and NOT. Today you meet four combo gates, then design your own circuit from a truth table. Next week the gates become real chips in TinkerCAD."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth table for the logic.ly circuit on the board, plus your own NAND, NOR, XOR or XNOR built from AND, OR and NOT in logic.ly (a screenshot and its truth table). You turn it in once, at the end of Friday's class.",
-      "workingNow": "Open the Google Classroom assignment called Logic Gates. Fill in the table for the circuit on the board, then build NAND, NOR, XOR or XNOR from AND, OR and NOT in logic.ly. Turn in once at the end of class.",
-      "smartGoal": "By the end of class, I have filled in the truth table for the circuit on the board, built a harder gate from AND, OR and NOT, and turned in once.",
+      "weeklyDeliverable": "Turned in Sunday night: your Logic Gates doc: the truth tables for NAND, NOR, XOR and XNOR, a screenshot of the logic.ly circuit you designed to match the mystery truth table, and how you figured it out. You turn it in once, at the end of Friday's class.",
+      "workingNow": "Open the Google Classroom assignment called Logic Gates. Fill in the NAND, NOR, XOR and XNOR tables, then design a circuit in logic.ly that matches the mystery truth table. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, I have filled in the truth tables for NAND, NOR, XOR and XNOR, designed a circuit that matches the mystery truth table, and turned in once.",
       "contentStandard": "CA CS Standards 6-8.AP.12 — Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.",
       "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: the truth table for the circuit on the board (8 min)",
-        "Pick your gate: NAND, NOR, XOR or XNOR, and its target table (5 min)",
-        "You do: build it from AND, OR and NOT; test all 4 rows (17 min)",
-        "Screenshot + final check + turn in (10 min)"
+        "Part 1: guess, then test NAND, NOR, XOR and XNOR; fill in 4 tables (12 min)",
+        "Part 2: design a circuit that matches the mystery table (15 min)",
+        "Screenshot + tell how you figured it out (8 min)",
+        "Final check + turn in once (5 min)"
       ],
-      "connections": "This week you wired an LED and built AND, OR and NOT. Today you build a harder gate and turn in once. Next week the gates become real chips in TinkerCAD."
+      "connections": "This week you built YES, AND, OR and NOT. Today you meet four combo gates, then design your own circuit from a truth table. Next week the gates become real chips in TinkerCAD."
     }
   }
 }

@@ -1,0 +1,298 @@
+{
+ "title": "Friday Teacher Plan",
+ "note": "Turn-in day for all three classes; work is due Sunday 11:59 PM. 8th adds one new component of their own. 7th and 6th fill in four combo-gate tables (NAND, NOR, XOR, XNOR), then design a circuit from a mystery truth table. the Answers tab is the one turn-in.",
+ "periods": {
+  "4th Period": {
+   "grade": "8th Grade",
+   "topic": "Virtual Robot Brain: add one new component + turn in",
+   "goal": "By the end of class, I have added one new component that reacts to my sensor, and my Virtual Robot Brain doc is turned in once.",
+   "bloom": "Create / Evaluate",
+   "exitTicket": "None today: the Answers tab is the one turn-in.",
+   "prep": [
+    "Import 8th_Fri_Dec4_Blooket_React.csv",
+    "8th_Fri_Dec4_Virtual_Robot_Brain_TurnIn: move the TAB 2 pages into their own tab, then attach as a copy per student to the assignment Virtual Robot Brain",
+    "Have your Circuits 8 open, ready to add the green all-clear LED live",
+    "Decide whether Perplexity is open on GoGuardian for this period"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 8th_Fri_Dec4_Blooket_React.",
+     "why": "Spiral review of yesterday's goal.",
+     "tips": [
+      "Note the most-missed question for the review."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question, read the goal aloud, then read THE POINTS box together.",
+     "why": "Students see the target and the points floor before they start (Maslow: safety).",
+     "tips": [
+      "Likely most-missed: what a bigger LIMIT does (reacts sooner, to things farther away).",
+      "Say it plainly: one turn-in, at the end of class."
+     ]
+    },
+    {
+     "min": 7,
+     "title": "I do: add one new part in 3 moves",
+     "do": "Add a green all-clear LED live: wire it (resistor from pin 12, cathode to GND), name it (const int CLEAR = 12; pinMode in setup), make it react (LOW in the if, HIGH in the else). Name the three moves out loud as you do each.",
+     "why": "Gradual release: the method is modeled once on a real part, then they apply it to a part of their own.",
+     "tips": [
+      "Students may also add an LED, but it should do something different from yours.",
+      "Point at the taken pins: 7, 6, 9, 13."
+     ]
+    },
+    {
+     "min": 18,
+     "title": "You do: predict LIMIT 20 vs 100, then pick your part, wire it, code it",
+     "do": "Students duplicate Circuits 8, pick one component, answer boxes 1 and 2 in the Answers tab first, then wire, name and code it.",
+     "why": "Bloom: Create. Writing first protects their grade if the build breaks.",
+     "tips": [
+      "The goal is understanding the circuit, not writing code alone. Code help from you or Perplexity is fine.",
+      "A part that shows a warning or 'explodes' in the simulator is fine today; resistors are not covered yet. It still gets screenshotted and described.",
+      "When you help with code, ask first: which pin, and what should it do when something is close?",
+      "Buzzer: tone(pin, 1000) in the if, noTone(pin) in the else. Headphones first.",
+      "Second servo: needs its own Servo name and attach on a free pin.",
+      "Assign competence: name a student who can explain why they chose their part."
+     ]
+    },
+    {
+     "min": 10,
+     "title": "Screenshot, wiring, new code: fill in the Answers tab",
+     "do": "Students run the simulation and screenshot it (Ctrl + Shift + Show windows), list every leg of the new part and exactly where it goes, paste only the new lines of code, and finish box 3.",
+     "why": "The wiring list and new code let you check the part without a working link; screenshots survive privacy settings.",
+     "tips": [
+      "A screenshot, not a link.",
+      "Wiring: one row per leg, naming the pin or the part it connects to. Example: Anode to resistor to pin 12; Cathode to GND.",
+      "New code only: the lines they added today, with where each goes (top, setup, loop).",
+      "Check that the pin in the wiring list matches the pin in the new code.",
+      "Box 3 must be in their own words even if AI wrote the code."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Final check + turn in once",
+     "do": "Students run the 5-box checklist and click Turn in once.",
+     "why": "One turn-in; checklist supports executive function.",
+     "tips": [
+      "Not finished: fill every box with the plan and what went wrong, and turn in. Due Sunday 11:59 PM.",
+      "Future Engineer box filled = 1 KB point."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students with no working sensor circuit: any circuit that prints a distance is a valid start",
+    "AI code pasted over the old code so the first LED stops working",
+    "Wiring lists that say 'I connected it' with no leg or pin named"
+   ]
+  },
+  "6th Period": {
+   "grade": "7th Grade",
+   "topic": "Logic Gates turn-in: combo gates + the mystery gate",
+   "goal": "By the end of class, I have filled in the truth tables for NAND, NOR, XOR and XNOR, designed a circuit that matches the mystery truth table, and turned in once.",
+   "bloom": "Apply / Create",
+   "exitTicket": "None today: the Answers tab is the one turn-in.",
+   "prep": [
+    "Import 7th_Fri_Dec4_Blooket_OR_NOT.csv",
+    "7th_Fri_Dec4_Logic_Gates_TurnIn: move the TAB 2 pages into their own tab, then attach as a copy per student to the assignment Logic Gates",
+    "Have logic.ly/demo open, with nothing built"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 7th_Fri_Dec4_Blooket_OR_NOT.",
+     "why": "Spiral review of yesterday's goal.",
+     "tips": [
+      "Note the most-missed question for the review."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question, read the goal aloud, then read THE POINTS box together.",
+     "why": "Students see the target and the points floor before they start (Maslow: safety).",
+     "tips": [
+      "Likely most-missed: A AND NOT B with A = 1, B = 0 (the light is 1).",
+      "Say it plainly: one turn-in, at the end of class."
+     ]
+    },
+    {
+     "min": 12,
+     "title": "Part 1: guess, then test NAND, NOR, XOR and XNOR; fill in 4 tables",
+     "do": "Students build two switches into each combo gate in logic.ly/demo, test all 4 rows, and type 0 or 1 into the four tables on the Answers tab.",
+     "why": "Bloom: Apply. Four new gates learned by testing, and more tools for Part 2.",
+     "tips": [
+      "NAND key: 1, 1, 1, 0. NOR key: 1, 0, 0, 0. XOR key: 0, 1, 1, 0. XNOR key: 1, 0, 0, 1 (rows in order 00, 01, 10, 11).",
+      "Swapping the gate is faster than rebuilding: delete the gate, drop in the next one, rewire.",
+      "Four tables in 12 minutes is about 3 minutes each. Cap it; Part 2 is the real test."
+     ]
+    },
+    {
+     "min": 15,
+     "title": "Part 2: design a circuit that matches the mystery table",
+     "do": "Students design any circuit whose bulb matches the mystery table (0, 1, 0, 0) and test all 4 rows.",
+     "why": "Bloom: Create. Going from a table back to a circuit is the transfer task for the whole week.",
+     "tips": [
+      "Do NOT tell them how. If stuck, ask only: in the one row where the light is on, what is A doing and what is B doing?",
+      "Answer key (any one works): NOT A, then AND with B. Or: A XOR B, then AND with B. Or: A NAND B, then AND with B. Or: NOT B, then NOR with A.",
+      "Check by testing all 4 rows, not by matching your key. There are other correct designs.",
+      "Assign competence: name a student who tested, found a wrong row, and changed one gate."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "Screenshot + tell how you figured it out",
+     "do": "Students screenshot the circuit (Ctrl + Shift + Show windows), paste it into the Answers tab, and write 2 or 3 sentences with the frames.",
+     "why": "ELD: writing to explain a process. The explanation shows understanding even if the circuit is not right yet.",
+     "tips": [
+      "A circuit that is close plus an honest explanation still earns points.",
+      "Speech-to-text or dictating to you is fine."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Final check + turn in once",
+     "do": "Students check: 4 tables filled, screenshot pasted, explanation written. Then Turn in once.",
+     "why": "One turn-in.",
+     "tips": [
+      "Due Sunday 11:59 PM for anyone who needs more time.",
+      "Future Engineer box filled = 1 KB point."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students stuck in Part 1 past 12 minutes: move them on; the tables can be finished by Sunday",
+    "Students copying a neighbor's Part 2 circuit: the explanation box is where it shows",
+    "35 students: screenshots take time, start that step on the clock"
+   ]
+  },
+  "7th Period": {
+   "grade": "6th Grade",
+   "topic": "Logic Gates turn-in: combo gates + the mystery gate",
+   "goal": "By the end of class, I have filled in the truth tables for NAND, NOR, XOR and XNOR, designed a circuit that matches the mystery truth table, and turned in once.",
+   "bloom": "Apply / Create",
+   "exitTicket": "None today: the Answers tab is the one turn-in.",
+   "prep": [
+    "Import 6th_Fri_Dec4_Blooket_OR_NOT.csv",
+    "6th_Fri_Dec4_Logic_Gates_TurnIn: move the TAB 2 pages into their own tab, then attach as a copy per student to the assignment Logic Gates",
+    "Have logic.ly/demo open, with nothing built"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 6th_Fri_Dec4_Blooket_OR_NOT.",
+     "why": "Spiral review of yesterday's goal.",
+     "tips": [
+      "Note the most-missed question for the review."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question, read the goal aloud, then read THE POINTS box together.",
+     "why": "Students see the target and the points floor before they start (Maslow: safety).",
+     "tips": [
+      "Likely most-missed: A AND NOT B with A = 1, B = 0 (the light is 1).",
+      "Say it plainly: one turn-in, at the end of class."
+     ]
+    },
+    {
+     "min": 12,
+     "title": "Part 1: guess, then test NAND, NOR, XOR and XNOR; fill in 4 tables",
+     "do": "Students build two switches into each combo gate in logic.ly/demo, test all 4 rows, and type 0 or 1 into the four tables on the Answers tab.",
+     "why": "Bloom: Apply. Four new gates learned by testing, and more tools for Part 2.",
+     "tips": [
+      "NAND key: 1, 1, 1, 0. NOR key: 1, 0, 0, 0. XOR key: 0, 1, 1, 0. XNOR key: 1, 0, 0, 1 (rows in order 00, 01, 10, 11).",
+      "Swapping the gate is faster than rebuilding: delete the gate, drop in the next one, rewire.",
+      "Four tables in 12 minutes is about 3 minutes each. Cap it; Part 2 is the real test."
+     ]
+    },
+    {
+     "min": 15,
+     "title": "Part 2: design a circuit that matches the mystery table",
+     "do": "Students design any circuit whose bulb matches the mystery table (0, 1, 0, 0) and test all 4 rows.",
+     "why": "Bloom: Create. Going from a table back to a circuit is the transfer task for the whole week.",
+     "tips": [
+      "Do NOT tell them how. If stuck, ask only: in the one row where the light is on, what is A doing and what is B doing?",
+      "Answer key (any one works): NOT A, then AND with B. Or: A XOR B, then AND with B. Or: A NAND B, then AND with B. Or: NOT B, then NOR with A.",
+      "Check by testing all 4 rows, not by matching your key. There are other correct designs.",
+      "Assign competence: name a student who tested, found a wrong row, and changed one gate."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "Screenshot + tell how you figured it out",
+     "do": "Students screenshot the circuit (Ctrl + Shift + Show windows), paste it into the Answers tab, and write 2 or 3 sentences with the frames.",
+     "why": "ELD: writing to explain a process. The explanation shows understanding even if the circuit is not right yet.",
+     "tips": [
+      "A circuit that is close plus an honest explanation still earns points.",
+      "Speech-to-text or dictating to you is fine."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Final check + turn in once",
+     "do": "Students check: 4 tables filled, screenshot pasted, explanation written. Then Turn in once.",
+     "why": "One turn-in.",
+     "tips": [
+      "Due Sunday 11:59 PM for anyone who needs more time.",
+      "Future Engineer box filled = 1 KB point."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students stuck in Part 1 past 12 minutes: move them on; the tables can be finished by Sunday",
+    "Students copying a neighbor's Part 2 circuit: the explanation box is where it shows",
+    "Fast finishers: Three switches in Future Engineer"
+   ]
+  }
+ },
+ "accommodations": [
+  [
+   "All students",
+   "Points shown first, one turn-in, numbered steps, checklists, sentence frames in every answer box, a worked example before independent work."
+  ],
+  [
+   "English learners",
+   "Frames inside each answer box, the three moves as a labeled picture, partner talk before writing, Immersive Reader, grade the idea and not the English."
+  ],
+  [
+   "Dyslexic learners",
+   "Lexend Deca at 13 pt with 1.5 spacing, short answer boxes, 0 and 1 in tables, speech-to-text OK, spelling not graded."
+  ],
+  [
+   "ADHD learners",
+   "Timed chunks with a visual timer, write-first so there is an early win, click-and-test in the simulators, break pass."
+  ],
+  [
+   "IEP / 504",
+   "Extended time through Sunday night, dictated answers. Floors: 8th adds a second LED using the worked example and answers the 3 boxes and lists its two legs; 7th and 6th fill in one combo-gate table and paste any attempt at the mystery circuit with one sentence."
+  ],
+  [
+   "Advanced",
+   "Future Engineer (OPTIONAL): pick one, 1 KB point."
+  ]
+ ],
+ "frameworks": [
+  [
+   "Project-Based Learning",
+   "The week's product is finished and explained: a robot brain with a part of their own, and a circuit designed from a truth table."
+  ],
+  [
+   "Complex Instruction",
+   "Open tasks with more than one right answer; publicly assign competence for a clear reason, a found wrong row, or a second design."
+  ],
+  [
+   "Maslow's Hierarchy",
+   "Points and floor shown first, write-first-build-second, 'an honest attempt still earns points', due Sunday for extra time."
+  ],
+  [
+   "Bloom's Taxonomy",
+   "Create (design it) and Evaluate (explain why and how)."
+  ]
+ ]
+}
