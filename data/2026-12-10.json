@@ -3,7 +3,7 @@
   "periods": {
     "4th Period": {
       "grade": "8th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Electrical Engineering Basics doc (your circuit links for the week, your multimeter readings, 3 answers about voltage, current and resistance). You turn it in once, at the end of Thursday's class.",
+      "weeklyDeliverable": "Turned in Sunday night: your Electrical Engineering Basics doc (screenshots of your circuits for the week, your multimeter readings, 3 answers about voltage, current and resistance). You turn it in once, at the end of Thursday's class.",
       "workingNow": "Open the Google Classroom assignment called Electrical Engineering Basics. Read the instructions, follow them, then turn in once at the end of class.",
       "smartGoal": "By the end of class, my RGB LED mixes a color I choose, and my Electrical Engineering Basics doc is turned in once.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
@@ -20,37 +20,37 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
-      "workingNow": "Open the Google Classroom assignment called Two-Color Light. One button = red, both buttons = green. Fill in the truth table first, then build it, test every row, and turn in once.",
-      "smartGoal": "By the end of class, my light is red when one button is pressed and green when both are, and my Two-Color Light is turned in once.",
-      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "weeklyDeliverable": "Turned in Sunday night: your Binary Adder doc: a screenshot of your logic.ly full adder, its truth table, and 1 sentence on what Sum and Carry mean. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open the Google Classroom assignment called Binary Adder. Finish your full adder in logic.ly, test all 8 rows, then fill in the Answers tab: screenshot, truth table, 1 sentence. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, my full adder gives the right Sum and Carry for all 8 rows, and my Binary Adder doc is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.13 — Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.",
       "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: the 3-column truth table: buttons, red, green (7 min)",
-        "Hint: red = XOR (74HC86), green = AND (74HC08) (3 min)",
-        "You do: build it and test all 4 rows (20 min)",
-        "Screenshot + final check + turn in (10 min)"
+        "We do: join the two carries with an OR gate (5 min)",
+        "You do: finish the full adder and test all 8 rows (17 min)",
+        "Screenshot + fill in the Answers tab (10 min)",
+        "Final check + turn in once (8 min)"
       ],
-      "connections": "This week your gates became real chips. Today you combine two chips into a two-color light and turn in once. Next week is Circuit Challenges: nothing graded."
+      "connections": "This week you counted in binary and built a half adder. Today you finish a full adder, the circuit inside every calculator, and turn in once. Next week is career week."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
-      "workingNow": "Open the Google Classroom assignment called Two-Color Light. One button = red, both buttons = green. Fill in the truth table first, then build it, test every row, and turn in once.",
-      "smartGoal": "By the end of class, my light is red when one button is pressed and green when both are, and my Two-Color Light is turned in once.",
-      "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
+      "weeklyDeliverable": "Turned in Sunday night: your Binary Adder doc: a screenshot of your logic.ly full adder, its truth table, and 1 sentence on what Sum and Carry mean. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open the Google Classroom assignment called Binary Adder. Finish your full adder in logic.ly, test all 8 rows, then fill in the Answers tab: screenshot, truth table, 1 sentence. Turn in once at the end of class.",
+      "smartGoal": "By the end of class, my full adder gives the right Sum and Carry for all 8 rows, and my Binary Adder doc is turned in once.",
+      "contentStandard": "CA CS Standards 6-8.AP.13 — Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.",
       "eldStandard": "ELD.PI.6-8.10 — Writing literary and informational texts to present, describe, and explain ideas and information, using appropriate technology.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (5 min)",
-        "You do: the 3-column truth table: buttons, red, green (7 min)",
-        "Hint: red = XOR (74HC86), green = AND (74HC08) (3 min)",
-        "You do: build it and test all 4 rows (20 min)",
-        "Screenshot + final check + turn in (10 min)"
+        "We do: join the two carries with an OR gate (5 min)",
+        "You do: finish the full adder and test all 8 rows (17 min)",
+        "Screenshot + fill in the Answers tab (10 min)",
+        "Final check + turn in once (8 min)"
       ],
-      "connections": "This week your gates became real chips. Today you combine two chips into a two-color light and turn in once. Next week is Circuit Challenges: nothing graded."
+      "connections": "This week you counted in binary and built a half adder. Today you finish a full adder, the circuit inside every calculator, and turn in once. Next week is career week."
     }
   }
 }

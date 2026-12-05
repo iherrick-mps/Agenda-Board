@@ -1,0 +1,323 @@
+{
+ "title": "Monday Teacher Plan",
+ "note": "New this week: no classroom expectations quiz. One Blooket per grade covers the whole week and is played every day, so Monday is a first try. No class Friday (minimum day): Thursday is turn-in day. 8th measures a circuit with a multimeter; 7th and 6th count in binary in logic.ly.",
+ "periods": {
+  "4th Period": {
+   "grade": "8th Grade",
+   "topic": "Circuits 9: Measure It (multimeter: current and voltage)",
+   "goal": "By the end of class, I can measure voltage and current with the TinkerCAD multimeter and explain what the resistor does to them.",
+   "bloom": "Understand / Apply",
+   "exitTicket": "When you made the resistor bigger, what happened to the current, and why?",
+   "prep": [
+    "Import 8th_Week_Dec7_Blooket_Electrical_Basics.csv (one set for the whole week)",
+    "Post 8th_Mon_Dec7_Circuits_9_Measure_It as the assignment Circuits 9: Measure It, with the exit ticket question",
+    "Build the circuit once yourself in TinkerCAD and write down the three real readings (see the key below)",
+    "Check the names in the handout against TinkerCAD: 9V Battery, Multimeter, Mode: Amperage / Voltage"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket: this week's quiz, first try",
+     "do": "Host 8th_Week_Dec7_Blooket_Electrical_Basics. Say before you start: this set has every question for the whole week, so today most of it is new. Today's score is the starting line.",
+     "why": "A pre-test primes students for what is coming and makes growth visible by Thursday (Maslow: it is safe to be wrong today).",
+     "tips": [
+      "Write today's class accuracy on the board. Run the same set Tue, Wed and Thu and watch it climb.",
+      "No grade comes from this. Say so."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review + today's goal",
+     "do": "Do not re-teach the whole quiz. Pick the 2 or 3 questions about TODAY, show them, and say: by the end of class you can answer these. Then read the goal aloud and have a student restate it.",
+     "why": "Students know the target before they start, and see which questions today unlocks.",
+     "tips": [
+      "Come back to the goal mid-lesson and again before the exit ticket.",
+      "New this week: no classroom expectations quiz on Monday."
+     ]
+    },
+    {
+     "min": 10,
+     "title": "I do: voltage, current, resistance, and where a multimeter goes",
+     "do": "Three words with the hose picture: voltage is the push, current is the flow, resistance pinches the hose. Then build the loop live: battery, 470 ohm resistor, LED, multimeter in Amperage mode IN the loop. Start the simulation and read the number aloud.",
+     "why": "Gradual release: Round 1 is fully worked so every student has one guaranteed reading. 10-2: stop after the three words for a 2-minute turn-and-talk.",
+     "tips": [
+      "Tie it to the How Electricity Works video: same volts, amps, ohms.",
+      "Say the key rule twice: current, in the loop; voltage, across.",
+      "Students build along with you: this is steps 1 to 6 in the handout."
+     ]
+    },
+    {
+     "min": 20,
+     "title": "You do: measure your LED circuit with 3 resistors",
+     "do": "Students change only the resistor: 1 k ohm, then 10 k ohm. They say a prediction to a neighbor before each run, then read the meter and look at the LED.",
+     "why": "Bloom: Apply. Change one variable, predict, then measure.",
+     "tips": [
+      "KEY (expected, confirm in your own build): 470 ohm is about 15 mA, 1 k ohm about 7 mA, 10 k ohm about 0.7 mA, and the LED gets dimmer each time.",
+      "Do not give out the Round 2 and 3 numbers. The success check is the direction: bigger resistor, less current.",
+      "Most common problem: meter reads 0 because it is beside the loop, not in it.",
+      "Assign competence: name a student who predicted out loud before running."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Compare readings with your table",
+     "do": "Tables compare their three readings. Then everyone moves the meter out of the loop, sets it to Voltage, and puts a probe on each end of the battery.",
+     "why": "Revisit the goal: they have now measured both current and voltage.",
+     "tips": [
+      "KEY: the battery reads 9 V.",
+      "Ask: did everyone's current go the same direction? Why?"
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal: who can now measure current and voltage?",
+     "why": "The one turn-in. It is answered directly from what they just did.",
+     "tips": [
+      "Full-credit idea: the current went down because a bigger resistor fights the flow more.",
+      "Future Engineer answers go under the exit ticket for 1 KB point."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Multimeter wired across the battery while in Amperage mode: TinkerCAD shows a huge current. Move it into the loop",
+    "Resistor unit left on a milli or mega setting instead of ohms or k ohms",
+    "Students who rebuild from scratch each round: they only need to click the resistor and change the number"
+   ]
+  },
+  "6th Period": {
+   "grade": "7th Grade",
+   "topic": "Count in Binary (4 switches, 0 to 15)",
+   "goal": "By the end of class, I can show any number from 0 to 15 with four switches in logic.ly.",
+   "bloom": "Understand / Apply",
+   "exitTicket": "Which switches are ON to show the number 10, and how do you know?",
+   "prep": [
+    "Import 7th_Week_Dec7_Blooket_Binary_Adders.csv (one set for the whole week; 6th and 7th have the same questions)",
+    "Print 7th_Mon_Dec7_Count_in_Binary (3 pages) and post the assignment Count in Binary with the exit ticket question",
+    "Open logic.ly/demo and confirm two things: you can label a switch by clicking it, and there is a 4-Bit Digit under Outputs. If there is no digit display, skip Check it with a display",
+    "Find which pin of the 4-Bit Digit is the 1s pin so you can demo it"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket: this week's quiz, first try",
+     "do": "Host 7th_Week_Dec7_Blooket_Binary_Adders. Say before you start: this set has every question for the whole week, so today most of it is new. Today's score is the starting line.",
+     "why": "A pre-test primes students for what is coming and makes growth visible by Thursday (Maslow: it is safe to be wrong today).",
+     "tips": [
+      "Write today's class accuracy on the board. Run the same set Tue, Wed and Thu and watch it climb.",
+      "No grade comes from this. Say so."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review + today's goal",
+     "do": "Do not re-teach the whole quiz. Pick the 2 or 3 questions about TODAY, show them, and say: by the end of class you can answer these. Then read the goal aloud and have a student restate it.",
+     "why": "Students know the target before they start, and see which questions today unlocks.",
+     "tips": [
+      "Come back to the goal mid-lesson and again before the exit ticket.",
+      "New this week: no classroom expectations quiz on Monday."
+     ]
+    },
+    {
+     "min": 6,
+     "title": "Grade check: Infinite Campus + form",
+     "do": "Students open Infinite Campus, find their overall grade, and fill out the Weekly Grade Check-In form.",
+     "why": "Students own their grade while there is still time to fix it: this is the last graded week of the semester.",
+     "tips": [
+      "Keep grades private.",
+      "Below 70%: point to the regrade form and Tuesday tutoring 3:15 to 4:00.",
+      "Missing work is still accepted for full credit. Exit tickets cannot be redone."
+     ]
+    },
+    {
+     "min": 7,
+     "title": "I do: binary, switches worth 8, 4, 2, 1",
+     "do": "Hold up four fingers as four switches, or draw four cards: 8, 4, 2, 1. Show 5 as 4 + 1 = 0101. Then show 3 and ask the class to call out which cards are on.",
+     "why": "Pre-teach the vocabulary (bit, binary) with a picture before the tool. The worked example is the one in the handout.",
+     "tips": [
+      "Key rule, said twice: add up the switches that are ON.",
+      "Ask why each switch is double the last: let two or three students try before you answer.",
+      "10-2: one minute of partner talk on 'how would you show 7?'"
+     ]
+    },
+    {
+     "min": 8,
+     "title": "We do: build the counter in logic.ly",
+     "do": "Together: logic.ly/demo, 4 Toggle Switches one under the other, label them 8, 4, 2, 1, wire each to its own Light Bulb. Everyone shows 5.",
+     "why": "Gradual release: the build is done together so the You do is about numbers, not wiring.",
+     "tips": [
+      "They know switches, bulbs and wires from last week.",
+      "If labeling is slow, students can skip labels and remember top = 8."
+     ]
+    },
+    {
+     "min": 14,
+     "title": "You do: show 3, 6, 9, 12, 15, then check with the digit",
+     "do": "Students make each number and say the bits to a partner. Then they add the 4-Bit Digit, wire the switches to it, and check their numbers.",
+     "why": "Bloom: Apply. The digit display lets them check themselves without you.",
+     "tips": [
+      "KEY: 3 = 0011, 6 = 0110, 9 = 1001, 12 = 1100, 15 = 1111. Do not hand these out.",
+      "Stuck students: start with the biggest switch that fits, then add smaller ones.",
+      "10 to 15 show as A to F on the digit. Say it is normal, it is another way to write those numbers.",
+      "35 students: do the digit display as a class demo if wiring 4 more wires is slow.",
+      "Assign competence: name a student who explained their bits clearly to a partner."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal: thumbs up if you can show any number from 0 to 15.",
+     "why": "The one turn-in. It is a number they have not made yet, so it shows whether the rule transferred.",
+     "tips": [
+      "KEY: the 8 and the 2 switches, because 8 + 2 = 10 (1010).",
+      "Speech-to-text or dictating to you is fine. Spelling is not graded."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students reading the bits right to left, or labeling the switches 1, 2, 3, 4",
+    "Digit display wired upside down: turn on only the 1 switch, and if it does not show 1, swap the wires top to bottom",
+    "Students off task in other logic.ly demos"
+   ]
+  },
+  "7th Period": {
+   "grade": "6th Grade",
+   "topic": "Count in Binary (4 switches, 0 to 15)",
+   "goal": "By the end of class, I can show any number from 0 to 15 with four switches in logic.ly.",
+   "bloom": "Understand / Apply",
+   "exitTicket": "Which switches are ON to show the number 10, and how do you know?",
+   "prep": [
+    "Import 6th_Week_Dec7_Blooket_Binary_Adders.csv (one set for the whole week; 6th and 7th have the same questions)",
+    "Print 6th_Mon_Dec7_Count_in_Binary (3 pages) and post the assignment Count in Binary with the exit ticket question",
+    "Open logic.ly/demo and confirm two things: you can label a switch by clicking it, and there is a 4-Bit Digit under Outputs. If there is no digit display, skip Check it with a display",
+    "Find which pin of the 4-Bit Digit is the 1s pin so you can demo it"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket: this week's quiz, first try",
+     "do": "Host 6th_Week_Dec7_Blooket_Binary_Adders. Say before you start: this set has every question for the whole week, so today most of it is new. Today's score is the starting line.",
+     "why": "A pre-test primes students for what is coming and makes growth visible by Thursday (Maslow: it is safe to be wrong today).",
+     "tips": [
+      "Write today's class accuracy on the board. Run the same set Tue, Wed and Thu and watch it climb.",
+      "No grade comes from this. Say so."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review + today's goal",
+     "do": "Do not re-teach the whole quiz. Pick the 2 or 3 questions about TODAY, show them, and say: by the end of class you can answer these. Then read the goal aloud and have a student restate it.",
+     "why": "Students know the target before they start, and see which questions today unlocks.",
+     "tips": [
+      "Come back to the goal mid-lesson and again before the exit ticket.",
+      "New this week: no classroom expectations quiz on Monday."
+     ]
+    },
+    {
+     "min": 6,
+     "title": "Grade check: Infinite Campus + form",
+     "do": "Students open Infinite Campus, find their overall grade, and fill out the Weekly Grade Check-In form.",
+     "why": "Students own their grade while there is still time to fix it: this is the last graded week of the semester.",
+     "tips": [
+      "Keep grades private.",
+      "Below 70%: point to the regrade form and Tuesday tutoring 3:15 to 4:00.",
+      "Missing work is still accepted for full credit. Exit tickets cannot be redone."
+     ]
+    },
+    {
+     "min": 7,
+     "title": "I do: binary, switches worth 8, 4, 2, 1",
+     "do": "Hold up four fingers as four switches, or draw four cards: 8, 4, 2, 1. Show 5 as 4 + 1 = 0101. Then show 3 and ask the class to call out which cards are on.",
+     "why": "Pre-teach the vocabulary (bit, binary) with a picture before the tool. The worked example is the one in the handout.",
+     "tips": [
+      "Key rule, said twice: add up the switches that are ON.",
+      "Ask why each switch is double the last: let two or three students try before you answer.",
+      "10-2: one minute of partner talk on 'how would you show 7?'"
+     ]
+    },
+    {
+     "min": 8,
+     "title": "We do: build the counter in logic.ly",
+     "do": "Together: logic.ly/demo, 4 Toggle Switches one under the other, label them 8, 4, 2, 1, wire each to its own Light Bulb. Everyone shows 5.",
+     "why": "Gradual release: the build is done together so the You do is about numbers, not wiring.",
+     "tips": [
+      "They know switches, bulbs and wires from last week.",
+      "If labeling is slow, students can skip labels and remember top = 8."
+     ]
+    },
+    {
+     "min": 14,
+     "title": "You do: show 3, 6, 9, 12, 15, then check with the digit",
+     "do": "Students make each number and say the bits to a partner. Then they add the 4-Bit Digit, wire the switches to it, and check their numbers.",
+     "why": "Bloom: Apply. The digit display lets them check themselves without you.",
+     "tips": [
+      "KEY: 3 = 0011, 6 = 0110, 9 = 1001, 12 = 1100, 15 = 1111. Do not hand these out.",
+      "Stuck students: start with the biggest switch that fits, then add smaller ones.",
+      "10 to 15 show as A to F on the digit. Say it is normal, it is another way to write those numbers.",
+      "6th wants challenge: push Find the pattern or A fifth switch in Future Engineer.",
+      "Assign competence: name a student who explained their bits clearly to a partner."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal: thumbs up if you can show any number from 0 to 15.",
+     "why": "The one turn-in. It is a number they have not made yet, so it shows whether the rule transferred.",
+     "tips": [
+      "KEY: the 8 and the 2 switches, because 8 + 2 = 10 (1010).",
+      "Speech-to-text or dictating to you is fine. Spelling is not graded."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students reading the bits right to left, or labeling the switches 1, 2, 3, 4",
+    "Digit display wired upside down: turn on only the 1 switch, and if it does not show 1, swap the wires top to bottom",
+    "Students off task in other logic.ly demos"
+   ]
+  }
+ },
+ "accommodations": [
+  [
+   "All students",
+   "Agenda on the board, goal read after the Blooket and again before the exit ticket, numbered steps, a fully worked Round 1, checklists, two sentence frames on every exit ticket, think time before cold calls, frequent check-ins, positive reinforcement."
+  ],
+  [
+   "English learners",
+   "Key words tied to pictures (the hose for volts, amps, ohms; the 8-4-2-1 cards for bits), partner talk before writing, two sentence frames, Immersive Reader on Google Classroom, grade the idea and not the English."
+  ],
+  [
+   "Dyslexic learners",
+   "Lexend Deca at 13 pt with 1.5 spacing, steps read aloud, numbers and tables instead of long text, speech-to-text OK for exit tickets, spelling not graded."
+  ],
+  [
+   "ADHD learners",
+   "Short timed chunks with a visual timer, click-and-test movement in the simulators, say-it-to-a-partner instead of writing, preferential seating near the demo, break pass, discreet redirection."
+  ],
+  [
+   "IEP / 504",
+   "Extended time, dictated answers, intentional partners, calm-down space. Floors: 8th takes the 470 ohm reading and one more, then answers with a frame; 7th and 6th show 3 and 6, then answer the exit ticket with a frame."
+  ],
+  [
+   "Advanced",
+   "Future Engineer (OPTIONAL) in each handout: pick one, 1 KB point."
+  ]
+ ],
+ "frameworks": [
+  [
+   "Project-Based Learning",
+   "8th builds toward Thursday's Electrical Engineering Basics doc; 7th and 6th build toward a working full adder, the circuit inside every calculator, as their last product of the semester."
+  ],
+  [
+   "Complex Instruction",
+   "Predictions and bits are said aloud to a partner; publicly assign competence for a clear prediction, a found wiring mistake, or a clear explanation. No one is good at all of this; everyone is good at some of it."
+  ],
+  [
+   "Maslow's Hierarchy",
+   "The week-long Blooket is framed as a starting line, not a grade. One turn-in, a predictable routine, a worked first round, 'you are not behind'."
+  ],
+  [
+   "Bloom's Taxonomy",
+   "Understand (three words; place value) into Apply (measure with three resistors; show five numbers). The week climbs to Analyze and Create by Thursday."
+  ]
+ ]
+}

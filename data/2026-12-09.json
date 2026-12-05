@@ -3,7 +3,7 @@
   "periods": {
     "4th Period": {
       "grade": "8th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Electrical Engineering Basics doc (your circuit links for the week, your multimeter readings, 3 answers about voltage, current and resistance). You turn it in once, at the end of Thursday's class.",
+      "weeklyDeliverable": "Turned in Sunday night: your Electrical Engineering Basics doc (screenshots of your circuits for the week, your multimeter readings, 3 answers about voltage, current and resistance). You turn it in once, at the end of Thursday's class.",
       "workingNow": "Open the Google Classroom assignment called Circuits 11: Light Sensor. Read the instructions, follow them, then fill out the exit ticket when you are done.",
       "smartGoal": "By the end of class, my night-light turns its LED on when the photoresistor reads dark.",
       "contentStandard": "CA CS Standards 6-8.CS.2 — Design projects that combine hardware and software components to collect and exchange data.",
@@ -19,35 +19,35 @@
     },
     "6th Period": {
       "grade": "7th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
-      "workingNow": "There's no NOT chip in TinkerCAD. Use the 74HC00 NAND with both inputs on the same button: that's a NOT. Test it.",
-      "smartGoal": "By the end of class, my LED is ON when the button is NOT pressed, using a NAND chip as a NOT.",
-      "contentStandard": "CA CS Standards 6-8.CS.3 — Systematically identify and fix problems with computing devices and their components.",
+      "weeklyDeliverable": "Turned in Sunday night: your Binary Adder doc: a screenshot of your logic.ly full adder, its truth table, and 1 sentence on what Sum and Carry mean. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open the Google Classroom assignment called One Plus One Plus One. Read the instructions, follow them, then fill out the exit ticket when you are done.",
+      "smartGoal": "By the end of class, I can fill in the Sum and Carry for all 8 rows of a full adder by counting the 1s.",
+      "contentStandard": "CA CS Standards 6-8.AP.13 — Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (3 min)",
-        "Puzzle: NAND with both inputs tied together: fill in the table (5 min)",
-        "You do: build the NOT and test it (12 min)",
-        "Exit Ticket: why does a NAND with both inputs tied act like NOT? (5 min)"
+        "We do: 1 + 1 + 1, count the 1s, fill in 8 rows (9 min)",
+        "You do: start the full adder with two half adders (9 min)",
+        "Exit Ticket: 1 + 1 + 1 in binary (4 min)"
       ],
-      "connections": "This week you wired AND and OR chips. Today you turn a NAND into a NOT. Tomorrow you build the two-color light and turn in once."
+      "connections": "Yesterday your half adder added two bits. Today you add three, because a carry has to go somewhere. Tomorrow you finish the full adder and turn in once."
     },
     "7th Period": {
       "grade": "6th Grade",
-      "weeklyDeliverable": "Turned in Sunday night: your Two-Color Light: a screenshot of your TinkerCAD circuit (one button makes it red, both buttons make it green), its truth table, and 1 sentence on which chip runs each color. You turn it in once, at the end of Thursday's class.",
-      "workingNow": "There's no NOT chip in TinkerCAD. Use the 74HC00 NAND with both inputs on the same button: that's a NOT. Test it.",
-      "smartGoal": "By the end of class, my LED is ON when the button is NOT pressed, using a NAND chip as a NOT.",
-      "contentStandard": "CA CS Standards 6-8.CS.3 — Systematically identify and fix problems with computing devices and their components.",
+      "weeklyDeliverable": "Turned in Sunday night: your Binary Adder doc: a screenshot of your logic.ly full adder, its truth table, and 1 sentence on what Sum and Carry mean. You turn it in once, at the end of Thursday's class.",
+      "workingNow": "Open the Google Classroom assignment called One Plus One Plus One. Read the instructions, follow them, then fill out the exit ticket when you are done.",
+      "smartGoal": "By the end of class, I can fill in the Sum and Carry for all 8 rows of a full adder by counting the 1s.",
+      "contentStandard": "CA CS Standards 6-8.AP.13 — Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.",
       "eldStandard": "ELD.PI.6-8.12 — Selecting and applying varied and precise vocabulary and other language resources to effectively convey ideas.",
       "agenda": [
         "Blooket quiz (5 min)",
         "Review quiz answers + today's goal (3 min)",
-        "Puzzle: NAND with both inputs tied together: fill in the table (5 min)",
-        "You do: build the NOT and test it (12 min)",
-        "Exit Ticket: why does a NAND with both inputs tied act like NOT? (5 min)"
+        "We do: 1 + 1 + 1, count the 1s, fill in 8 rows (9 min)",
+        "You do: start the full adder with two half adders (9 min)",
+        "Exit Ticket: 1 + 1 + 1 in binary (4 min)"
       ],
-      "connections": "This week you wired AND and OR chips. Today you turn a NAND into a NOT. Tomorrow you build the two-color light and turn in once."
+      "connections": "Yesterday your half adder added two bits. Today you add three, because a carry has to go somewhere. Tomorrow you finish the full adder and turn in once."
     }
   }
 }
