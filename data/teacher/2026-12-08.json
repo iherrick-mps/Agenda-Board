@@ -1,0 +1,326 @@
+{
+ "title": "Tuesday Teacher Plan",
+ "note": "Same week-long Blooket as Monday: post today's accuracy next to Monday's. 8th builds series and parallel LED circuits and compares them. 7th and 6th design a half adder from its truth table. The exit ticket is the only turn-in.",
+ "periods": {
+  "4th Period": {
+   "grade": "8th Grade",
+   "topic": "Circuits 10: Series and Parallel",
+   "goal": "By the end of class, I can build series and parallel LED circuits and explain why one is dimmer.",
+   "bloom": "Apply / Analyze",
+   "exitTicket": "Would you wire string lights in series or in parallel, and why?",
+   "prep": [
+    "Blooket: reuse 8th_Week_Dec7_Blooket_Electrical_Basics (nothing new to import)",
+    "Post 8th_Tue_Dec8_Circuits_10_Series_and_Parallel as the assignment Circuits 10: Series and Parallel, with the exit ticket question",
+    "Build both circuits once yourself and write down the real readings (see the key below)",
+    "Have your Circuits 9 from Monday open to point back to the 15 mA reading"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 8th_Week_Dec7_Blooket_Electrical_Basics again: the same week-long set as Monday. Post today's class accuracy next to Monday's.",
+     "why": "Spiral review plus a preview. Students see their own growth from Monday (Maslow: safe to not know the later questions yet).",
+     "tips": [
+      "Say it again: the questions about Wednesday and Thursday are supposed to feel new.",
+      "Note which of MONDAY's questions are still missed."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question from Monday's material. Then show the questions today unlocks (series, parallel, pulling out one LED, string lights) and read the goal aloud; a student restates it.",
+     "why": "Students know the target and which questions they will own by the end of class.",
+     "tips": [
+      "Likely most-missed from Monday: where the multimeter goes for current (in the loop) versus voltage (across).",
+      "Come back to the goal mid-lesson and again before the exit ticket."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "I do: series is one path, parallel is many paths",
+     "do": "Show the diagram. Trace the one series loop with your finger, then the two parallel paths. Build the series circuit live while students build along (We do steps 1 to 4) and read the meter aloud.",
+     "why": "Gradual release: Round 1 is fully worked, and it connects to Monday's single-LED reading.",
+     "tips": [
+      "Say the contrast twice: series, one path through everything; parallel, a path for each LED.",
+      "10-2: after the diagram, one minute of partner talk: which one do you think is brighter, and why?",
+      "KEY (expected, confirm in your own build): series reads about 10 mA."
+     ]
+    },
+    {
+     "min": 22,
+     "title": "You do: build both and measure them",
+     "do": "Students finish the series circuit if needed, then build the parallel circuit on the right side of the same design. They predict to a neighbor before pressing Start, then read the meter and compare brightness.",
+     "why": "Bloom: Apply into Analyze. Same resistor, one change (the wiring), predict, then measure.",
+     "tips": [
+      "KEY (expected): the meter in one parallel path reads about 15 mA, the same as one LED alone on Monday. Series LEDs are dimmer. Do not give this out.",
+      "Why series is dimmer: the two LEDs share the battery's push, so less current flows through each.",
+      "Most common problem: both parallel LEDs sharing one resistor, or path 2 never getting back to battery minus.",
+      "Two wires can start from the same battery terminal. Model it once.",
+      "Floor for students who need it: finish the series circuit and watch a neighbor's parallel circuit run.",
+      "Assign competence: name a student who predicted out loud and was willing to be wrong."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Unplug one LED in each: what happens?",
+     "do": "Everyone predicts, then deletes one LED from the series circuit and runs it, puts it back, and repeats in parallel.",
+     "why": "This is the evidence for the exit ticket, and it revisits the goal: they can now explain a difference between the two.",
+     "tips": [
+      "KEY: series, the other LED goes out (the one path is broken). Parallel, the other stays on (its own path is still closed).",
+      "Remind them to put both LEDs back: this design is screenshotted Thursday."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal: who can say why series is dimmer?",
+     "why": "The one turn-in, answered from what they just saw.",
+     "tips": [
+      "Full-credit idea: parallel, because when one bulb goes out the others stay on (each has its own path).",
+      "A student who argues for series with a real reason (fewer wires, cheaper) and names the tradeoff also has the idea.",
+      "Future Engineer answers go under the exit ticket for 1 KB point."
+     ]
+    }
+   ],
+   "watchFor": [
+    "A parallel path with no resistor: the LED shows a warning star",
+    "Meter left in Voltage mode from Monday's last step",
+    "Students building parallel in a new design: fine, but they cannot compare brightness side by side"
+   ]
+  },
+  "6th Period": {
+   "grade": "7th Grade",
+   "topic": "Half Adder (Sum and Carry)",
+   "goal": "By the end of class, my half adder in logic.ly shows the right Sum and Carry for all 4 rows.",
+   "bloom": "Apply / Create",
+   "exitTicket": "What do your Sum and Carry lights show for 1 + 1, and why?",
+   "prep": [
+    "Blooket: reuse 7th_Week_Dec7_Blooket_Binary_Adders (nothing new to import)",
+    "Print 7th_Tue_Dec8_Half_Adder (3 pages) and post the assignment Half Adder with the exit ticket question",
+    "Have logic.ly/demo open with nothing built",
+    "Decide partner-check pairs ahead of time"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 7th_Week_Dec7_Blooket_Binary_Adders again: the same week-long set as Monday. Post today's class accuracy next to Monday's.",
+     "why": "Spiral review plus a preview. Students see their own growth from Monday (Maslow: safe to not know the later questions yet).",
+     "tips": [
+      "Say it again: the questions about Wednesday and Thursday are supposed to feel new.",
+      "Note which of MONDAY's questions are still missed."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question from Monday's material. Then show the questions today unlocks (1 + 1 in binary, Sum and Carry, which gate makes each) and read the goal aloud; a student restates it.",
+     "why": "Students know the target and which questions they will own by the end of class.",
+     "tips": [
+      "Likely most-missed from Monday: which switches show a number (for example 6 = the 4 and the 2), or the biggest 4-bit number (15).",
+      "Come back to the goal mid-lesson and again before the exit ticket."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "I do: adding in binary, 1 + 1 = 10",
+     "do": "Start from what they know: 9 + 1 has no single digit, so you carry and write 10. Binary runs out at 1, so 1 + 1 carries too: 10, read 'one-zero', meaning one 2 and zero 1s. Point to the picture: the left bit is Carry, the right bit is Sum.",
+     "why": "Pre-teach Sum and Carry with a picture and a familiar idea before the tool.",
+     "tips": [
+      "Never say 'ten' for binary 10. Say 'one-zero'.",
+      "Connect to Monday: the Carry is the 2 switch, the Sum is the 1 switch.",
+      "10-2: one minute of partner talk: what is 1 + 0 as two bits?"
+     ]
+    },
+    {
+     "min": 7,
+     "title": "We do: fill in the Sum and Carry table",
+     "do": "Fill in rows 2 to 4 together on paper. Cold-call with think time; have a second student restate each answer.",
+     "why": "Guided notes. The table is the spec they design from in the next step.",
+     "tips": [
+      "KEY (Carry, Sum): 0+1 is 0 1. 1+0 is 0 1. 1+1 is 1 0.",
+      "Check every paper before moving on: a wrong table means a wrong circuit."
+     ]
+    },
+    {
+     "min": 17,
+     "title": "You do: design a circuit for Sum, then one for Carry",
+     "do": "Students build two switches (A, B), then choose a gate whose table matches the Sum column and a gate that matches the Carry column, each to its own labeled bulb. They test all 4 rows.",
+     "why": "Bloom: Create. Same skill as Friday's mystery truth table, now with a purpose. Do not tell them the gates.",
+     "tips": [
+      "KEY: Sum is XOR. Carry is AND. Do not give this out; ask 'when is that column ON?' instead.",
+      "Sum without XOR also works: (A OR B) AND NOT (A AND B). Accept any circuit that matches all 4 rows.",
+      "Common mistake: OR for Sum. It fails on the 1 + 1 row. Ask them to test that row.",
+      "One switch can feed two gates: drag a second wire from the same switch.",
+      "35 students: have finished students become testers for their table.",
+      "Assign competence: name a student who found their own wrong row by testing."
+     ]
+    },
+    {
+     "min": 3,
+     "title": "Partner check: test all 4 rows on a partner's adder",
+     "do": "Partners swap seats and flip through all 4 rows on each other's circuit, comparing the bulbs to the table.",
+     "why": "Complex Instruction: the tester has real authority. Also revisits the goal: right Sum and Carry for all 4 rows.",
+     "tips": [
+      "If a row is wrong, the builder fixes it, not the tester."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal with thumbs: all 4 rows right?",
+     "why": "The one turn-in, answered by looking at their own circuit.",
+     "tips": [
+      "KEY: Sum is 0 (off) and Carry is 1 (on), because 1 + 1 = 10 in binary.",
+      "Speech-to-text or dictating to you is fine. Spelling is not graded.",
+      "Tell them tomorrow's question: what if there are three 1s to add?"
+     ]
+    }
+   ],
+   "watchFor": [
+    "Sum and Carry bulbs swapped or unlabeled",
+    "Students who used separate switches for each gate instead of sharing A and B",
+    "Students stuck choosing a gate for more than 5 minutes: point them to the Stuck list, then to trying gates one at a time"
+   ]
+  },
+  "7th Period": {
+   "grade": "6th Grade",
+   "topic": "Half Adder (Sum and Carry)",
+   "goal": "By the end of class, my half adder in logic.ly shows the right Sum and Carry for all 4 rows.",
+   "bloom": "Apply / Create",
+   "exitTicket": "What do your Sum and Carry lights show for 1 + 1, and why?",
+   "prep": [
+    "Blooket: reuse 6th_Week_Dec7_Blooket_Binary_Adders (nothing new to import)",
+    "Print 6th_Tue_Dec8_Half_Adder (3 pages) and post the assignment Half Adder with the exit ticket question",
+    "Have logic.ly/demo open with nothing built",
+    "Decide partner-check pairs ahead of time"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 6th_Week_Dec7_Blooket_Binary_Adders again: the same week-long set as Monday. Post today's class accuracy next to Monday's.",
+     "why": "Spiral review plus a preview. Students see their own growth from Monday (Maslow: safe to not know the later questions yet).",
+     "tips": [
+      "Say it again: the questions about Wednesday and Thursday are supposed to feel new.",
+      "Note which of MONDAY's questions are still missed."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question from Monday's material. Then show the questions today unlocks (1 + 1 in binary, Sum and Carry, which gate makes each) and read the goal aloud; a student restates it.",
+     "why": "Students know the target and which questions they will own by the end of class.",
+     "tips": [
+      "Likely most-missed from Monday: which switches show a number (for example 6 = the 4 and the 2), or the biggest 4-bit number (15).",
+      "Come back to the goal mid-lesson and again before the exit ticket."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "I do: adding in binary, 1 + 1 = 10",
+     "do": "Start from what they know: 9 + 1 has no single digit, so you carry and write 10. Binary runs out at 1, so 1 + 1 carries too: 10, read 'one-zero', meaning one 2 and zero 1s. Point to the picture: the left bit is Carry, the right bit is Sum.",
+     "why": "Pre-teach Sum and Carry with a picture and a familiar idea before the tool.",
+     "tips": [
+      "Never say 'ten' for binary 10. Say 'one-zero'.",
+      "Connect to Monday: the Carry is the 2 switch, the Sum is the 1 switch.",
+      "10-2: one minute of partner talk: what is 1 + 0 as two bits?"
+     ]
+    },
+    {
+     "min": 7,
+     "title": "We do: fill in the Sum and Carry table",
+     "do": "Fill in rows 2 to 4 together on paper. Cold-call with think time; have a second student restate each answer.",
+     "why": "Guided notes. The table is the spec they design from in the next step.",
+     "tips": [
+      "KEY (Carry, Sum): 0+1 is 0 1. 1+0 is 0 1. 1+1 is 1 0.",
+      "Check every paper before moving on: a wrong table means a wrong circuit."
+     ]
+    },
+    {
+     "min": 17,
+     "title": "You do: design a circuit for Sum, then one for Carry",
+     "do": "Students build two switches (A, B), then choose a gate whose table matches the Sum column and a gate that matches the Carry column, each to its own labeled bulb. They test all 4 rows.",
+     "why": "Bloom: Create. Same skill as Friday's mystery truth table, now with a purpose. Do not tell them the gates.",
+     "tips": [
+      "KEY: Sum is XOR. Carry is AND. Do not give this out; ask 'when is that column ON?' instead.",
+      "Sum without XOR also works: (A OR B) AND NOT (A AND B). Accept any circuit that matches all 4 rows.",
+      "Common mistake: OR for Sum. It fails on the 1 + 1 row. Ask them to test that row.",
+      "One switch can feed two gates: drag a second wire from the same switch.",
+      "6th wants challenge: push No shortcut in Future Engineer.",
+      "Assign competence: name a student who found their own wrong row by testing."
+     ]
+    },
+    {
+     "min": 3,
+     "title": "Partner check: test all 4 rows on a partner's adder",
+     "do": "Partners swap seats and flip through all 4 rows on each other's circuit, comparing the bulbs to the table.",
+     "why": "Complex Instruction: the tester has real authority. Also revisits the goal: right Sum and Carry for all 4 rows.",
+     "tips": [
+      "If a row is wrong, the builder fixes it, not the tester."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal with thumbs: all 4 rows right?",
+     "why": "The one turn-in, answered by looking at their own circuit.",
+     "tips": [
+      "KEY: Sum is 0 (off) and Carry is 1 (on), because 1 + 1 = 10 in binary.",
+      "Speech-to-text or dictating to you is fine. Spelling is not graded.",
+      "Tell them tomorrow's question: what if there are three 1s to add?"
+     ]
+    }
+   ],
+   "watchFor": [
+    "Sum and Carry bulbs swapped or unlabeled",
+    "Students who used separate switches for each gate instead of sharing A and B",
+    "Students stuck choosing a gate for more than 5 minutes: point them to the Stuck list, then to trying gates one at a time"
+   ]
+  }
+ },
+ "accommodations": [
+  [
+   "All students",
+   "Agenda on the board, goal read after the Blooket and again before the exit ticket, numbered steps, a fully worked first round, checklists, two sentence frames on every exit ticket, think time before cold calls, frequent check-ins, positive reinforcement."
+  ],
+  [
+   "English learners",
+   "Key words tied to diagrams (one path versus a path for each; Carry and Sum boxes), partner talk before writing, two sentence frames, Immersive Reader on Google Classroom, grade the idea and not the English."
+  ],
+  [
+   "Dyslexic learners",
+   "Lexend Deca at 13 pt with 1.5 spacing, steps read aloud, 0 and 1 in tables instead of long text, speech-to-text OK for exit tickets, spelling not graded."
+  ],
+  [
+   "ADHD learners",
+   "Short timed chunks with a visual timer, click-and-test movement in the simulators, a seat swap for the partner check, predictions said aloud instead of written, break pass, discreet redirection."
+  ],
+  [
+   "IEP / 504",
+   "Extended time, dictated answers, intentional partners, calm-down space. Floors: 8th builds the series circuit and watches a neighbor's parallel circuit, then answers with a frame; 7th and 6th fill in the table with you and build the Carry gate only, then answer with a frame."
+  ],
+  [
+   "Advanced",
+   "Future Engineer (OPTIONAL) in each handout: pick one, 1 KB point."
+  ]
+ ],
+ "frameworks": [
+  [
+   "Project-Based Learning",
+   "8th adds a second circuit to Thursday's Electrical Engineering Basics doc; 7th and 6th build the first half of Thursday's full adder."
+  ],
+  [
+   "Complex Instruction",
+   "Open design task with more than one right circuit; partner testers with real authority; publicly assign competence for a prediction, a found wrong row, or a clear reason."
+  ],
+  [
+   "Maslow's Hierarchy",
+   "Same routine as every day, one turn-in, a worked first round, a stated floor, 'you are not behind'. The Blooket score is growth, not a grade."
+  ],
+  [
+   "Bloom's Taxonomy",
+   "Apply (build it) into Analyze (compare two circuits) for 8th; Apply into Create (design from a truth table) for 7th and 6th."
+  ]
+ ]
+}
