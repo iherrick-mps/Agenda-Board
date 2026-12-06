@@ -1,0 +1,319 @@
+{
+ "title": "Thursday Teacher Plan",
+ "note": "Turn-in day for all three classes (no class Friday); work is due Sunday 11:59 PM. Last run of the week-long Blooket: compare with Monday. 8th mixes a color on an RGB LED, then fills in the Electrical Engineering Basics doc. 7th and 6th finish the full adder and fill in the Binary Adder doc. Tab 2 is the one turn-in.",
+ "periods": {
+  "4th Period": {
+   "grade": "8th Grade",
+   "topic": "Electrical Engineering Basics: RGB LED + turn in",
+   "goal": "By the end of class, my RGB LED mixes a color I choose, and my Electrical Engineering Basics doc is turned in once.",
+   "bloom": "Apply / Evaluate",
+   "exitTicket": "None today: Tab 2 is the one turn-in.",
+   "prep": [
+    "Blooket: reuse 8th_Week_Dec7_Blooket_Electrical_Basics",
+    "8th_Thu_Dec10_Electrical_Engineering_Basics_TurnIn: move the TAB 2 pages into their own tab, then attach as a copy per student to the assignment Electrical Engineering Basics",
+    "Build the RGB circuit once yourself: check the leg names on the LED RGB part and that 255, 0, 0 shows red",
+    "No exit ticket question today"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 8th_Week_Dec7_Blooket_Electrical_Basics one last time. Post today's class accuracy next to Monday's, Tuesday's and Wednesday's.",
+     "why": "By today every question has been taught: this is the payoff of the week-long set.",
+     "tips": [
+      "Compare out loud with Monday's first try. Celebrate the growth as a class.",
+      "Note any question still missed: it is your re-teach for the review."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question. Read the goal aloud, then read THE POINTS box together.",
+     "why": "Students see the target and the points floor before they start (Maslow: safety).",
+     "tips": [
+      "Likely most-missed: series versus parallel (which is dimmer; what happens when one LED is pulled).",
+      "Say it plainly: one turn-in, at the end of class. Due Sunday 11:59 PM. No class tomorrow.",
+      "Today's new questions: the three RGB LED questions."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "I do: an RGB LED is three LEDs in one",
+     "do": "Show the picture: three LEDs in one bulb, three pins, one number each from 0 to 255. Run the worked example live: 255, 0, 0 is red. Change it to 255, 255, 0 and ask what they expect.",
+     "why": "Gradual release: one worked color, then a color of their own.",
+     "tips": [
+      "KEY: red + green = yellow. All three at 255 = white. All three at 0 = off.",
+      "Tie to the week: a bigger number in the code pushes more current through that color."
+     ]
+    },
+    {
+     "min": 12,
+     "title": "You do: mix your color",
+     "do": "Students wire the RGB LED (three 220 ohm resistors, Cathode to GND), copy the code from the doc, check red, then change the three numbers to a color of their own.",
+     "why": "Bloom: Apply. The color is their choice, checked against a clear success test.",
+     "tips": [
+      "Students copy the code, they do not type it.",
+      "Wrong color: two legs are swapped. Have them hover over each leg for its name.",
+      "If the wiring is taking too long at minute 8, move the student on to Tab 2. The RGB screenshot can be added by Sunday.",
+      "Assign competence: name a student who can say which three numbers made their color."
+     ]
+    },
+    {
+     "min": 15,
+     "title": "Fill in the doc: screenshots, a reading, 3 answers",
+     "do": "Students open Circuits 9, 10, 11 and 12, run each, screenshot it into Tab 2, type one multimeter reading and their color numbers, then answer the three questions with the frames.",
+     "why": "ELD: writing to explain. The three answers show understanding even where a circuit is unfinished.",
+     "tips": [
+      "Suggest answers first, screenshots second, for anyone short on time.",
+      "KEY 1: a bigger resistor makes the current smaller, because it fights the flow more.",
+      "KEY 2: in series the LEDs share one path and the battery's push, so each gets less current; in parallel each LED has its own path and the full push.",
+      "KEY 3 (with Wednesday's wiring): more light, lower resistance, bigger number.",
+      "Screenshots only: share links do not open for you.",
+      "Speech-to-text or dictating to you is fine. Own words, not pasted from AI."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "Final check + turn in",
+     "do": "Students run the Check yourself list (4 screenshots, reading and color numbers, 3 answers), then click Turn in once. Recap the goal and the week.",
+     "why": "One turn-in. The checklist catches empty boxes before they cost points.",
+     "tips": [
+      "Due Sunday 11:59 PM for anyone who needs more time.",
+      "Future Engineer box filled = 1 KB point.",
+      "Next week is choose your own adventure: nothing graded."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students still wiring the RGB LED with 10 minutes left: move them to Tab 2",
+    "Screenshots of a stopped simulation: ask them to start it first",
+    "Share links pasted instead of screenshots",
+    "Students who missed a day: they screenshot what they have and say what is missing"
+   ]
+  },
+  "6th Period": {
+   "grade": "7th Grade",
+   "topic": "Binary Adder: finish the full adder + turn in",
+   "goal": "By the end of class, my full adder gives the right Sum and Carry for all 8 rows, and my Binary Adder doc is turned in once.",
+   "bloom": "Apply / Evaluate",
+   "exitTicket": "None today: Tab 2 is the one turn-in.",
+   "prep": [
+    "Blooket: reuse 7th_Week_Dec7_Blooket_Binary_Adders",
+    "7th_Thu_Dec10_Binary_Adder_TurnIn: move the TAB 2 pages into their own tab, then attach as a copy per student to the assignment Binary Adder",
+    "Have logic.ly/demo open with half adder 1 already built, ready to add the rest live",
+    "Remind students to take out yesterday's paper table",
+    "No exit ticket question today"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 7th_Week_Dec7_Blooket_Binary_Adders one last time. Post today's class accuracy next to Monday's, Tuesday's and Wednesday's.",
+     "why": "By today every question has been taught: this is the payoff of the week-long set.",
+     "tips": [
+      "Compare out loud with Monday's first try. Celebrate the growth as a class.",
+      "Note any question still missed: it is your re-teach for the review."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question. Read the goal aloud, then read THE POINTS box together.",
+     "why": "Students see the target and the points floor before they start (Maslow: safety).",
+     "tips": [
+      "Likely most-missed: which gate makes Sum (XOR) versus Carry (AND), or 1 + 1 + 1 = 11.",
+      "Say it plainly: one turn-in, at the end of class. Due Sunday 11:59 PM. No class tomorrow.",
+      "Today's new questions: what a full adder is built from."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "We do: join the two carries with an OR gate",
+     "do": "Show the picture. Ask: each half adder makes a carry; when should the full adder carry? (If either one does.) That is OR. Add the OR gate and the Carry bulb live on your own circuit, then test 1 + 1 + 1.",
+     "why": "Gradual release: the one new idea is modeled; the rest of the build is theirs.",
+     "tips": [
+      "KEY: Carry = Carry 1 OR Carry 2. With all three switches on, both bulbs light (11).",
+      "Ask a student to restate why OR and not AND.",
+      "This is the last new idea of the semester for them. Say so."
+     ]
+    },
+    {
+     "min": 17,
+     "title": "You do: finish the full adder and test all 8 rows",
+     "do": "Students build half adder 1, the Carry in switch, half adder 2, the Sum bulb, the OR gate and the Carry bulb. They test all 8 rows and type what the bulbs show into the Tab 2 table.",
+     "why": "Bloom: Apply into Evaluate. They judge their own circuit against yesterday's table.",
+     "tips": [
+      "KEY circuit: Sum = (A XOR B) XOR Carry in. Carry = (A AND B) OR ((A XOR B) AND Carry in).",
+      "KEY table (A B Cin: Carry Sum): 000: 0 0. 001: 0 1. 010: 0 1. 011: 1 0. 100: 0 1. 101: 1 0. 110: 1 0. 111: 1 1.",
+      "Forgot the half adder gates: the Stuck list gives a hint (different; both). You can name XOR and AND for anyone still stuck at minute 8.",
+      "They type what the bulbs SHOW, even if a row is wrong. An honest table with a wrong row still earns the table points if they say so.",
+      "Floor: a working half adder with its 4 rows, screenshotted, plus the sentence.",
+      "35 students: pair finished students as testers for their table.",
+      "Assign competence: name a student who found and fixed a wrong row."
+     ]
+    },
+    {
+     "min": 10,
+     "title": "Screenshot + fill in the Answers tab",
+     "do": "Students screenshot the whole circuit (Ctrl + Shift + Show windows), paste it into Tab 2, and type one sentence on what Sum and Carry mean using a frame.",
+     "why": "ELD: writing to explain. The sentence shows understanding even if the circuit is not finished.",
+     "tips": [
+      "Full-credit idea: Sum is the 1s place and Carry is the 2s place; or Carry turns on when two or more inputs are 1.",
+      "Speech-to-text or dictating to you is fine. Spelling is not graded."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "Final check + turn in once",
+     "do": "Students check: table filled, screenshot pasted, sentence written. Then Turn in once. Recap the goal and the week: you counted in binary, then built the circuit inside every calculator.",
+     "why": "One turn-in, and a real close to their last week of new learning.",
+     "tips": [
+      "Due Sunday 11:59 PM for anyone who needs more time.",
+      "Future Engineer box filled = 1 KB point.",
+      "Next week is career week."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students copying yesterday's paper table into Tab 2 without testing their circuit",
+    "Carry in wired into half adder 1 instead of half adder 2",
+    "Students rebuilding from scratch who run past minute 30: move them to the screenshot and sentence",
+    "Screenshots that cut off part of the circuit"
+   ]
+  },
+  "7th Period": {
+   "grade": "6th Grade",
+   "topic": "Binary Adder: finish the full adder + turn in",
+   "goal": "By the end of class, my full adder gives the right Sum and Carry for all 8 rows, and my Binary Adder doc is turned in once.",
+   "bloom": "Apply / Evaluate",
+   "exitTicket": "None today: Tab 2 is the one turn-in.",
+   "prep": [
+    "Blooket: reuse 6th_Week_Dec7_Blooket_Binary_Adders",
+    "6th_Thu_Dec10_Binary_Adder_TurnIn: move the TAB 2 pages into their own tab, then attach as a copy per student to the assignment Binary Adder",
+    "Have logic.ly/demo open with half adder 1 already built, ready to add the rest live",
+    "Remind students to take out yesterday's paper table",
+    "No exit ticket question today"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 6th_Week_Dec7_Blooket_Binary_Adders one last time. Post today's class accuracy next to Monday's, Tuesday's and Wednesday's.",
+     "why": "By today every question has been taught: this is the payoff of the week-long set.",
+     "tips": [
+      "Compare out loud with Monday's first try. Celebrate the growth as a class.",
+      "Note any question still missed: it is your re-teach for the review."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach the most-missed question. Read the goal aloud, then read THE POINTS box together.",
+     "why": "Students see the target and the points floor before they start (Maslow: safety).",
+     "tips": [
+      "Likely most-missed: which gate makes Sum (XOR) versus Carry (AND), or 1 + 1 + 1 = 11.",
+      "Say it plainly: one turn-in, at the end of class. Due Sunday 11:59 PM. No class tomorrow.",
+      "Today's new questions: what a full adder is built from."
+     ]
+    },
+    {
+     "min": 5,
+     "title": "We do: join the two carries with an OR gate",
+     "do": "Show the picture. Ask: each half adder makes a carry; when should the full adder carry? (If either one does.) That is OR. Add the OR gate and the Carry bulb live on your own circuit, then test 1 + 1 + 1.",
+     "why": "Gradual release: the one new idea is modeled; the rest of the build is theirs.",
+     "tips": [
+      "KEY: Carry = Carry 1 OR Carry 2. With all three switches on, both bulbs light (11).",
+      "Ask a student to restate why OR and not AND.",
+      "This is the last new idea of the semester for them. Say so."
+     ]
+    },
+    {
+     "min": 17,
+     "title": "You do: finish the full adder and test all 8 rows",
+     "do": "Students build half adder 1, the Carry in switch, half adder 2, the Sum bulb, the OR gate and the Carry bulb. They test all 8 rows and type what the bulbs show into the Tab 2 table.",
+     "why": "Bloom: Apply into Evaluate. They judge their own circuit against yesterday's table.",
+     "tips": [
+      "KEY circuit: Sum = (A XOR B) XOR Carry in. Carry = (A AND B) OR ((A XOR B) AND Carry in).",
+      "KEY table (A B Cin: Carry Sum): 000: 0 0. 001: 0 1. 010: 0 1. 011: 1 0. 100: 0 1. 101: 1 0. 110: 1 0. 111: 1 1.",
+      "Forgot the half adder gates: the Stuck list gives a hint (different; both). You can name XOR and AND for anyone still stuck at minute 8.",
+      "They type what the bulbs SHOW, even if a row is wrong. An honest table with a wrong row still earns the table points if they say so.",
+      "Floor: a working half adder with its 4 rows, screenshotted, plus the sentence.",
+      "6th wants challenge: fast finishers try Add bigger numbers in Future Engineer.",
+      "Assign competence: name a student who found and fixed a wrong row."
+     ]
+    },
+    {
+     "min": 10,
+     "title": "Screenshot + fill in the Answers tab",
+     "do": "Students screenshot the whole circuit (Ctrl + Shift + Show windows), paste it into Tab 2, and type one sentence on what Sum and Carry mean using a frame.",
+     "why": "ELD: writing to explain. The sentence shows understanding even if the circuit is not finished.",
+     "tips": [
+      "Full-credit idea: Sum is the 1s place and Carry is the 2s place; or Carry turns on when two or more inputs are 1.",
+      "Speech-to-text or dictating to you is fine. Spelling is not graded."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "Final check + turn in once",
+     "do": "Students check: table filled, screenshot pasted, sentence written. Then Turn in once. Recap the goal and the week: you counted in binary, then built the circuit inside every calculator.",
+     "why": "One turn-in, and a real close to their last week of new learning.",
+     "tips": [
+      "Due Sunday 11:59 PM for anyone who needs more time.",
+      "Future Engineer box filled = 1 KB point.",
+      "Next week is career week."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students copying yesterday's paper table into Tab 2 without testing their circuit",
+    "Carry in wired into half adder 1 instead of half adder 2",
+    "Students rebuilding from scratch who run past minute 30: move them to the screenshot and sentence",
+    "Screenshots that cut off part of the circuit"
+   ]
+  }
+ },
+ "accommodations": [
+  [
+   "All students",
+   "Points shown first, one turn-in, numbered steps, a worked example before independent work, a check-yourself list, sentence frames in every answer box, think time, frequent check-ins, positive reinforcement."
+  ],
+  [
+   "English learners",
+   "Frames inside each answer box, labeled diagrams (RGB pins; the full adder with OR), partner talk before writing, Immersive Reader, grade the idea and not the English."
+  ],
+  [
+   "Dyslexic learners",
+   "Lexend Deca at 13 pt with 1.5 spacing, short answer boxes, 0 and 1 in tables, code copied rather than typed, speech-to-text OK, spelling not graded."
+  ],
+  [
+   "ADHD learners",
+   "Timed chunks with a visual timer, click-and-test in the simulators, answers-first so there is an early win, one box at a time, break pass, discreet redirection."
+  ],
+  [
+   "IEP / 504",
+   "Extended time through Sunday night, dictated answers, intentional partners. Floors: 8th answers the 3 questions and pastes any 2 screenshots; 7th and 6th screenshot a working half adder, fill in the rows they tested, and write the sentence."
+  ],
+  [
+   "Advanced",
+   "Future Engineer (OPTIONAL): pick one, 1 KB point."
+  ]
+ ],
+ "frameworks": [
+  [
+   "Project-Based Learning",
+   "The week's product is finished and explained: four measured circuits for 8th, and a working full adder for 7th and 6th, their last product of the semester."
+  ],
+  [
+   "Complex Instruction",
+   "A color and an explanation with many right answers; peers as testers; publicly assign competence for a clear reason, a found wrong row, or a helpful test."
+  ],
+  [
+   "Maslow's Hierarchy",
+   "Points and the floor are read aloud before work starts, one turn-in, 'screenshot what you have' as a safe path, and the Blooket shows how far the class has come since Monday."
+  ],
+  [
+   "Bloom's Taxonomy",
+   "Apply (build) into Evaluate (check the circuit against a table; explain why in their own words)."
+  ]
+ ]
+}
