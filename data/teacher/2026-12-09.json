@@ -1,0 +1,274 @@
+{
+ "title": "Wednesday Teacher Plan",
+ "note": "30-minute day. Same week-long Blooket: post today's accuracy next to Monday's and Tuesday's. 8th builds a photoresistor night-light and picks a threshold. 7th and 6th fill in the 8-row full adder table and start building. The exit ticket is the only turn-in. Tomorrow is turn-in day.",
+ "periods": {
+  "4th Period": {
+   "grade": "8th Grade",
+   "topic": "Circuits 11: Light Sensor (photoresistor night-light)",
+   "goal": "By the end of class, my night-light turns its LED on when the photoresistor reads dark.",
+   "bloom": "Apply",
+   "exitTicket": "What number did you pick for DARK, and why?",
+   "prep": [
+    "Blooket: reuse 8th_Week_Dec7_Blooket_Electrical_Basics",
+    "Post 8th_Wed_Dec9_Circuits_11_Light_Sensor as the assignment Circuits 11: Light Sensor, with the exit ticket question. Students copy the code from the doc",
+    "Build it once yourself: confirm the numbers go UP as the slider gets brighter, and note the darkest and brightest readings",
+    "Confirm the L light on the Arduino board turns on and off in the simulator"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 8th_Week_Dec7_Blooket_Electrical_Basics: the same week-long set. Post today's class accuracy next to Monday's and Tuesday's.",
+     "why": "Spiral review plus a preview; the climbing score shows students their own growth.",
+     "tips": [
+      "Short day: start the game as students walk in.",
+      "Note which of Monday's and Tuesday's questions are still missed."
+     ]
+    },
+    {
+     "min": 3,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach ONE most-missed question from Monday or Tuesday. Name the questions today unlocks (what a photoresistor changes with, input or output, when a night-light turns on), then read the goal aloud; a student restates it.",
+     "why": "Students know the target before they start.",
+     "tips": [
+      "Likely most-missed: why series LEDs are dimmer, or what happens when you pull one LED out of a series circuit.",
+      "Only 3 minutes: one question, then the goal."
+     ]
+    },
+    {
+     "min": 8,
+     "title": "We do: a photoresistor is a resistor that changes with light",
+     "do": "One sentence of idea: Monday you changed the resistor by hand, today light changes it. Then wire it together (5V, photoresistor, A0, 10 k ohm to GND), copy the code from the doc, start the simulation, open the Serial Monitor and drag the slider.",
+     "why": "Gradual release: the wiring and code are fully given so the 10 minutes of You do are about one decision, the threshold.",
+     "tips": [
+      "Students copy the code from the doc. Do not have them type it on a 30-minute day.",
+      "Same pattern as last week's radar LIMIT: read a number, compare it, react.",
+      "Ask while sliding: bright, is the number bigger or smaller?"
+     ]
+    },
+    {
+     "min": 10,
+     "title": "You do: build the night-light",
+     "do": "Students finish wiring if needed, slide to 'dark enough', read the number, and change DARK to their own number. They test dark and bright.",
+     "why": "Bloom: Apply. The threshold is their design decision, checked against a clear success test.",
+     "tips": [
+      "KEY (expected, confirm in your build): with this wiring, dark reads low and bright reads high, so the light turns on when the reading is BELOW DARK. Any DARK between the darkest and brightest readings works.",
+      "There is no single right number. The reason is what you are listening for.",
+      "Numbers never change: the 10 k ohm resistor is not reaching GND, or A0 is on the 5V leg.",
+      "Floor: run it with DARK = 500 unchanged, slide, and say when the light turns on.",
+      "Assign competence: name a student who checked the Serial Monitor before choosing."
+     ]
+    },
+    {
+     "min": 4,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal: whose light turns on in the dark?",
+     "why": "The one turn-in, answered from their own number.",
+     "tips": [
+      "Full-credit idea: a number plus a reason tied to what the sensor read in the dark.",
+      "Remind them: this circuit is screenshotted tomorrow. Tomorrow is turn-in day."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students typing the code by hand and running out of time",
+    "DARK set outside the sensor's range, so the light never changes",
+    "Photoresistor and resistor in a row with A0 on the wrong end: readings stuck at 0 or 1023"
+   ]
+  },
+  "6th Period": {
+   "grade": "7th Grade",
+   "topic": "One Plus One Plus One (the full adder table)",
+   "goal": "By the end of class, I can fill in the Sum and Carry for all 8 rows of a full adder by counting the 1s.",
+   "bloom": "Understand / Apply",
+   "exitTicket": "What is 1 + 1 + 1 in binary, and what are Sum and Carry?",
+   "prep": [
+    "Blooket: reuse 7th_Week_Dec7_Blooket_Binary_Adders",
+    "Print 7th_Wed_Dec9_One_Plus_One_Plus_One (3 pages) and post the assignment One Plus One Plus One with the exit ticket question",
+    "Check whether logic.ly/demo lets students save. If not, today's build is practice and they rebuild it faster tomorrow",
+    "Have logic.ly/demo open with nothing built"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 7th_Week_Dec7_Blooket_Binary_Adders: the same week-long set. Post today's class accuracy next to Monday's and Tuesday's.",
+     "why": "Spiral review plus a preview; the climbing score shows students their own growth.",
+     "tips": [
+      "Short day: start the game as students walk in.",
+      "Note which of Monday's and Tuesday's questions are still missed."
+     ]
+    },
+    {
+     "min": 3,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach ONE most-missed question from Monday or Tuesday. Name the questions today unlocks (1 + 1 + 1, how many inputs a full adder has), then read the goal aloud; a student restates it.",
+     "why": "Students know the target before they start.",
+     "tips": [
+      "Likely most-missed: which gate makes Sum (XOR) and which makes Carry (AND).",
+      "Only 3 minutes: one question, then the goal."
+     ]
+    },
+    {
+     "min": 9,
+     "title": "We do: 1 + 1 + 1, count the 1s, fill in 8 rows",
+     "do": "Ask: your half adder adds two bits; what if a carry comes in too? Teach the rule: count the 1s, write the count in binary, left bit Carry, right bit Sum. Do rows 3 and 4 together, then students finish rows 5 to 8 with a partner and you check.",
+     "why": "Guided notes with a worked start. Tomorrow's circuit is tested against this table.",
+     "tips": [
+      "KEY (A B Cin: Carry Sum): 010: 0 1. 011: 1 0. 100: 0 1. 101: 1 0. 110: 1 0. 111: 1 1.",
+      "Fingers help: hold up one finger per 1, then say the count in binary.",
+      "Say 'one-one', not 'eleven', for binary 11.",
+      "Check papers before the build. Have a second student restate each answer."
+     ]
+    },
+    {
+     "min": 9,
+     "title": "You do: start the full adder with two half adders",
+     "do": "Students rebuild yesterday's half adder (A, B), add a Carry in switch, and build a second half adder whose inputs are the first Sum and Carry in. The second Sum goes to a bulb. They check the bulb against the Sum column.",
+     "why": "Bloom: Apply. Reusing their own half adder as a building block is the big idea of the week.",
+     "tips": [
+      "KEY: each half adder is XOR (Sum) plus AND (Carry). Final Sum = (A XOR B) XOR Carry in.",
+      "Yesterday's gates are theirs now; if a student forgot, ask which gate is ON only when the inputs differ.",
+      "Nine minutes will not be enough for everyone. The table is the goal; the build continues tomorrow.",
+      "35 students: pair students who finished yesterday's adder with ones who did not.",
+      "Assign competence: name a student who reused their half adder without being told how."
+     ]
+    },
+    {
+     "min": 4,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal: can you fill in any row by counting the 1s?",
+     "why": "The one turn-in, answered from the last row of their table.",
+     "tips": [
+      "KEY: 11 in binary. Sum is 1 and Carry is 1, because there are three 1s and 3 is 11.",
+      "Remind them: tomorrow is turn-in day. Bring the table."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students writing the count (2, 3) in the Carry or Sum box instead of bits",
+    "Carry in wired into the first half adder instead of the second",
+    "Papers left behind: they need this table tomorrow"
+   ]
+  },
+  "7th Period": {
+   "grade": "6th Grade",
+   "topic": "One Plus One Plus One (the full adder table)",
+   "goal": "By the end of class, I can fill in the Sum and Carry for all 8 rows of a full adder by counting the 1s.",
+   "bloom": "Understand / Apply",
+   "exitTicket": "What is 1 + 1 + 1 in binary, and what are Sum and Carry?",
+   "prep": [
+    "Blooket: reuse 6th_Week_Dec7_Blooket_Binary_Adders",
+    "Print 6th_Wed_Dec9_One_Plus_One_Plus_One (3 pages) and post the assignment One Plus One Plus One with the exit ticket question",
+    "Check whether logic.ly/demo lets students save. If not, today's build is practice and they rebuild it faster tomorrow",
+    "Have logic.ly/demo open with nothing built"
+   ],
+   "segments": [
+    {
+     "min": 5,
+     "title": "Blooket quiz",
+     "do": "Host 6th_Week_Dec7_Blooket_Binary_Adders: the same week-long set. Post today's class accuracy next to Monday's and Tuesday's.",
+     "why": "Spiral review plus a preview; the climbing score shows students their own growth.",
+     "tips": [
+      "Short day: start the game as students walk in.",
+      "Note which of Monday's and Tuesday's questions are still missed."
+     ]
+    },
+    {
+     "min": 3,
+     "title": "Review quiz answers + today's goal",
+     "do": "Re-teach ONE most-missed question from Monday or Tuesday. Name the questions today unlocks (1 + 1 + 1, how many inputs a full adder has), then read the goal aloud; a student restates it.",
+     "why": "Students know the target before they start.",
+     "tips": [
+      "Likely most-missed: which gate makes Sum (XOR) and which makes Carry (AND).",
+      "Only 3 minutes: one question, then the goal."
+     ]
+    },
+    {
+     "min": 9,
+     "title": "We do: 1 + 1 + 1, count the 1s, fill in 8 rows",
+     "do": "Ask: your half adder adds two bits; what if a carry comes in too? Teach the rule: count the 1s, write the count in binary, left bit Carry, right bit Sum. Do rows 3 and 4 together, then students finish rows 5 to 8 with a partner and you check.",
+     "why": "Guided notes with a worked start. Tomorrow's circuit is tested against this table.",
+     "tips": [
+      "KEY (A B Cin: Carry Sum): 010: 0 1. 011: 1 0. 100: 0 1. 101: 1 0. 110: 1 0. 111: 1 1.",
+      "Fingers help: hold up one finger per 1, then say the count in binary.",
+      "Say 'one-one', not 'eleven', for binary 11.",
+      "Check papers before the build. Have a second student restate each answer."
+     ]
+    },
+    {
+     "min": 9,
+     "title": "You do: start the full adder with two half adders",
+     "do": "Students rebuild yesterday's half adder (A, B), add a Carry in switch, and build a second half adder whose inputs are the first Sum and Carry in. The second Sum goes to a bulb. They check the bulb against the Sum column.",
+     "why": "Bloom: Apply. Reusing their own half adder as a building block is the big idea of the week.",
+     "tips": [
+      "KEY: each half adder is XOR (Sum) plus AND (Carry). Final Sum = (A XOR B) XOR Carry in.",
+      "Yesterday's gates are theirs now; if a student forgot, ask which gate is ON only when the inputs differ.",
+      "Nine minutes will not be enough for everyone. The table is the goal; the build continues tomorrow.",
+      "6th wants challenge: fast finishers try Get ahead in Future Engineer.",
+      "Assign competence: name a student who reused their half adder without being told how."
+     ]
+    },
+    {
+     "min": 4,
+     "title": "Exit ticket",
+     "do": "Students answer on Google Classroom in 1 to 2 sentences using a frame. Recap the goal: can you fill in any row by counting the 1s?",
+     "why": "The one turn-in, answered from the last row of their table.",
+     "tips": [
+      "KEY: 11 in binary. Sum is 1 and Carry is 1, because there are three 1s and 3 is 11.",
+      "Remind them: tomorrow is turn-in day. Bring the table."
+     ]
+    }
+   ],
+   "watchFor": [
+    "Students writing the count (2, 3) in the Carry or Sum box instead of bits",
+    "Carry in wired into the first half adder instead of the second",
+    "Papers left behind: they need this table tomorrow"
+   ]
+  }
+ },
+ "accommodations": [
+  [
+   "All students",
+   "Agenda on the board, goal read after the Blooket and again before the exit ticket, numbered steps, a worked start (code and wiring given; two table rows done), two sentence frames on every exit ticket, think time, frequent check-ins, positive reinforcement."
+  ],
+  [
+   "English learners",
+   "Key words tied to diagrams (photoresistor; Carry and Sum columns), partner talk before writing, two sentence frames, Immersive Reader on Google Classroom, grade the idea and not the English."
+  ],
+  [
+   "Dyslexic learners",
+   "Lexend Deca at 13 pt with 1.5 spacing, steps read aloud, code copied rather than typed, 0 and 1 in tables, speech-to-text OK for exit tickets, spelling not graded."
+  ],
+  [
+   "ADHD learners",
+   "Short timed chunks with a visual timer, drag-the-slider and finger-counting movement, one decision at a time, break pass, discreet redirection."
+  ],
+  [
+   "IEP / 504",
+   "Extended time, dictated answers, intentional partners, calm-down space. Floors: 8th runs the given code with DARK = 500 and says when the light turns on; 7th and 6th fill in rows 3 to 5 with a partner and answer with a frame."
+  ],
+  [
+   "Advanced",
+   "Future Engineer (OPTIONAL) in each handout: pick one, 1 KB point."
+  ]
+ ],
+ "frameworks": [
+  [
+   "Project-Based Learning",
+   "8th adds a sensor circuit to tomorrow's Electrical Engineering Basics doc; 7th and 6th produce the table and half the circuit for tomorrow's Binary Adder."
+  ],
+  [
+   "Complex Instruction",
+   "Partners finish the table together; a threshold with many right answers; publicly assign competence for a reason, a checked reading, or reusing a half adder."
+  ],
+  [
+   "Maslow's Hierarchy",
+   "A shorter handout for a shorter day, one turn-in, a stated floor, and 'the table is today's goal' so nobody feels behind on the build."
+  ],
+  [
+   "Bloom's Taxonomy",
+   "Apply for 8th (set and test a threshold). Understand into Apply for 7th and 6th (the counting rule, then reuse a half adder)."
+  ]
+ ]
+}
