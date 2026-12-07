@@ -1293,38 +1293,73 @@ const VEX_MONDAY_BREAK = { start: '15:00', end: '15:15' };
 
 function initVexBreakAutoGameMode() {
   let activatedByAuto = false;
+  let autoKey = null;        // the break we switched Game Mode on for
+  let overriddenKey = null;  // a break she switched back off by hand
 
-  async function isBreakNow(pt) {
+  /* Returns the break happening now and an id for it, so one break can
+     be told from the next. The id is what lets a manual override last
+     exactly as long as the break it was made in. */
+  async function breakNow(pt) {
     const nowMin = minutesSinceMidnight(pt);
 
     if (pt.weekdayName === 'Monday') {
-      return nowMin >= hhmmToMinutes(VEX_MONDAY_BREAK.start)
-          && nowMin < hhmmToMinutes(VEX_MONDAY_BREAK.end);
+      const inWindow = nowMin >= hhmmToMinutes(VEX_MONDAY_BREAK.start)
+                    && nowMin < hhmmToMinutes(VEX_MONDAY_BREAK.end);
+      return {
+        isBreak: inWindow,
+        key: inWindow ? `${pt.isoDate}#monday` : null,
+        endsAt: inWindow ? vexPacificInstant(pt.isoDate, VEX_MONDAY_BREAK.end).getTime() : null,
+      };
     }
-    if (pt.weekdayName !== 'Saturday') return false;
+    if (pt.weekdayName !== 'Saturday') return { isBreak: false, key: null, endsAt: null };
 
     const scheduleKey = await resolveTodaysSchedule(pt);
     const bells = await loadBells();
     const scheduleData = bells[scheduleKey];
-    if (!scheduleData) return false;
+    if (!scheduleData) return { isBreak: false, key: null, endsAt: null };
 
     const { current } = findCurrentAndNext(scheduleData.periods, nowMin);
-    return !!(current && current.name.trim().toLowerCase() === 'break');
+    const isBreak = !!(current && current.name.trim().toLowerCase() === 'break');
+    return {
+      isBreak,
+      key: isBreak ? `${pt.isoDate}#${current.name}` : null,
+      endsAt: isBreak ? vexPacificInstant(pt.isoDate, current.end).getTime() : null,
+    };
   }
 
+  /* Runs every second, which is why the override matters: without it,
+     switching Game Mode off during a break put it straight back on a
+     second later, and there was no way to turn it off at all until the
+     break ended. Turning it off by hand now means off for the rest of
+     THAT break — the next one starts fresh. */
   async function check() {
     const gm = window.__gameMode;
     if (!gm) return;
 
-    const isBreak = await isBreakNow(getPacificNow());
+    const { isBreak, key, endsAt } = await breakNow(getPacificNow());
 
-    if (isBreak && !gm.isActive()) {
-      gm.turnOn();
-      activatedByAuto = true;
-    } else if (!isBreak && activatedByAuto && gm.isActive()) {
-      // only auto-turn-off if WE turned it on — never fight a manual toggle
-      gm.turnOff();
+    if (!isBreak) {
+      // out of the break: undo our own doing, never a manual toggle
+      if (activatedByAuto && gm.isActive()) gm.turnOff();
       activatedByAuto = false;
+      autoKey = null;
+      overriddenKey = null;   // the next break gets a clean slate
+      return;
+    }
+
+    if (activatedByAuto && autoKey === key && !gm.isActive()) {
+      // we turned it on for this break and it is off again, so she
+      // turned it off. Leave it alone until this break is over.
+      activatedByAuto = false;
+      overriddenKey = key;
+      return;
+    }
+
+    if (!gm.isActive() && overriddenKey !== key) {
+      // count to the end of the break, not to the next school bell
+      gm.turnOn({ countdownToMs: endsAt });
+      activatedByAuto = true;
+      autoKey = key;
     }
   }
 

@@ -2546,6 +2546,13 @@ function initGameMode() {
   // set when a run has a fixed length (the Game Time button); null means
   // the old behaviour, counting down to the end of the period
   let endsAtMs = null;
+  /* When a run is tied to something that is not a bell — the VEX club's
+     Monday break, which the school day has no bell for — the caller
+     passes the instant it ends and the number counts to that instead.
+     Without it the display falls back to the next bell, which on a
+     Monday afternoon is Study Hall at 4:00: a quarter-hour break that
+     said an hour was left. */
+  let countdownToMs = null;
   // assigned by the Game Time blocks below, so turnOff() can put the
   // button's label back however the mode was switched off, and the
   // midnight rollover can clear the box
@@ -2561,6 +2568,11 @@ function initGameMode() {
        long as that class earned: endsAtMs is its own clock and it stops
        the run at zero, it just isn't what gets displayed. */
     if (endsAtMs !== null && endsAtMs - Date.now() <= 0) { turnOff(); return; }
+
+    if (countdownToMs !== null) {
+      countdownEl.textContent = fmtCountdown(Math.max(0, countdownToMs - Date.now()) / 60000);
+      return;
+    }
 
     const pt = getPacificNow();
     const scheduleKey = await resolveTodaysSchedule(pt);
@@ -2586,6 +2598,7 @@ function initGameMode() {
     endsAtMs = typeof opts.durationMinutes === 'number'
       ? Date.now() + opts.durationMinutes * 60000
       : null;
+    countdownToMs = typeof opts.countdownToMs === 'number' ? opts.countdownToMs : null;
     // Stow Chromebooks, Clean Up and Theater Mode are their own
     // full-board takeovers — never show more than one at once.
     if (window.__stowMode && window.__stowMode.isActive()) window.__stowMode.turnOff();
@@ -2609,6 +2622,7 @@ function initGameMode() {
   function turnOff() {
     active = false;
     endsAtMs = null;
+    countdownToMs = null;
     boardGrid.classList.remove('game-mode-active');
     toggleBtn.classList.remove('is-active');
     confettiLayer.innerHTML = '';
