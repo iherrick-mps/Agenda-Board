@@ -16,7 +16,9 @@
                 and still refuse to embed (error 101/150), which is
                 invisible to a plain HTTP request for the watch page
      long       longer than MIN_SECONDS, so the die roll can't land on
-                a sting or a clip that ends before anyone hears it
+                a sting or a clip that ends before anyone hears it. A
+                24/7 stream reports no duration at all and passes: it
+                is endless, which is the opposite of too short
 
    USAGE
      node tools/check-music.mjs                      check the file as it stands
@@ -93,9 +95,27 @@ function onYouTubeIframeAPIReady(){
     playerVars:{autoplay:0,mute:1,rel:0},
     events:{
       onReady:(e)=>{
-        let d=0,t=''; try{d=e.target.getDuration();}catch(x){}
-        try{t=(e.target.getVideoData()||{}).title||'';}catch(x){}
-        window.result = d>0 ? {duration:d,title:t} : {error:'no-duration'};
+        /* Duration can land a beat after onReady, so poll rather than
+           read once. If it never arrives, that is usually not a fault:
+           a 24/7 radio stream has no fixed length, so getDuration()
+           stays 0 forever. Those are the best entries in a background
+           music pool, not broken ones — tell them apart by whether the
+           player says the video is playable and raised no error. */
+        let tries=0;
+        const read=()=>{
+          let d=0,vd={};
+          try{d=e.target.getDuration();}catch(x){}
+          try{vd=e.target.getVideoData()||{};}catch(x){}
+          if(d>0){ window.result={duration:d,title:vd.title||''}; return; }
+          if(++tries>16){
+            window.result = (vd.isPlayable && !vd.errorCode)
+              ? {endless:true,title:vd.title||''}
+              : {error:'no-duration'};
+            return;
+          }
+          setTimeout(read,250);
+        };
+        read();
       },
       onError:(e)=>{ window.result={error:'yt-'+e.data}; }
     }});
@@ -178,7 +198,7 @@ async function main() {
   const toProbe = [...new Set(targets.filter((t) => t.id).map((t) => t.id))];
   console.log(`\nprobing ${toProbe.length} video(s)...`);
   const res = await probeAll(toProbe, (n, total, id, r) => {
-    const tag = r.error ? `FAIL ${why(r.error)}` : `${Math.round(r.duration)}s`;
+    const tag = r.error ? `FAIL ${why(r.error)}` : r.endless ? 'live / endless stream' : `${Math.round(r.duration)}s`;
     console.log(`  ${String(n).padStart(3)}/${total}  ${id}  ${tag}`);
   });
 
@@ -186,6 +206,7 @@ async function main() {
   for (const id of toProbe) {
     const r = res.get(id);
     if (!r || r.error) failed.push({ id, why: why(r?.error || 'no result') });
+    else if (r.endless) passed.push({ id, ...r });          // a stream never runs short
     else if (r.duration <= MIN_SECONDS) short.push({ id, ...r });
     else passed.push({ id, ...r });
   }
@@ -201,7 +222,7 @@ async function main() {
     if (add.length) {
       writeFileSync(LIST, existing.concat(add.map((p) => cleanUrl(p.id))).join('\n') + '\n');
       console.log(`\nadded ${add.length}:`);
-      add.forEach((p) => console.log(`  ${cleanUrl(p.id)}  ${Math.round(p.duration)}s  ${p.title}`));
+      add.forEach((p) => console.log(`  ${cleanUrl(p.id)}  ${p.endless ? 'live' : Math.round(p.duration) + 's'}  ${p.title}`));
     } else console.log('\nnothing added.');
   }
 
