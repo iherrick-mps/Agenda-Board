@@ -74,28 +74,32 @@ export function videoId(raw) {
 
 export const cleanUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
 
-// a tiny page whose only job is to host a YouTube player we can drive
+/* A page that builds a player for ONE video, taken from its query
+   string. One page load per video, which is slower than reusing a
+   player and calling loadVideoById — but loadVideoById does not work
+   here. The player fetches fresh media data for a re-load, and if that
+   fetch is blocked (a restricted network, an offline runner) it sits in
+   BUFFERING forever: no duration, no error, just a 20-second timeout
+   on every single video. Metadata for the video a player is CONSTRUCTED
+   with arrives with the player itself, so building one per video
+   reports a real duration or a real error every time. */
 const PROBE_PAGE = `<!DOCTYPE html><html><body><div id="p"></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-window.ready=false; window.lastErr=null;
+window.result=null;
+const id=new URLSearchParams(location.search).get('v');
 function onYouTubeIframeAPIReady(){
-  window.player=new YT.Player('p',{width:320,height:180,videoId:'M7lc1UVf-VE',
+  new YT.Player('p',{width:320,height:180,videoId:id,
     playerVars:{autoplay:0,mute:1,rel:0},
-    events:{onReady:()=>{window.ready=true;},onError:(e)=>{window.lastErr=e.data;}}});
+    events:{
+      onReady:(e)=>{
+        let d=0,t=''; try{d=e.target.getDuration();}catch(x){}
+        try{t=(e.target.getVideoData()||{}).title||'';}catch(x){}
+        window.result = d>0 ? {duration:d,title:t} : {error:'no-duration'};
+      },
+      onError:(e)=>{ window.result={error:'yt-'+e.data}; }
+    }});
 }
-window.probe=(id)=>new Promise((resolve)=>{
-  window.lastErr=null; let settled=false;
-  const done=(r)=>{ if(!settled){settled=true;clearInterval(iv);clearTimeout(to);resolve(r);} };
-  window.player.loadVideoById(id);
-  const iv=setInterval(()=>{
-    if(window.lastErr!==null) return done({error:'yt-'+window.lastErr});
-    let d=0; try{ d=window.player.getDuration(); }catch(e){}
-    let vd={}; try{ vd=window.player.getVideoData()||{}; }catch(e){}
-    if(d>0 && vd.video_id===id) done({duration:d,title:vd.title||''});
-  },250);
-  const to=setTimeout(()=>done({error:'timeout'}),${PROBE_TIMEOUT_MS});
-});
 </script></body></html>`;
 
 // YouTube's onError codes, in words a person can act on
@@ -105,6 +109,7 @@ const YT_ERRORS = {
   'yt-100': 'video not found — deleted or private',
   'yt-101': 'the owner does not allow embedding',
   'yt-150': 'the owner does not allow embedding',
+  'no-duration': 'the player reported no duration',
   'timeout': 'no response from the player in time',
 };
 const why = (e) => YT_ERRORS[e] || e;
@@ -122,10 +127,15 @@ async function probeAll(ids, log = () => {}) {
   const out = new Map();
   try {
     const page = await browser.newPage({ viewport: { width: 360, height: 220 } });
-    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
     for (let i = 0; i < ids.length; i++) {
-      const r = await page.evaluate((id) => window.probe(id), ids[i]);
+      let r;
+      try {
+        await page.goto(`http://127.0.0.1:${port}/?v=${ids[i]}`, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => window.result !== null, null, { timeout: PROBE_TIMEOUT_MS });
+        r = await page.evaluate(() => window.result);
+      } catch {
+        r = { error: 'timeout' };
+      }
       out.set(ids[i], r);
       log(i + 1, ids.length, ids[i], r);
     }
