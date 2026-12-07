@@ -1393,11 +1393,16 @@ function initVexNowPlaying() {
   const REPEAT_ONE_KEY = 'agendaBoard.vexRepeatOne';
   const PLAYLIST_KEY = 'agendaBoard.vexPlaylist';
   /* Which tracks this device has already heard in the current shuffle
-     cycle. Kept per playlist and across reloads: the board gets
-     refreshed several times a club session, and starting a fresh cycle
-     each time meant the same handful of songs came round again all
-     afternoon while most of the list never played. Cleared only when a
-     cycle genuinely completes. */
+     cycle, stored as VIDEO IDS. Kept per playlist and across reloads:
+     the board gets refreshed several times a club session, and starting
+     a fresh cycle each time meant the same handful of songs came round
+     again all afternoon while most of the list never played.
+
+     Ids rather than playlist positions, so the memory survives the
+     playlist being edited. Positions move when songs are reordered or
+     removed from the middle, and the record would then point at the
+     wrong songs; an id means the same song whatever position it ends up
+     in. Cleared only when a cycle genuinely completes. */
   const PLAYED_KEY_PREFIX = 'agendaBoard.vexPlayed.';
 
   // which of VEX_PLAYLISTS is playing; remembered per device, and falls
@@ -1413,11 +1418,11 @@ function initVexNowPlaying() {
   let player = null;
   let isPlaying = false;
   let shuffleBag = [];      // indices left to play in this shuffle cycle
-  let playedSet = new Set(); // indices already played in this cycle
+  let playedIds = new Set(); // video ids already played in this cycle
   let bagSize = 0;          // playlist length the current bag was built for
   let playHistory = [];     // indices in the order they were played, for Prev
   let advancing = false;    // guards against double-advancing on ENDED
-  playedSet = loadPlayed();
+  playedIds = loadPlayed();
 
   // shuffle defaults ON; repeat-one defaults OFF; the whole playlist
   // always loops (see setLoop(true) in onReady) regardless of either
@@ -1452,7 +1457,7 @@ function initVexNowPlaying() {
     // half-finished cycle is meaningless — start a fresh one
     if (on) {
       shuffleBag = [];
-      playedSet = new Set();
+      playedIds = new Set();
       savePlayed();
       bagSize = 0;
     }
@@ -1465,10 +1470,29 @@ function initVexNowPlaying() {
   // first and grows over the next several seconds — so caching whatever
   // number it happened to report first permanently strands us inside
   // that opening chunk.
-  function playlistLength() {
-    if (!player || !player.getPlaylist) return 0;
+  // the player's own list of video ids, index for index
+  function playlistIds() {
+    if (!player || !player.getPlaylist) return [];
     const list = player.getPlaylist();
-    return Array.isArray(list) ? list.length : 0;
+    return Array.isArray(list) ? list : [];
+  }
+
+  function playlistLength() {
+    return playlistIds().length;
+  }
+
+  // An id we cannot resolve counts as unplayed: better to play a track
+  // twice than to stall the cycle on a position we know nothing about.
+  function hasPlayed(i) {
+    const id = playlistIds()[i];
+    return !!id && playedIds.has(id);
+  }
+
+  function markPlayed(i) {
+    const id = playlistIds()[i];
+    if (!id) return;
+    playedIds.add(id);
+    savePlayed();
   }
 
   function playedKey() {
@@ -1480,18 +1504,19 @@ function initVexNowPlaying() {
       const raw = localStorage.getItem(playedKey());
       if (!raw) return new Set();
       const arr = JSON.parse(raw);
-      // only whole, non-negative indices — a corrupt entry costs the
-      // cycle's memory, never the player
-      return new Set(Array.isArray(arr)
-        ? arr.filter((n) => Number.isInteger(n) && n >= 0)
-        : []);
+      if (!Array.isArray(arr)) return new Set();
+      /* Video ids. An earlier build stored playlist positions as
+         numbers; those cannot be matched back to a song, so they are
+         dropped and that one cycle starts over. A corrupt entry costs
+         the cycle's memory, never the player. */
+      return new Set(arr.filter((v) => typeof v === 'string' && v));
     } catch (e) {
       return new Set();
     }
   }
 
   function savePlayed() {
-    try { localStorage.setItem(playedKey(), JSON.stringify(Array.from(playedSet))); }
+    try { localStorage.setItem(playedKey(), JSON.stringify(Array.from(playedIds))); }
     catch (e) { /* storage disabled — this session only */ }
   }
 
@@ -1508,13 +1533,19 @@ function initVexNowPlaying() {
   // playlist plays through before any song comes round again — picking a
   // fresh random number each time is what lets one song repeat four times.
   //
-  // `playedSet` is the half of this that matters: YouTube reports the
+  // `playedIds` is the half of this that matters: YouTube reports the
   // playlist length incrementally, so the bag has to be rebuilt as the list
   // grows, and rebuilding from the full range would quietly put songs that
-  // already played back in the running mid-cycle.
+  // already played back in the running mid-cycle. Holding ids rather than
+  // positions also means songs added, removed or reordered in the playlist
+  // do not shift what the record refers to.
   function refillBagFromUnplayed(length) {
+    const ids = playlistIds();
     const bag = [];
-    for (let i = 0; i < length; i++) if (!playedSet.has(i)) bag.push(i);
+    for (let i = 0; i < length; i++) {
+      const id = ids[i];
+      if (!id || !playedIds.has(id)) bag.push(i);
+    }
     shuffleBag = shuffleInPlace(bag);
     bagSize = length;
   }
@@ -1522,7 +1553,7 @@ function initVexNowPlaying() {
   // every track has had its turn — open a fresh cycle with all of them back
   // in, just not the one playing right now (no song straight after itself)
   function startNewCycle(length, current) {
-    playedSet = new Set();
+    playedIds = new Set();
     savePlayed();                 // the whole list has played; start over
     const bag = [];
     for (let i = 0; i < length; i++) bag.push(i);
@@ -1544,13 +1575,13 @@ function initVexNowPlaying() {
     const current = player.getPlaylistIndex ? player.getPlaylistIndex() : -1;
     // whatever actually played counts, including anything YouTube advanced
     // to on its own before our ENDED handler could get there
-    if (countCurrent && current >= 0 && current < length) playedSet.add(current);
+    if (countCurrent && current >= 0 && current < length) markPlayed(current);
     if (length !== bagSize) refillBagFromUnplayed(length);
 
     let next;
     while (shuffleBag.length) {
       const candidate = shuffleBag.pop();
-      if (!playedSet.has(candidate)) { next = candidate; break; }
+      if (!hasPlayed(candidate)) { next = candidate; break; }
     }
     if (typeof next !== 'number') {       // cycle complete — everyone's played
       startNewCycle(length, current);
@@ -1558,8 +1589,7 @@ function initVexNowPlaying() {
     }
     if (typeof next !== 'number') return 0;
 
-    playedSet.add(next);
-    savePlayed();
+    markPlayed(next);
     playHistory.push(next);
     if (playHistory.length > 500) playHistory.shift();
     return next;
@@ -1638,7 +1668,7 @@ function initVexNowPlaying() {
     shuffleBag = [];
     // the new playlist's own history, not a blank slate — switching
     // across and back should not lose where either one had got to
-    playedSet = loadPlayed();
+    playedIds = loadPlayed();
     bagSize = 0;
     playHistory = [];
     advancing = false;
