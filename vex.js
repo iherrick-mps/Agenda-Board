@@ -1392,6 +1392,13 @@ function initVexNowPlaying() {
   const SHUFFLE_KEY = 'agendaBoard.vexShuffle';
   const REPEAT_ONE_KEY = 'agendaBoard.vexRepeatOne';
   const PLAYLIST_KEY = 'agendaBoard.vexPlaylist';
+  /* Which tracks this device has already heard in the current shuffle
+     cycle. Kept per playlist and across reloads: the board gets
+     refreshed several times a club session, and starting a fresh cycle
+     each time meant the same handful of songs came round again all
+     afternoon while most of the list never played. Cleared only when a
+     cycle genuinely completes. */
+  const PLAYED_KEY_PREFIX = 'agendaBoard.vexPlayed.';
 
   // which of VEX_PLAYLISTS is playing; remembered per device, and falls
   // back to the first entry if the stored key no longer exists
@@ -1401,6 +1408,8 @@ function initVexNowPlaying() {
     const found = VEX_PLAYLISTS.findIndex(pl => pl.key === savedKey);
     if (found >= 0) playlistIndex = found;
   } catch (e) { /* storage disabled */ }
+  // pick the shuffle cycle back up where the last page load left it
+  // (resetPlaylistState does the same on a playlist switch)
   let player = null;
   let isPlaying = false;
   let shuffleBag = [];      // indices left to play in this shuffle cycle
@@ -1408,6 +1417,7 @@ function initVexNowPlaying() {
   let bagSize = 0;          // playlist length the current bag was built for
   let playHistory = [];     // indices in the order they were played, for Prev
   let advancing = false;    // guards against double-advancing on ENDED
+  playedSet = loadPlayed();
 
   // shuffle defaults ON; repeat-one defaults OFF; the whole playlist
   // always loops (see setLoop(true) in onReady) regardless of either
@@ -1443,6 +1453,7 @@ function initVexNowPlaying() {
     if (on) {
       shuffleBag = [];
       playedSet = new Set();
+      savePlayed();
       bagSize = 0;
     }
     if (shuffleBtn) shuffleBtn.classList.toggle('is-active', on);
@@ -1458,6 +1469,30 @@ function initVexNowPlaying() {
     if (!player || !player.getPlaylist) return 0;
     const list = player.getPlaylist();
     return Array.isArray(list) ? list.length : 0;
+  }
+
+  function playedKey() {
+    return PLAYED_KEY_PREFIX + currentPlaylist().key;
+  }
+
+  function loadPlayed() {
+    try {
+      const raw = localStorage.getItem(playedKey());
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      // only whole, non-negative indices — a corrupt entry costs the
+      // cycle's memory, never the player
+      return new Set(Array.isArray(arr)
+        ? arr.filter((n) => Number.isInteger(n) && n >= 0)
+        : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function savePlayed() {
+    try { localStorage.setItem(playedKey(), JSON.stringify(Array.from(playedSet))); }
+    catch (e) { /* storage disabled — this session only */ }
   }
 
   function shuffleInPlace(arr) {              // Fisher-Yates
@@ -1488,6 +1523,7 @@ function initVexNowPlaying() {
   // in, just not the one playing right now (no song straight after itself)
   function startNewCycle(length, current) {
     playedSet = new Set();
+    savePlayed();                 // the whole list has played; start over
     const bag = [];
     for (let i = 0; i < length; i++) bag.push(i);
     shuffleInPlace(bag);
@@ -1523,6 +1559,7 @@ function initVexNowPlaying() {
     if (typeof next !== 'number') return 0;
 
     playedSet.add(next);
+    savePlayed();
     playHistory.push(next);
     if (playHistory.length > 500) playHistory.shift();
     return next;
@@ -1599,7 +1636,9 @@ function initVexNowPlaying() {
   function resetPlaylistState() {
     playlistGeneration += 1;
     shuffleBag = [];
-    playedSet = new Set();
+    // the new playlist's own history, not a blank slate — switching
+    // across and back should not lose where either one had got to
+    playedSet = loadPlayed();
     bagSize = 0;
     playHistory = [];
     advancing = false;
