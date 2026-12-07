@@ -11,10 +11,14 @@
      clean      canonical https://www.youtube.com/watch?v=<id>, with
                 no ?t=, &list=, &si= or other tracking junk
      unique     not already in music.txt
-     loads      YouTube will actually play it IN AN EMBED. This is the
-                check that needs a real browser: a video can be public
-                and still refuse to embed (error 101/150), which is
-                invisible to a plain HTTP request for the watch page
+     loads      YouTube will actually play it IN AN EMBED, FROM THE
+                SITE'S OWN ORIGIN. Both halves matter. A video can be
+                public and still fail to embed, which no plain HTTP
+                request for the watch page reveals — and embedding from
+                localhost gets error 101/150 for videos that play
+                perfectly from the real domain, so probing locally
+                condemns a quarter of a working list. The probe runs on
+                the deployed site itself (--origin).
      long       longer than MIN_SECONDS, so the die roll can't land on
                 a sting or a clip that ends before anyone hears it. A
                 24/7 stream reports no duration at all and passes: it
@@ -25,12 +29,12 @@
      node tools/check-music.mjs --add <url> [<url>]  check, then append the good ones
      node tools/check-music.mjs --fix                drop duplicates, rewrite the file
      node tools/check-music.mjs --only <url> [...]   check these links only, change nothing
+     ... --origin <url>                              probe from somewhere else
 
    Exits non-zero if anything failed, so it can gate a commit.
    ============================================================ */
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 
 /* Playwright is installed globally in this environment, not as a
@@ -76,51 +80,7 @@ export function videoId(raw) {
 
 export const cleanUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
 
-/* A page that builds a player for ONE video, taken from its query
-   string. One page load per video, which is slower than reusing a
-   player and calling loadVideoById — but loadVideoById does not work
-   here. The player fetches fresh media data for a re-load, and if that
-   fetch is blocked (a restricted network, an offline runner) it sits in
-   BUFFERING forever: no duration, no error, just a 20-second timeout
-   on every single video. Metadata for the video a player is CONSTRUCTED
-   with arrives with the player itself, so building one per video
-   reports a real duration or a real error every time. */
-const PROBE_PAGE = `<!DOCTYPE html><html><body><div id="p"></div>
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>
-window.result=null;
-const id=new URLSearchParams(location.search).get('v');
-function onYouTubeIframeAPIReady(){
-  new YT.Player('p',{width:320,height:180,videoId:id,
-    playerVars:{autoplay:0,mute:1,rel:0},
-    events:{
-      onReady:(e)=>{
-        /* Duration can land a beat after onReady, so poll rather than
-           read once. If it never arrives, that is usually not a fault:
-           a 24/7 radio stream has no fixed length, so getDuration()
-           stays 0 forever. Those are the best entries in a background
-           music pool, not broken ones — tell them apart by whether the
-           player says the video is playable and raised no error. */
-        let tries=0;
-        const read=()=>{
-          let d=0,vd={};
-          try{d=e.target.getDuration();}catch(x){}
-          try{vd=e.target.getVideoData()||{};}catch(x){}
-          if(d>0){ window.result={duration:d,title:vd.title||''}; return; }
-          if(++tries>16){
-            window.result = (vd.isPlayable && !vd.errorCode)
-              ? {endless:true,title:vd.title||''}
-              : {error:'no-duration'};
-            return;
-          }
-          setTimeout(read,250);
-        };
-        read();
-      },
-      onError:(e)=>{ window.result={error:'yt-'+e.data}; }
-    }});
-}
-</script></body></html>`;
+const DEFAULT_ORIGIN = 'https://iherrick-mps.github.io/Agenda-Board/';
 
 // YouTube's onError codes, in words a person can act on
 const YT_ERRORS = {
@@ -134,25 +94,58 @@ const YT_ERRORS = {
 };
 const why = (e) => YT_ERRORS[e] || e;
 
-async function probeAll(ids, log = () => {}) {
+/* Runs every check inside a page served from the real site, because
+   YouTube's answer depends on who is asking. The page itself is only a
+   host for the origin; the IFrame API is injected here rather than
+   relying on whatever that page happens to load. */
+async function probeAll(ids, origin, log = () => {}) {
   if (!ids.length) return new Map();
-  const server = createServer((_, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end(PROBE_PAGE);
-  });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const port = server.address().port;
-
   const browser = await chromium.launch();
   const out = new Map();
   try {
-    const page = await browser.newPage({ viewport: { width: 360, height: 220 } });
+    const page = await browser.newPage({ viewport: { width: 400, height: 260 } });
+    await page.goto(origin, { waitUntil: 'domcontentloaded' });
+    await page.addScriptTag({ url: 'https://www.youtube.com/iframe_api' }).catch(() => {});
+    await page.waitForFunction(() => window.YT && window.YT.Player, null, { timeout: 60000 });
+    await page.evaluate(() => {
+      const d = document.createElement('div');
+      d.id = '__probe_host';
+      d.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(d);
+    });
+
     for (let i = 0; i < ids.length; i++) {
       let r;
       try {
-        await page.goto(`http://127.0.0.1:${port}/?v=${ids[i]}`, { waitUntil: 'domcontentloaded' });
-        await page.waitForFunction(() => window.result !== null, null, { timeout: PROBE_TIMEOUT_MS });
-        r = await page.evaluate(() => window.result);
+        r = await page.evaluate(({ id, timeout }) => new Promise((resolve) => {
+          document.getElementById('__probe_host').innerHTML = '<div id="__probe_player"></div>';
+          let done = false;
+          const fin = (x) => { if (!done) { done = true; resolve(x); } };
+          new YT.Player('__probe_player', {
+            width: 200, height: 120, videoId: id,
+            playerVars: { autoplay: 0, mute: 1, rel: 0 },
+            events: {
+              onReady: (e) => {
+                let n = 0;
+                const read = () => {
+                  let d = 0, vd = {};
+                  try { d = e.target.getDuration(); } catch (x) {}
+                  try { vd = e.target.getVideoData() || {}; } catch (x) {}
+                  if (d > 0) return fin({ duration: d, title: vd.title || '' });
+                  if (++n > 16) {
+                    return fin((vd.isPlayable && !vd.errorCode)
+                      ? { endless: true, title: vd.title || '' }
+                      : { error: 'no-duration' });
+                  }
+                  setTimeout(read, 250);
+                };
+                read();
+              },
+              onError: (e) => fin({ error: 'yt-' + e.data }),
+            },
+          });
+          setTimeout(() => fin({ error: 'timeout' }), timeout);
+        }), { id: ids[i], timeout: PROBE_TIMEOUT_MS });
       } catch {
         r = { error: 'timeout' };
       }
@@ -161,15 +154,17 @@ async function probeAll(ids, log = () => {}) {
     }
   } finally {
     await browser.close();
-    server.close();
   }
   return out;
 }
 
 async function main() {
   const argv = process.argv.slice(2);
-  const mode = argv.find((a) => a.startsWith('--')) || '';
-  const urls = argv.filter((a) => !a.startsWith('--'));
+  const originFlag = argv.findIndex((a) => a === '--origin');
+  const origin = originFlag >= 0 ? argv[originFlag + 1] : DEFAULT_ORIGIN;
+  const rest = originFlag >= 0 ? argv.filter((_, i) => i !== originFlag && i !== originFlag + 1) : argv;
+  const mode = rest.find((a) => a.startsWith('--')) || '';
+  const urls = rest.filter((a) => !a.startsWith('--'));
 
   const existing = readFileSync(LIST, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
   const existingIds = existing.map(videoId);
@@ -186,6 +181,8 @@ async function main() {
   let targets;
   if (mode === '--only' || mode === '--add') {
     targets = urls.map((u) => ({ raw: u, id: videoId(u) }));
+  } else if (mode === '--fix') {
+    targets = [];            // --fix only rewrites the file; nothing to play
   } else {
     targets = existing.map((l, i) => ({ raw: l, id: existingIds[i] }));
   }
@@ -196,8 +193,8 @@ async function main() {
   if (dupes.length)     { console.log(`\nDUPLICATES (${dupes.length}):`);          dupes.forEach((d) => console.log(`  ${d.id}  lines ${d.lines.join(' and ')}`)); }
 
   const toProbe = [...new Set(targets.filter((t) => t.id).map((t) => t.id))];
-  console.log(`\nprobing ${toProbe.length} video(s)...`);
-  const res = await probeAll(toProbe, (n, total, id, r) => {
+  console.log(`\nprobing ${toProbe.length} video(s) from ${origin} ...`);
+  const res = await probeAll(toProbe, origin, (n, total, id, r) => {
     const tag = r.error ? `FAIL ${why(r.error)}` : r.endless ? 'live / endless stream' : `${Math.round(r.duration)}s`;
     console.log(`  ${String(n).padStart(3)}/${total}  ${id}  ${tag}`);
   });
