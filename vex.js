@@ -1265,9 +1265,21 @@ async function initVexSaturdaySchedule() {
 
   let alternateTimer = null;
 
+  /* Clicking a bento blows it up to fill the screen (initFocusMode in
+     script.js). While either of these two is up, someone is reading it,
+     so the swap waits — the same rule the FAQ and the trivia bento
+     follow. Pulling a schedule out from under someone mid-read is worse
+     than letting it sit a turn longer; the next tick after they click
+     away carries on as normal. */
+  function alternationIsHeld() {
+    return isBoxFocused(document.querySelector('.box-start'))
+        || isBoxFocused(document.querySelector('.box-schedule'));
+  }
+
   function startAlternating() {
     if (alternateTimer) return;   // already running — don't stack timers
     alternateTimer = setInterval(() => {
+      if (alternationIsHeld()) return;
       grid.classList.toggle('show-schedule');
       // both boxes size their text to fit, and the one coming up was
       // display:none a moment ago, so it has never been measured
