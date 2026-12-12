@@ -641,7 +641,12 @@ function vexScrumPercent(row) {
     const v = vexStageValueFor(row, st);
     return sum + (v === 2 ? 1 : v === 1 ? 0.5 : 0);
   }, 0);
-  return Math.round((earned / stages.length) * 100);
+  /* Deliberately not rounded. This number is read as a position on the
+     board, not as a score: the bar's 0-100% now spans exactly the part
+     columns, so k parts done has to come out at exactly the k-th column
+     edge. Rounding a third to 33% would leave the bar a hair short of
+     the line it is supposed to land on. */
+  return (earned / stages.length) * 100;
 }
 
 /* Whoever is top of the driver High Score column, as a Set so a tie
@@ -1013,10 +1018,10 @@ function initVexScrumBoard() {
 
     /* Two layers, because they cover different widths. The fill runs the
        whole row and carries the row's stripe and the rule under it. The
-       bar carries the progress gradient and stops at the end of the last
-       column a team can actually tick off — running it under the typed
-       score columns would show a team as "full" across cells that no
-       amount of building can fill. DOM order = paint order, so both stay
+       bar carries the progress gradient and covers exactly the columns a
+       team can tick off — it starts at the first part rather than under
+       the team's name, and stops at the last part, so both of its ends
+       are part boundaries and so is every position in between. DOM order = paint order, so both stay
        behind the team label and checkboxes appended after them. */
     const fill = document.createElement('div');
     fill.className = 'vex-scrum-fill';
@@ -1025,17 +1030,27 @@ function initVexScrumBoard() {
     fill.style.gridColumn = '1 / -1';
     tableEl.appendChild(fill);
 
+    /* Column 2 — not 1 — so the bar covers the part columns and nothing
+       else. Those columns are all 1fr, so a fill of k/N parts lands
+       exactly on the k-th column's edge, which is the whole point: a
+       finished part reads as a full column. Including the team-name
+       column here is what used to break that, because it is wider than
+       a part column (minmax(118px, 1.4fr)), so the fill never lined up
+       with the lines students were comparing it against. */
     const bar = document.createElement('div');
     bar.className = 'vex-scrum-bar';
     bar.style.gridRow = String(gridRow);
-    bar.style.gridColumn = `1 / ${progressEndLine}`;
+    bar.style.gridColumn = `2 / ${progressEndLine}`;
     bar.style.setProperty('--team-color', color);
     tableEl.appendChild(bar);
 
     const sparkleLayer = document.createElement('div');
     sparkleLayer.className = 'vex-scrum-sparkles';
     sparkleLayer.style.gridRow = String(gridRow);
-    sparkleLayer.style.gridColumn = '1 / -1';
+    // same span as the bar, so a percentage means the same thing in both
+    // and the sparkles sit over the filled part rather than drifting on
+    // past the heavy rule
+    sparkleLayer.style.gridColumn = `2 / ${progressEndLine}`;
     tableEl.appendChild(sparkleLayer);
 
     rowRefs[team.name] = { fillEl: fill, barEl: bar, sparkleEl: sparkleLayer,
@@ -1164,10 +1179,10 @@ function initVexScrumBoard() {
     paintRow(team.name);
   });
 
-  /* The line between what a team builds and what gets typed in. One
-     element spanning every row rather than a border on each cell, so it
-     is one unbroken rule from the dates down to the last team. It sits
-     above the cells and takes no clicks. */
+  /* The finish line between what a team builds and what gets typed in.
+     One element spanning every row rather than a border on each cell, so
+     the checkered strip runs unbroken from the dates down to the last
+     team. It sits above the cells and takes no clicks. */
   if (lastProgressIdx >= 0 && lastProgressIdx < VEX_SCRUM_STAGES.length - 1) {
     const divider = document.createElement('div');
     divider.className = 'vex-scrum-divider';

@@ -2718,9 +2718,12 @@ body.board-page {
 
 /* ---- the progress bar ----
    A separate layer from the stripe above because it is narrower: it
-   spans only the columns a team can tick off, so 100% lands on the edge
-   of the last of them rather than running under the typed-score columns,
-   where a full bar would claim cells no amount of building can fill. */
+   spans exactly the columns a team can tick off, nothing before them and
+   nothing after. That is what makes the bar readable at a glance from
+   the back of the room: those columns are equal, so a part finished
+   fills its column to the line, and a part half done fills half of it.
+   It deliberately stops short of the typed-score columns, where a full
+   bar would claim cells no amount of building can fill. */
 .vex-scrum-bar {
   position: relative;   /* the "behind" band below is positioned against this */
   z-index: 0;
@@ -2734,14 +2737,50 @@ body.board-page {
   transition: background-image 0.4s ease;
 }
 
-/* ---- the line between building and typing ----
-   Drawn down the right edge of the last column a team can tick off.
-   Heavier and darker than the rule between teams, because it separates
-   two different kinds of column rather than two rows of the same kind. */
+/* ---- the finish line ----
+   Drawn down the right edge of the last column a team can tick off: the
+   boundary between what gets built and what gets typed in. A checkered
+   flag rather than a plain rule, because that is what this line means to
+   the room — reach it and the row is finished — and a racing finish line
+   says that to a twelve-year-old from across the room in a way a grey
+   border never did.
+
+   The checks are drawn by ::after rather than on the element itself so
+   the strip can be wider than a border and still sit inside the column,
+   with nothing to clip and no layout to shift. */
 .vex-scrum-divider {
-  border-right: 4px solid #1b222b;
+  position: relative;
   pointer-events: none;
   z-index: 3;
+}
+
+.vex-scrum-divider::after {
+  content: '';
+  position: absolute;
+  /* full height of whatever the element spans — the dates down to the
+     last team — hugging its right edge, where the old rule was */
+  top: 0;
+  bottom: 0;
+  /* Straddles the column boundary rather than sitting inside the column:
+     the line is ON the boundary, and it takes half its width from each
+     neighbour instead of eating 16px of the last column's header, which
+     clipped the end of "Score 30 Autonomous Pts". */
+  right: calc(var(--finish-square, 8px) * -1);
+  /* Two squares across, not one. One column of alternating squares just
+     reads as a dashed line from the back of the room; two is the fewest
+     that reads as a checkerboard, which is the whole point of it. */
+  width: calc(var(--finish-square, 8px) * 2);
+  /* One conic tile = a 2x2 block of squares, so the tile is twice a
+     square and the strip is exactly one tile wide. */
+  background-image: conic-gradient(
+    #16191d 25%, #f4f6f7 0 50%, #16191d 0 75%, #f4f6f7 0
+  );
+  background-size: calc(var(--finish-square, 8px) * 2)
+                   calc(var(--finish-square, 8px) * 2);
+  /* keeps the checks crisp against both row stripes and any team color
+     the progress bar brings up against them */
+  box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.55),
+              inset -1px 0 0 rgba(0, 0, 0, 0.55);
 }
 
 .vex-scrum-row-even { background-color: rgba(20, 26, 31, 0.028); }
