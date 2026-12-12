@@ -1732,15 +1732,16 @@ function initVexNowPlaying() {
       return;
     }
 
-    /* Twenty seconds and the playlist still has nothing in it. YouTube
-       raises no error for this — a playlist that is private, deleted or
-       otherwise unavailable to an embed simply comes back empty — so
-       without saying something here the board sits on "Loading…" with
-       one track stuck on screen and no hint of why. Everything that
-       moves between songs needs a list to move through. */
+    /* Twenty seconds and the playlist still has nothing in it. A
+       playlist can be perfectly viewable on YouTube and still refuse to
+       load in an embed — the usual cause is that its visibility is
+       Unlisted rather than Public, which the player rejects while the
+       website serves it happily. Nothing useful comes back to say so,
+       so without this the board sits on "Loading…" with one track stuck
+       on screen and no hint of why. */
     if (length === 0 && titleText) {
       titleText.textContent =
-        `“${currentPlaylist().label}” wouldn\u2019t load — check the playlist is not private.`;
+        `“${currentPlaylist().label}” wouldn\u2019t load \u2014 check its visibility is Public.`;
     }
   }
 
