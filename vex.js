@@ -1416,6 +1416,9 @@ function initVexNowPlaying() {
   const nextBtn = document.getElementById('vex-next-btn');
   const shuffleBtn = document.getElementById('vex-shuffle-btn');
   const repeatBtn = document.getElementById('vex-repeat-btn');
+  const resetQueueBtn = document.getElementById('vex-resetqueue-btn');
+  const progressEl = document.getElementById('vex-progress');
+  const progressFillEl = document.getElementById('vex-progress-fill');
   const playlistBtn = document.getElementById('vex-playlist-btn');
   if (!box || !embedContainer) return;
 
@@ -1624,6 +1627,30 @@ function initVexNowPlaying() {
     playHistory.push(next);
     if (playHistory.length > 500) playHistory.shift();
     return next;
+  }
+
+  /* How far through the current song, repainted on a timer rather than
+     driven by player events — YouTube reports no "time moved" event, and
+     a half-second tick is cheap and smooth enough at this size.
+     A live stream reports no duration, so there is no progress to show
+     and the bar hides rather than sitting empty or full. */
+  function paintProgress() {
+    if (!progressEl || !progressFillEl) return;
+    if (!player || !player.getDuration || !player.getCurrentTime) {
+      progressEl.hidden = true;
+      return;
+    }
+    let duration = 0;
+    let elapsed = 0;
+    try {
+      duration = player.getDuration();
+      elapsed = player.getCurrentTime();
+    } catch (e) { /* player not ready */ }
+
+    if (!(duration > 0)) { progressEl.hidden = true; return; }
+    progressEl.hidden = false;
+    const pct = Math.max(0, Math.min(100, (elapsed / duration) * 100));
+    progressFillEl.style.width = `${pct}%`;
   }
 
   function advanceTrack() {
@@ -1853,6 +1880,30 @@ function initVexNowPlaying() {
       setShuffle(!shuffleOn);
     });
   }
+  /* Reset queue: every song counts as unplayed again and the order
+     ahead is reshuffled, which is exactly what happens on its own once
+     a cycle finishes — startNewCycle also keeps the song that is
+     playing from being the very next one. Playback is untouched; only
+     what comes after changes. */
+  paintProgress();
+  setInterval(paintProgress, 500);
+
+  if (resetQueueBtn) {
+    resetQueueBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const length = playlistLength();
+      if (length <= 0) return;
+      const current = player && player.getPlaylistIndex ? player.getPlaylistIndex() : -1;
+      startNewCycle(length, current);
+      // the effect is invisible until the next track, so say something
+      resetQueueBtn.classList.remove('is-flash');
+      void resetQueueBtn.offsetWidth;      // restart the animation
+      resetQueueBtn.classList.add('is-flash');
+      window.setTimeout(() => resetQueueBtn.classList.remove('is-flash'), 700);
+    });
+    resetQueueBtn.addEventListener('dblclick', (e) => e.stopPropagation());
+  }
+
   if (repeatBtn) {
     repeatBtn.addEventListener('click', (e) => {
       e.stopPropagation();

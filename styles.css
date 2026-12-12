@@ -3088,6 +3088,46 @@ body.board-page {
   justify-content: center;
 }
 
+/* ---- how far through the current song ----
+   A plain bar: this is read from across the room, where a draggable
+   scrubber would be both unreadable and an invitation. */
+.vex-progress {
+  flex: 0 0 auto;
+  width: 78%;
+  max-width: 460px;
+  height: 6px;
+  border-radius: 999px;
+  background: #2b2b2b;
+  overflow: hidden;
+}
+/* the panel is a flex column, and a flex child ignores [hidden] unless
+   it is told not to — the same trap as .timer-controls */
+.vex-progress[hidden] { display: none; }
+
+.vex-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: #ff3b30;
+  transition: width 0.3s linear;
+}
+
+/* a blink when the queue is reset, so pressing it visibly did something
+   — the change it makes is otherwise entirely invisible */
+.vex-ctrl-btn.is-flash {
+  animation: vex-ctrl-flash 0.6s ease;
+}
+
+@keyframes vex-ctrl-flash {
+  0%, 100% { background: #1a1a1a; border-color: #3a3a3a; color: #fff; }
+  35%      { background: #6ee7b7; border-color: #6ee7b7; color: #0b1620; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vex-progress-fill { transition: none; }
+  .vex-ctrl-btn.is-flash { animation: none; }
+}
+
 .vex-ctrl-btn {
   display: flex;
   align-items: center;
