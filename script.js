@@ -1669,6 +1669,13 @@ function initFocusMode() {
     const focused = boardGrid.querySelector('.agenda-box.is-focused');
     if (focused) focusBox(focused);
   });
+
+  /* Exposed for the one case where stepping a "rotating bento" moves to a
+     DIFFERENT element: the VEX board's starting-positions diagram and
+     Saturday schedule are two bentos sharing a slot, so walking from one
+     to the other has to carry the zoom across with it. Everything else
+     swaps its own contents and never needs this. */
+  window.__boardFocus = { focus: focusBox, clear: clearFocus };
 }
 
 /* ============================================================

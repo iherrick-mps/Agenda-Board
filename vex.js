@@ -1287,8 +1287,13 @@ async function initVexSaturdaySchedule() {
     }, VEX_SAT_ALTERNATE_MS);
   }
 
-  function stopAlternating() {
+  // just the timer; which slide is up is left alone
+  function stopAlternatingTimer() {
     if (alternateTimer) { clearInterval(alternateTimer); alternateTimer = null; }
+  }
+
+  function stopAlternating() {
+    stopAlternatingTimer();
     // leave the slot on the diagram, which is the Monday state
     grid.classList.remove('show-schedule');
   }
@@ -1321,6 +1326,32 @@ async function initVexSaturdaySchedule() {
     }).join('');
 
     requestAnimationFrame(() => requestAnimationFrame(fitAllBoxes));
+  }
+
+  /* Arrow keys while either of the pair is maximized (see initFocusMode
+     in script.js). These two are one rotating bento wearing two boxes,
+     so stepping swaps which is shown AND carries the zoom onto the one
+     that appears — otherwise the maximized box would vanish under the
+     reader and leave the other sitting small behind it.
+
+     Only two slides, so direction does not matter. Off a Saturday there
+     is nothing to step to and the keys are left alone. */
+  const startBox = document.querySelector('.box-start');
+  const schedBox = document.querySelector('.box-schedule');
+  if (startBox && schedBox) {
+    const step = () => {
+      if (!grid.classList.contains('is-saturday')) return false;
+      const nowSchedule = grid.classList.toggle('show-schedule');
+      requestAnimationFrame(() => requestAnimationFrame(fitAllBoxes));
+      if (window.__boardFocus) {
+        window.__boardFocus.focus(nowSchedule ? schedBox : startBox);
+      }
+      // give what was just chosen a full turn, the way the FAQ does
+      if (alternateTimer) { stopAlternatingTimer(); startAlternating(); }
+      return true;
+    };
+    registerSlideStepper(startBox, step);
+    registerSlideStepper(schedBox, step);
   }
 
   await paint();
