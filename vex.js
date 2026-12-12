@@ -1273,11 +1273,11 @@ function initVexScrumBoard() {
    thing and is simply not in the rotation otherwise. The diagram and
    the calculator are every club day.
 
-   Only Saturday runs the timer. Mondays were asked to sit on the
-   diagram and they still do — the calculator is one arrow key away
-   rather than something that swings past on its own. Nothing can leave
-   the slot empty: an unknown slide falls back to the diagram. */
-const VEX_SAT_ALTERNATE_MS = 20000; // 20s each — long enough to read a schedule
+   Any day with more than one slide rotates: Saturdays through all
+   three, Mondays between the diagram and the calculator. Nothing can
+   leave the slot empty — an unknown slide falls back to the diagram,
+   and a day down to a single slide simply stops rotating. */
+const VEX_FIELD_ALTERNATE_MS = 20000; // 20s each — long enough to read a schedule
 
 /* In rotation order. Each name is both the data-field-slide value the
    stylesheet matches on and the key of the box it shows. */
@@ -1344,7 +1344,7 @@ async function initVexSaturdaySchedule() {
       if (slides.length < 2) return;
       const i = slides.indexOf(currentSlide());
       showSlide(slides[(i + 1) % slides.length]);
-    }, VEX_SAT_ALTERNATE_MS);
+    }, VEX_FIELD_ALTERNATE_MS);
   }
 
   // just the timer; which slide is up is left alone
@@ -1367,9 +1367,13 @@ async function initVexSaturdaySchedule() {
     const pt = getPacificNow();
     const isSaturday = pt.weekdayName === 'Saturday';
     grid.classList.toggle('is-saturday', isSaturday);
-    // a board left open overnight has to pick the alternation up on
-    // Saturday morning and drop it again afterwards, without a reload
-    if (isSaturday) startAlternating(); else stopAlternating();
+    /* Rotate whenever the day has more than one slide to rotate, which
+       is every club day now that the calculator is in. Driven off the
+       slide list rather than off Saturday so the two cannot disagree: a
+       board left open overnight picks up Saturday's third slide in the
+       morning and drops it again afterwards, without a reload, and a
+       day left with only the diagram quietly stops. */
+    if (slidesToday().length > 1) startAlternating(); else stopAlternating();
     if (!isSaturday || !listEl) return;
 
     const bells = await loadBells();
