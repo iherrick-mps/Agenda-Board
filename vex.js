@@ -75,6 +75,14 @@ const VEX_SCRUM_STAGES = [
     note: 'Ticks itself once the team\u2019s High Score reaches 80. Not ticked by hand.'
   },
   {
+    id: 'auto30',
+    name: 'Score 30 Autonomous Pts',
+    type: 'binary',
+    derivedFrom: 30,
+    derivedFromStage: 'autoHighScore',
+    note: 'Ticks itself once the team\u2019s Auto High Score reaches 30. Not ticked by hand.'
+  },
+  {
     id: 'highScore',
     name: 'High Score',
     type: 'score',
@@ -85,14 +93,6 @@ const VEX_SCRUM_STAGES = [
     name: 'Auto High Score',
     type: 'score',
     note: "The team's best autonomous score so far. The 30-point autonomous column ticks itself off this."
-  },
-  {
-    id: 'auto30',
-    name: 'Score 30 Autonomous Pts',
-    type: 'binary',
-    derivedFrom: 30,
-    derivedFromStage: 'autoHighScore',
-    note: 'Ticks itself once the team\u2019s Auto High Score reaches 30. Not ticked by hand.'
   },
 ];
 
@@ -839,9 +839,15 @@ function initVexScrumBoard() {
   title.style.gridColumn = '1';
   tableEl.appendChild(title);
 
+  /* The last column a team can tick off, and the grid line just past it.
+     Everything after it is a typed score, which the progress bar must
+     not run under and which the heavy rule below is drawn against. */
+  const lastProgressIdx = VEX_SCRUM_STAGES.reduce(
+    (last, st, i) => (vexStageType(st) === 'score' ? last : i), -1);
+  const progressEndLine = lastProgressIdx + 3;
+
   // one cell per stage, filled in once vex-sessions.json lands
   const dueCells = {};
-  const lastColIdx = VEX_SCRUM_STAGES.length - 1;
   VEX_SCRUM_STAGES.forEach((stage, colIdx) => {
     const due = document.createElement('div');
     due.className = 'vex-scrum-cell vex-scrum-due';
@@ -851,10 +857,10 @@ function initVexScrumBoard() {
     // so it gets no deadline and no divider
     if (vexStageType(stage) !== 'score') {
       dueCells[vexStageId(stage)] = due;
-      // the divider separates this part's stretch of the season from the
-      // next one's, so the final column has nothing to be divided from —
-      // a rule there is just a line down the edge of the table
-      if (colIdx !== lastColIdx) due.classList.add('has-rule');
+      /* The divider separates this part's stretch of the season from the
+         next one's. The last progress column has no next part — and is
+         where the heavy rule falls — so it gets no dotted one. */
+      if (colIdx !== lastProgressIdx) due.classList.add('has-rule');
     }
     tableEl.appendChild(due);
   });
@@ -939,14 +945,14 @@ function initVexScrumBoard() {
     const refs = rowRefs[teamName];
     if (!refs) return;
     const percent = vexScrumPercent(state[teamName]);
-    refs.fillEl.style.setProperty('--fill-percent', `${percent}%`);
+    refs.barEl.style.setProperty('--fill-percent', `${percent}%`);
     vexRenderSparkles(refs.sparkleEl, percent, refs.color);
 
     // the rainbow is derived, not stored: it is on exactly while the row
     // is finished, so a row that comes apart loses it and gets it back on
     // the way up without anything extra to keep in sync
     const complete = percent >= 100;
-    refs.fillEl.classList.toggle('is-complete', complete);
+    refs.barEl.classList.toggle('is-complete', complete);
 
     /* Where they should be by now: the share of the board whose
        deadlines have already gone by, on the same 0-100 scale the fill
@@ -963,13 +969,13 @@ function initVexScrumBoard() {
     const expected = progressCount
       ? (overdueStageIds.length / progressCount) * 100
       : 0;
-    refs.fillEl.style.setProperty('--behind-percent', `${expected}%`);
+    refs.barEl.style.setProperty('--behind-percent', `${expected}%`);
     // the 0.01 keeps a team sitting exactly on the mark off the board
-    refs.fillEl.classList.toggle('is-behind', percent < expected - 0.01);
+    refs.barEl.classList.toggle('is-behind', percent < expected - 0.01);
 
     const was = refs.lastPercent;
     refs.lastPercent = percent;
-    if (!seedingRows && complete && was < 100) vexCelebrateRow(refs.fillEl);
+    if (!seedingRows && complete && was < 100) vexCelebrateRow(refs.barEl);
   }
 
   /* The crown is a board-wide answer, not a row-wide one: one team's new
@@ -1005,15 +1011,26 @@ function initVexScrumBoard() {
     const gridRow = rowIdx + 3;
     const color = VEX_SCRUM_TEAM_COLORS[rowIdx % VEX_SCRUM_TEAM_COLORS.length];
 
-    // fill + sparkle layers first (DOM order = paint order, so they
-    // stay behind the team label and checkboxes appended after them)
+    /* Two layers, because they cover different widths. The fill runs the
+       whole row and carries the row's stripe and the rule under it. The
+       bar carries the progress gradient and stops at the end of the last
+       column a team can actually tick off — running it under the typed
+       score columns would show a team as "full" across cells that no
+       amount of building can fill. DOM order = paint order, so both stay
+       behind the team label and checkboxes appended after them. */
     const fill = document.createElement('div');
     fill.className = 'vex-scrum-fill';
     fill.classList.add(rowIdx % 2 === 0 ? 'vex-scrum-row-even' : 'vex-scrum-row-odd');
     fill.style.gridRow = String(gridRow);
     fill.style.gridColumn = '1 / -1';
-    fill.style.setProperty('--team-color', color);
     tableEl.appendChild(fill);
+
+    const bar = document.createElement('div');
+    bar.className = 'vex-scrum-bar';
+    bar.style.gridRow = String(gridRow);
+    bar.style.gridColumn = `1 / ${progressEndLine}`;
+    bar.style.setProperty('--team-color', color);
+    tableEl.appendChild(bar);
 
     const sparkleLayer = document.createElement('div');
     sparkleLayer.className = 'vex-scrum-sparkles';
@@ -1021,7 +1038,8 @@ function initVexScrumBoard() {
     sparkleLayer.style.gridColumn = '1 / -1';
     tableEl.appendChild(sparkleLayer);
 
-    rowRefs[team.name] = { fillEl: fill, sparkleEl: sparkleLayer, color, crownEl: null, lastPercent: 0 };
+    rowRefs[team.name] = { fillEl: fill, barEl: bar, sparkleEl: sparkleLayer,
+                           color, crownEl: null, lastPercent: 0 };
 
     // team number on top, that team's roster underneath it — this is
     // where the old VEX Teams bento's names live now
@@ -1145,6 +1163,19 @@ function initVexScrumBoard() {
 
     paintRow(team.name);
   });
+
+  /* The line between what a team builds and what gets typed in. One
+     element spanning every row rather than a border on each cell, so it
+     is one unbroken rule from the dates down to the last team. It sits
+     above the cells and takes no clicks. */
+  if (lastProgressIdx >= 0 && lastProgressIdx < VEX_SCRUM_STAGES.length - 1) {
+    const divider = document.createElement('div');
+    divider.className = 'vex-scrum-divider';
+    divider.setAttribute('aria-hidden', 'true');
+    divider.style.gridColumn = String(lastProgressIdx + 2);
+    divider.style.gridRow = '1 / -1';
+    tableEl.appendChild(divider);
+  }
 
   paintCrowns();
   // every row has recorded its starting percent — from here on, crossing

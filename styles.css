@@ -2471,7 +2471,7 @@ body.board-page {
    0.6 Hz. This is a motivator on a wall in a room full of children, not
    an alarm: fast strobing is a photosensitivity risk, and the guidance
    to stay under 3 Hz is the floor, not the target. */
-.vex-scrum-fill.is-behind::after {
+.vex-scrum-bar.is-behind::after {
   content: '';
   position: absolute;
   top: 0;
@@ -2491,7 +2491,7 @@ body.board-page {
 /* Reduced motion keeps the warning, drops the pulse — a steady red says
    the same thing a blinking one does. */
 @media (prefers-reduced-motion: reduce) {
-  .vex-scrum-fill.is-behind::after { animation: none; opacity: 0.48; }
+  .vex-scrum-bar.is-behind::after { animation: none; opacity: 0.48; }
 }
 
 /* an empty date cell (no sessions file, competition passed) keeps the
@@ -2712,13 +2712,18 @@ body.board-page {
    No border-radius/inset here: it runs flush to the row's true edges
    (including the box's own left/right edge) for a clean full bleed. */
 .vex-scrum-fill {
+  /* the row's own stripe and the rule between teams; full width */
+  border-bottom: 4px solid #c0c7cd;
+}
+
+/* ---- the progress bar ----
+   A separate layer from the stripe above because it is narrower: it
+   spans only the columns a team can tick off, so 100% lands on the edge
+   of the last of them rather than running under the typed-score columns,
+   where a full bar would claim cells no amount of building can fill. */
+.vex-scrum-bar {
   position: relative;   /* the "behind" band below is positioned against this */
   z-index: 0;
-  /* the gap between one team and the next. Thick and solidly grey
-     rather than the old hairline: the row fills are broad washes of
-     colour, and from the back of the room two adjacent rows ran
-     together without a real rule between them. */
-  border-bottom: 4px solid #c0c7cd;
   background-image: linear-gradient(
     to right,
     color-mix(in srgb, var(--team-color, #6ee7b7) 78%, transparent) 0%,
@@ -2728,6 +2733,17 @@ body.board-page {
   );
   transition: background-image 0.4s ease;
 }
+
+/* ---- the line between building and typing ----
+   Drawn down the right edge of the last column a team can tick off.
+   Heavier and darker than the rule between teams, because it separates
+   two different kinds of column rather than two rows of the same kind. */
+.vex-scrum-divider {
+  border-right: 4px solid #1b222b;
+  pointer-events: none;
+  z-index: 3;
+}
+
 .vex-scrum-row-even { background-color: rgba(20, 26, 31, 0.028); }
 .vex-scrum-row-odd  { background-color: rgba(20, 26, 31, 0.058); }
 
@@ -2743,7 +2759,7 @@ body.board-page {
    subtle oil-slick shimmer rather than a second, competing stripe. The
    fill gradient is layered under it, so the rainbow stops exactly where
    the bar does instead of running the full width of the row. */
-.vex-scrum-fill.is-complete {
+.vex-scrum-bar.is-complete {
   background-image:
     /* Starts and ends on the same red so the tile repeats seamlessly —
        any other end color puts a hard seam everywhere the pattern wraps. */
@@ -2853,7 +2869,7 @@ body.board-page {
    do not happen at all, and the fanfare is untouched — it is sound, not
    motion, and it is the part that carries across a noisy room. */
 @media (prefers-reduced-motion: reduce) {
-  .vex-scrum-fill.is-complete { animation: none; }
+  .vex-scrum-bar.is-complete { animation: none; }
   .vex-celebrating { animation: none; }
   .vex-burst-layer { display: none; }
 }
