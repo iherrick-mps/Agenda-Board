@@ -3112,20 +3112,8 @@ body.board-page {
   transition: width 0.3s linear;
 }
 
-/* a blink when the queue is reset, so pressing it visibly did something
-   — the change it makes is otherwise entirely invisible */
-.vex-ctrl-btn.is-flash {
-  animation: vex-ctrl-flash 0.6s ease;
-}
-
-@keyframes vex-ctrl-flash {
-  0%, 100% { background: #1a1a1a; border-color: #3a3a3a; color: #fff; }
-  35%      { background: #6ee7b7; border-color: #6ee7b7; color: #0b1620; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .vex-progress-fill { transition: none; }
-  .vex-ctrl-btn.is-flash { animation: none; }
 }
 
 .vex-ctrl-btn {
@@ -3154,11 +3142,20 @@ body.board-page {
 }
 .vex-ctrl-btn--toggle.is-active:hover { border-color: #6ee7b7; color: #6ee7b7; }
 
-.vex-visuals-toggle {
+/* the buttons along the top right. They are a row rather than each one
+   pinned to a corner, so adding another does not mean working out how
+   wide its neighbour's label happens to be. */
+.vex-top-right {
   position: absolute;
   top: 8px;
   right: 8px;
   z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vex-top-btn {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: #cdd8e6;
@@ -3167,8 +3164,22 @@ body.board-page {
   border-radius: 5px;
   padding: 4px 9px;
   cursor: pointer;
+  white-space: nowrap;
 }
-.vex-visuals-toggle:hover { color: #fff; border-color: #fff; }
+.vex-top-btn:hover { color: #fff; border-color: #fff; }
+
+/* a blink on reset, because what it changes is invisible until the
+   next song */
+.vex-top-btn.is-flash { animation: vex-top-flash 0.7s ease; }
+
+@keyframes vex-top-flash {
+  0%, 100% { background: rgba(0,0,0,0.55); border-color: #3a4753; color: #cdd8e6; }
+  35%      { background: #6ee7b7; border-color: #6ee7b7; color: #0b1620; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vex-top-btn.is-flash { animation: none; }
+}
 
 /* Playlist switcher — mirrors the visuals toggle on the opposite
    corner. Pinned to the box rather than living in .vex-title-controls

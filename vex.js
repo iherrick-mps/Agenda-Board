@@ -1173,7 +1173,11 @@ function initVexScrumBoard() {
     divider.className = 'vex-scrum-divider';
     divider.setAttribute('aria-hidden', 'true');
     divider.style.gridColumn = String(lastProgressIdx + 2);
-    divider.style.gridRow = '1 / -1';
+    /* Every row explicitly, not `1 / -1`: the team rows are implicit
+       (grid-auto-rows), and -1 means the end of the EXPLICIT grid, which
+       here is one row — so the rule stopped under the dates. Row 1 is
+       the dates, row 2 the headers, then one per team. */
+    divider.style.gridRow = `1 / ${VEX_TEAMS.length + 3}`;
     tableEl.appendChild(divider);
   }
 
