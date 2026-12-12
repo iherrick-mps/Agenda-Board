@@ -2241,17 +2241,30 @@ body.board-page {
 
 .box-faq       { --box-color: var(--c-connect); }
 
-/* the work banner and Saturday schedule share one grid slot — only one
-   is ever visible at a time, toggled by .is-saturday below */
+/* The field diagram, the Saturday schedule and the score calculator are
+   three slides of one bento sharing a single grid slot — only one is
+   ever in it. vex.js names the one that is up in data-field-slide. */
 .vex-grid .box-start,
-.vex-grid .box-schedule { grid-column: 16 / 39; grid-row: 1 / 5; }
+.vex-grid .box-schedule,
+.vex-grid .box-calc { grid-column: 16 / 39; grid-row: 1 / 5; }
 .box-start     { --box-color: var(--c-goal); }
-.box-schedule  { --box-color: var(--c-eld); display: none; }
+.box-schedule  { --box-color: var(--c-eld); }
+.box-calc      { --box-color: var(--c-standard); }
 
-/* Saturdays alternate the two; Mondays never add .show-schedule, so the
-   starting positions simply stay up. */
-.board-grid.vex-grid.is-saturday.show-schedule .box-start    { display: none; }
-.board-grid.vex-grid.is-saturday.show-schedule .box-schedule { display: flex; }
+/* The diagram is the default: no attribute, an unknown value, or a slide
+   that is not available today all leave it up, so nothing can empty the
+   slot. The other two are opt-in by name. */
+.vex-grid .box-schedule,
+.vex-grid .box-calc { display: none; }
+
+/* .is-saturday is still required for the schedule — it is a belt as much
+   as a rule, so a stale attribute can never put a Saturday schedule on a
+   Monday board. The calculator is useful on any club day and needs no
+   such guard. */
+.board-grid.vex-grid.is-saturday[data-field-slide="schedule"] .box-start    { display: none; }
+.board-grid.vex-grid.is-saturday[data-field-slide="schedule"] .box-schedule { display: flex; }
+.board-grid.vex-grid[data-field-slide="calc"] .box-start { display: none; }
+.board-grid.vex-grid[data-field-slide="calc"] .box-calc  { display: flex; }
 
 /* ---- Clock box on this page only. Same cell width as before, but the
    VEX board gives it a whole 4-row block with far less to say than the
@@ -2328,6 +2341,180 @@ body.board-page {
   container-type: size;
   box-shadow: 0 10px 28px rgba(22, 32, 43, 0.18);
 }
+
+/* ---- the score calculator ----
+   Everything inside is sized in em against .box-content, whose font size
+   fitBoxText solves for on every layout: the calculator then fills
+   whatever it is given, small in the corner of the board and large when
+   someone blows it up, without a second set of sizes to keep in step. */
+.vex-calc {
+  display: flex;
+  align-items: stretch;
+  gap: 0.7em;
+  /* a wide, short bento: the levels want to run across it, not down */
+  flex-direction: row;
+}
+
+.vex-calc-modes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3em;
+  flex: 0 0 auto;
+}
+
+.vex-calc-mode {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  padding: 0.35em 0.6em;
+  border: 2px solid color-mix(in srgb, var(--box-color, #7b3fe4) 45%, white);
+  border-radius: 0.4em;
+  background: #fff;
+  color: color-mix(in srgb, var(--box-color, #7b3fe4) 85%, black);
+  cursor: pointer;
+}
+
+.vex-calc-mode.is-active {
+  background: var(--box-color, #7b3fe4);
+  border-color: var(--box-color, #7b3fe4);
+  color: #fff;
+}
+
+.vex-calc-levels {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  gap: 0.4em;
+}
+
+.vex-calc-level {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  /* No min-width:0 here on purpose. These cells must not shrink below
+     their own labels: fitBoxText grows the font until the content
+     overflows, and a cell that can shrink away never reports the
+     overflow, so the search runs to the top of its range and the text
+     ends up piled on top of itself. The input below carries the
+     min-width:0 instead, so it is the number that gives, not the row. */
+  padding: 0.3em 0.2em;
+  border-radius: 0.4em;
+  background: color-mix(in srgb, var(--box-color, #7b3fe4) 9%, white);
+}
+
+/* parking only exists under the RECF rules; vex.js hides it otherwise */
+.vex-calc-level[hidden] { display: none; }
+
+.vex-calc-level-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--box-color, #7b3fe4) 85%, black);
+}
+
+.vex-calc-level-pts {
+  font-family: var(--font-mono);
+  font-size: 0.62em;
+  white-space: nowrap;
+  color: #5b6672;
+}
+
+.vex-calc-input {
+  /* fills its cell, and is the one part of the cell allowed to shrink */
+  width: 100%;
+  min-width: 0;
+  /* inherits .box-content's solved size, so the number is the biggest
+     thing in the cell and readable from the back of the room */
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.1em 0;
+  border: 2px solid color-mix(in srgb, var(--box-color, #7b3fe4) 30%, white);
+  border-radius: 0.3em;
+  background: #fff;
+  color: #1c242b;
+}
+
+.vex-calc-input:focus {
+  outline: none;
+  border-color: var(--box-color, #7b3fe4);
+  box-shadow: 0 0 0 0.12em color-mix(in srgb, var(--box-color, #7b3fe4) 25%, transparent);
+}
+
+.vex-calc-out {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+}
+
+.vex-calc-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25em 0.9em;
+  border-radius: 0.4em;
+  background: #16211c;
+}
+
+.vex-calc-total-label {
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9fb3a8;
+}
+
+.vex-calc-total-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.7em;
+  line-height: 1.05;
+  color: #4ade80;
+}
+
+/* an impossible match says so instead of quoting a score for it */
+.vex-calc-total-value.is-invalid { font-size: 1em; color: #ff6b6b; }
+
+.vex-calc-reset {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.66em;
+  letter-spacing: 0.06em;
+  padding: 0.3em 0.7em;
+  border: none;
+  border-radius: 0.35em;
+  background: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+}
+
+.vex-calc-reset:hover { background: #2563eb; }
+
+/* Sits under the whole box rather than inside .box-content, so a message
+   appearing can never change the size fitBoxText just solved for. */
+.vex-calc-errors {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.3em 0.6em;
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 1vw, 0.85rem);
+  font-weight: 700;
+  color: #fff;
+  background: #b4232c;
+}
+
+.vex-calc-errors[hidden] { display: none; }
 
 /* contain, not cover: this is a diagram, and cropping the field to fill
    the box would cut off the very corners the starting positions sit in */
@@ -2942,6 +3129,7 @@ body.board-page {
 .board-grid.vex-grid.game-mode-active .box-scrum,
 .board-grid.vex-grid.game-mode-active .box-faq,
 .board-grid.vex-grid.game-mode-active .box-schedule,
+.board-grid.vex-grid.game-mode-active .box-calc,
 .board-grid.vex-grid.game-mode-active .box-start {
   display: none;
 }
@@ -2972,6 +3160,7 @@ body.board-page {
 .board-grid.vex-grid.packup-mode-active .box-scrum,
 .board-grid.vex-grid.packup-mode-active .box-faq,
 .board-grid.vex-grid.packup-mode-active .box-schedule,
+.board-grid.vex-grid.packup-mode-active .box-calc,
 .board-grid.vex-grid.packup-mode-active .box-start,
 .board-grid.vex-grid.packup-mode-active .box-vex-nowplaying,
 .board-grid.vex-grid.packup-mode-active .box-gamemode {

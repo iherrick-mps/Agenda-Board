@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VEX Robotics Club — Robotics &amp; Coding</title>
-<link rel="stylesheet" href="styles.css?v=202612121824">
+<link rel="stylesheet" href="styles.css?v=202612121836">
 </head>
 <body class="board-page">
 
@@ -60,6 +60,42 @@
     <div class="box-content">
       <ul class="vex-sched-list" id="vex-schedule-list"></ul>
     </div>
+  </div>
+
+  <!-- Third slide of this bento: the match score calculator.
+
+       Rebuilt here rather than embedded. roboticsmastery.com serves the
+       original under "content-security-policy: frame-ancestors 'self'
+       *.marketing.ai *.myclickfunnels.com", so a browser refuses to put
+       that page in a frame on this origin — an iframe would be a blank
+       box on the projector, with the failure only visible in a console
+       nobody has open in a classroom. Same inputs, same point values,
+       same limits; the rules come from the game, not from their page.
+
+       The rows are built in vex.js so one table of point values drives
+       both the labels and the arithmetic. -->
+  <div class="agenda-box box-banner box-calc" id="box-calc">
+    <span class="box-label" id="vex-calc-label">Level Up Calculator</span>
+    <div class="box-content vex-calc">
+      <div class="vex-calc-modes" role="group" aria-label="Scoring rules">
+        <button type="button" class="vex-calc-mode is-active"
+                data-mode="vex">VEX</button>
+        <button type="button" class="vex-calc-mode"
+                data-mode="recf">RECF</button>
+      </div>
+
+      <div class="vex-calc-levels" id="vex-calc-levels"></div>
+
+      <div class="vex-calc-out">
+        <div class="vex-calc-total">
+          <span class="vex-calc-total-label">Total</span>
+          <span class="vex-calc-total-value" id="vex-calc-total">0</span>
+        </div>
+        <button type="button" class="vex-calc-reset" id="vex-calc-reset">Reset</button>
+      </div>
+    </div>
+
+    <p class="vex-calc-errors" id="vex-calc-errors" role="status" hidden></p>
   </div>
 
   <!-- Two panes behind one set of binder tabs: the rotating questions, and
@@ -160,7 +196,7 @@
      wiped by it. -->
 <div class="vex-burst-layer" id="vex-burst-layer" aria-hidden="true"></div>
 
-<script src="script.js?v=202612121824"></script>
-<script src="vex.js?v=202612121824"></script>
+<script src="script.js?v=202612121836"></script>
+<script src="vex.js?v=202612121836"></script>
 </body>
 </html>

@@ -1262,16 +1262,26 @@ function initVexScrumBoard() {
   });
 }
 
-/* ---------- Saturday-only bell schedule ----------
+/* ---------- The field bento: three slides, one slot ----------
    The slot along the top of the board holds the starting-positions
-   diagram. On Mondays that is all it holds. On Saturdays the schedule
-   wants the same space, so the two take turns in it rather than one
-   losing out: .show-schedule on the grid picks which is up, and the
-   timer below flips it.
+   diagram, the Saturday schedule and the score calculator. They take
+   turns in it rather than one losing out. data-field-slide on the grid
+   names the one that is up; the timer below and the arrow keys both
+   move it.
 
-   Monday never adds the class, so the diagram just stays put — no timer
-   runs, and nothing can leave the board showing an empty slot. */
+   Which slides exist depends on the day. The schedule is a Saturday
+   thing and is simply not in the rotation otherwise. The diagram and
+   the calculator are every club day.
+
+   Only Saturday runs the timer. Mondays were asked to sit on the
+   diagram and they still do — the calculator is one arrow key away
+   rather than something that swings past on its own. Nothing can leave
+   the slot empty: an unknown slide falls back to the diagram. */
 const VEX_SAT_ALTERNATE_MS = 20000; // 20s each — long enough to read a schedule
+
+/* In rotation order. Each name is both the data-field-slide value the
+   stylesheet matches on and the key of the box it shows. */
+const VEX_FIELD_SLIDES = ['diagram', 'schedule', 'calc'];
 
 async function initVexSaturdaySchedule() {
   const grid = document.getElementById('board-grid');
@@ -1280,25 +1290,60 @@ async function initVexSaturdaySchedule() {
 
   let alternateTimer = null;
 
+  const slideBoxes = {
+    diagram:  document.querySelector('.box-start'),
+    schedule: document.querySelector('.box-schedule'),
+    calc:     document.getElementById('box-calc'),
+  };
+
+  // the slides this board actually has today, in rotation order
+  function slidesToday() {
+    const saturday = grid.classList.contains('is-saturday');
+    return VEX_FIELD_SLIDES.filter(name =>
+      slideBoxes[name] && (name !== 'schedule' || saturday));
+  }
+
+  /* What is up now. Anything the board cannot show today — a stale
+     attribute, a schedule on a Monday — reads as the diagram, which is
+     also what the stylesheet falls back to, so the two can't disagree. */
+  function currentSlide() {
+    const name = grid.dataset.fieldSlide || 'diagram';
+    return slidesToday().includes(name) ? name : 'diagram';
+  }
+
+  function showSlide(name) {
+    grid.dataset.fieldSlide = name;
+    // every slide sizes its text to fit, and the one coming up was
+    // display:none a moment ago, so it has never been measured
+    requestAnimationFrame(() => requestAnimationFrame(fitAllBoxes));
+  }
+
   /* Clicking a bento blows it up to fill the screen (initFocusMode in
-     script.js). While either of these two is up, someone is reading it,
-     so the swap waits — the same rule the FAQ and the trivia bento
-     follow. Pulling a schedule out from under someone mid-read is worse
-     than letting it sit a turn longer; the next tick after they click
-     away carries on as normal. */
+     script.js). While one of these is up, someone is reading it, so the
+     swap waits — the same rule the FAQ and the trivia bento follow.
+     Pulling a schedule out from under someone mid-read is worse than
+     letting it sit a turn longer; the next tick after they click away
+     carries on as normal.
+
+     The calculator holds the rotation on a second count as well: a
+     half-entered match score is someone mid-thought just as much as a
+     half-read schedule is, and they have not necessarily blown the box
+     up to type into it. */
   function alternationIsHeld() {
-    return isBoxFocused(document.querySelector('.box-start'))
-        || isBoxFocused(document.querySelector('.box-schedule'));
+    if (VEX_FIELD_SLIDES.some(name => isBoxFocused(slideBoxes[name]))) return true;
+    const calc = slideBoxes.calc;
+    const active = document.activeElement;
+    return !!(calc && active && active !== document.body && calc.contains(active));
   }
 
   function startAlternating() {
     if (alternateTimer) return;   // already running — don't stack timers
     alternateTimer = setInterval(() => {
       if (alternationIsHeld()) return;
-      grid.classList.toggle('show-schedule');
-      // both boxes size their text to fit, and the one coming up was
-      // display:none a moment ago, so it has never been measured
-      requestAnimationFrame(() => requestAnimationFrame(fitAllBoxes));
+      const slides = slidesToday();
+      if (slides.length < 2) return;
+      const i = slides.indexOf(currentSlide());
+      showSlide(slides[(i + 1) % slides.length]);
     }, VEX_SAT_ALTERNATE_MS);
   }
 
@@ -1309,8 +1354,13 @@ async function initVexSaturdaySchedule() {
 
   function stopAlternating() {
     stopAlternatingTimer();
-    // leave the slot on the diagram, which is the Monday state
-    grid.classList.remove('show-schedule');
+    /* Only reclaim the slot if what is up cannot be shown today — a
+       Saturday board that ran past midnight with the schedule up. A
+       Monday board someone stepped to the calculator stays on the
+       calculator: the timer stopping is not a reason to take it off
+       them. */
+    const name = grid.dataset.fieldSlide || 'diagram';
+    if (!slidesToday().includes(name)) showSlide('diagram');
   }
 
   async function paint() {
@@ -1343,31 +1393,30 @@ async function initVexSaturdaySchedule() {
     requestAnimationFrame(() => requestAnimationFrame(fitAllBoxes));
   }
 
-  /* Arrow keys while either of the pair is maximized (see initFocusMode
-     in script.js). These two are one rotating bento wearing two boxes,
-     so stepping swaps which is shown AND carries the zoom onto the one
-     that appears — otherwise the maximized box would vanish under the
-     reader and leave the other sitting small behind it.
+  /* Arrow keys while one of the slides is maximized (see initFocusMode
+     in script.js). This is the one rotating bento whose slides are
+     separate boxes, so stepping swaps which is shown AND carries the
+     zoom onto the one that appears — otherwise the maximized box would
+     vanish under the reader and leave the next sitting small behind it.
 
-     Only two slides, so direction does not matter. Off a Saturday there
-     is nothing to step to and the keys are left alone. */
-  const startBox = document.querySelector('.box-start');
-  const schedBox = document.querySelector('.box-schedule');
-  if (startBox && schedBox) {
-    const step = () => {
-      if (!grid.classList.contains('is-saturday')) return false;
-      const nowSchedule = grid.classList.toggle('show-schedule');
-      requestAnimationFrame(() => requestAnimationFrame(fitAllBoxes));
-      if (window.__boardFocus) {
-        window.__boardFocus.focus(nowSchedule ? schedBox : startBox);
-      }
-      // give what was just chosen a full turn, the way the FAQ does
-      if (alternateTimer) { stopAlternatingTimer(); startAlternating(); }
-      return true;
-    };
-    registerSlideStepper(startBox, step);
-    registerSlideStepper(schedBox, step);
-  }
+     With a day that has only one slide there is nothing to step to and
+     the keys are left alone for whatever else wants them. */
+  const step = (delta) => {
+    const slides = slidesToday();
+    if (slides.length < 2) return false;
+    const i = slides.indexOf(currentSlide());
+    const next = slides[(i + (delta < 0 ? -1 : 1) + slides.length) % slides.length];
+    showSlide(next);
+    if (window.__boardFocus && slideBoxes[next]) {
+      window.__boardFocus.focus(slideBoxes[next]);
+    }
+    // give what was just chosen a full turn, the way the FAQ does
+    if (alternateTimer) { stopAlternatingTimer(); startAlternating(); }
+    return true;
+  };
+  VEX_FIELD_SLIDES.forEach(name => {
+    if (slideBoxes[name]) registerSlideStepper(slideBoxes[name], step);
+  });
 
   await paint();
   setInterval(paint, 30 * 1000);
@@ -2337,11 +2386,186 @@ function initVexPackUp() {
 
 /* ---------- boot ---------- */
 
+/* ---------- Match score calculator ----------
+   The third slide of the field bento.
+
+   Rebuilt rather than embedded: roboticsmastery.com serves its
+   calculator under "frame-ancestors 'self' *.marketing.ai
+   *.myclickfunnels.com", so a browser will not put that page in a frame
+   on this origin, and an iframe would be a blank box on the projector.
+   The numbers below are the game's, not theirs.
+
+   Two rule sets. VEX scores the bean bags alone; RECF scores them
+   higher and adds parking. One table drives the labels, the arithmetic
+   and the limits, so a rules change is one line here. ---- */
+const VEX_CALC_RULES = {
+  vex: {
+    title: 'Level Up Calculator',
+    points: { l4: 16, l3: 12, l2: 6, l1: 3, l0: 1 },
+    parking: false,
+  },
+  recf: {
+    title: 'Tier Takeover Calculator',
+    points: { l4: 50, l3: 25, l2: 10, l1: 5, l0: 1 },
+    parking: true,
+  },
+};
+
+// highest level first, the way they stack on the field
+const VEX_CALC_LEVELS = [
+  { id: 'l4', name: 'Level 4', max: 6 },   // only six bean bags fit up there
+  { id: 'l3', name: 'Level 3' },
+  { id: 'l2', name: 'Level 2' },
+  { id: 'l1', name: 'Level 1' },
+  { id: 'l0', name: 'Level 0' },
+];
+
+const VEX_CALC_MAX_BAGS = 38;                       // all that are in the game
+const VEX_CALC_PARKING = { points: 25, max: 2 };    // RECF only, one per robot
+
+function initVexScoreCalculator() {
+  const box = document.getElementById('box-calc');
+  const levelsEl = document.getElementById('vex-calc-levels');
+  const totalEl = document.getElementById('vex-calc-total');
+  const errorsEl = document.getElementById('vex-calc-errors');
+  const titleEl = document.getElementById('vex-calc-label');
+  const resetBtn = document.getElementById('vex-calc-reset');
+  const contentEl = box && box.querySelector('.box-content');
+  if (!box || !levelsEl || !totalEl || !errorsEl) return;
+
+  let mode = 'vex';
+  const cells = {};
+
+  function addCell(id, name, max) {
+    const cell = document.createElement('div');
+    cell.className = 'vex-calc-level';
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'vex-calc-level-name';
+    nameEl.textContent = name;
+
+    const ptsEl = document.createElement('span');
+    ptsEl.className = 'vex-calc-level-pts';
+
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.className = 'vex-calc-input';
+    input.min = '0';
+    input.value = '0';
+    input.inputMode = 'numeric';
+    if (max != null) input.max = String(max);
+    input.setAttribute('aria-label', name);
+
+    cell.append(nameEl, ptsEl, input);
+    levelsEl.appendChild(cell);
+    cells[id] = { cell, input, ptsEl };
+  }
+
+  VEX_CALC_LEVELS.forEach(lvl => addCell(lvl.id, lvl.name, lvl.max));
+  addCell('parking', 'Parking', VEX_CALC_PARKING.max);
+
+  // a blank box is nought, and the spinners stop at nought, so nothing
+  // here has to make sense of a negative pile of bean bags
+  function count(id) {
+    return Math.max(0, parseInt(cells[id].input.value, 10) || 0);
+  }
+
+  function ptsLabel(n) { return n + (n === 1 ? ' pt' : ' pts'); }
+
+  function calculate() {
+    const rules = VEX_CALC_RULES[mode];
+    const bags = VEX_CALC_LEVELS.reduce((n, lvl) => n + count(lvl.id), 0);
+    const parked = rules.parking ? count('parking') : 0;
+
+    let score = VEX_CALC_LEVELS.reduce(
+      (n, lvl) => n + count(lvl.id) * rules.points[lvl.id], 0);
+    score += parked * VEX_CALC_PARKING.points;
+
+    /* What the field cannot hold. Said as a sentence rather than a code,
+       because the person reading it is twelve and the point is to learn
+       the rule, not to be told the entry was rejected. */
+    const problems = [];
+    const l4Max = VEX_CALC_LEVELS[0].max;
+    if (count('l4') > l4Max) {
+      problems.push('Only ' + l4Max + ' bean bags fit on Level 4.');
+    }
+    if (bags > VEX_CALC_MAX_BAGS) {
+      problems.push('There are only ' + VEX_CALC_MAX_BAGS +
+                    ' bean bags in the game — that is ' + bags + '.');
+    }
+    if (rules.parking && parked > VEX_CALC_PARKING.max) {
+      problems.push('Only ' + VEX_CALC_PARKING.max + ' robots can park.');
+    }
+
+    if (problems.length) {
+      errorsEl.textContent = problems.join('  ');
+      errorsEl.hidden = false;
+      totalEl.textContent = 'Not possible';
+      totalEl.classList.add('is-invalid');
+    } else {
+      errorsEl.hidden = true;
+      totalEl.textContent = String(score);
+      totalEl.classList.remove('is-invalid');
+    }
+
+    // the total changes width as it counts up; refit this box alone
+    // rather than the whole board on every keystroke
+    requestAnimationFrame(() => fitBoxText(contentEl));
+  }
+
+  function render() {
+    const rules = VEX_CALC_RULES[mode];
+    if (titleEl) titleEl.textContent = rules.title;
+    box.querySelectorAll('.vex-calc-mode').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.mode === mode);
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+    });
+    VEX_CALC_LEVELS.forEach(lvl => {
+      cells[lvl.id].ptsEl.textContent = ptsLabel(rules.points[lvl.id]);
+    });
+    cells.parking.ptsEl.textContent = ptsLabel(VEX_CALC_PARKING.points);
+    // leaving a parked robot behind in the score when the rules no
+    // longer have parking would be a quiet 25 points out of nowhere
+    cells.parking.cell.hidden = !rules.parking;
+    if (!rules.parking) cells.parking.input.value = '0';
+    calculate();
+  }
+
+  /* Every control swallows its own click. A bento toggles maximized
+     when clicked (initFocusMode), and typing a score into a box that
+     blows up and shrinks again under the pointer is unusable. */
+  Object.values(cells).forEach(({ input }) => {
+    input.addEventListener('input', calculate);
+    input.addEventListener('click', (e) => e.stopPropagation());
+  });
+
+  box.querySelectorAll('.vex-calc-mode').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (VEX_CALC_RULES[btn.dataset.mode]) {
+        mode = btn.dataset.mode;
+        render();
+      }
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      Object.values(cells).forEach(({ input }) => { input.value = '0'; });
+      calculate();
+    });
+  }
+
+  render();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initVexClockOverride();
   initVexCountdown();
   initVexScrumBoard();
   initVexSaturdaySchedule();
+  initVexScoreCalculator();
   initVexFaq();
   initVexNowPlaying();
   initVexPackUp();
