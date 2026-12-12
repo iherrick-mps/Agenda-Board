@@ -1727,7 +1727,21 @@ function initVexNowPlaying() {
     }
     lastSeenLength = length;
 
-    if (tries < 80) setTimeout(() => waitForPlaylist(tries + 1, gen), 250);
+    if (tries < 80) {
+      setTimeout(() => waitForPlaylist(tries + 1, gen), 250);
+      return;
+    }
+
+    /* Twenty seconds and the playlist still has nothing in it. YouTube
+       raises no error for this — a playlist that is private, deleted or
+       otherwise unavailable to an embed simply comes back empty — so
+       without saying something here the board sits on "Loading…" with
+       one track stuck on screen and no hint of why. Everything that
+       moves between songs needs a list to move through. */
+    if (length === 0 && titleText) {
+      titleText.textContent =
+        `“${currentPlaylist().label}” wouldn\u2019t load — check the playlist is not private.`;
+    }
   }
 
   /* ---- Playlist switching ----
