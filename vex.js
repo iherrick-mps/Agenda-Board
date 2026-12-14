@@ -19,9 +19,11 @@ const VEX_TEAMS = [
   { name: '92120F', note: 'Antonio, Elijah, Roman' },
 ];
 
-/* ---- Next competition — edit these two lines as new dates are set ---- */
-const VEX_NEXT_COMPETITION = '2027-01-15'; // YYYY-MM-DD
-const VEX_NEXT_COMPETITION_LABEL = 'January 15';
+/* ---- Next competition — edit these two lines as new dates are set.
+   Everything else that names the date reads them: the countdown, its
+   label, and the scrum board's deadlines. ---- */
+const VEX_NEXT_COMPETITION = '2027-01-31'; // YYYY-MM-DD
+const VEX_NEXT_COMPETITION_LABEL = 'January 31';
 
 /* ---- End of the Monday club session — what the clock box counts down to ---- */
 const VEX_SESSION_END = '16:00';   // 4:00 PM
@@ -473,7 +475,21 @@ function vexFmt12(hhmm) {
 function initVexCountdown() {
   const numEl = document.getElementById('vex-countdown-number');
   const subEl = document.getElementById('vex-countdown-sub');
+  const labelEl = document.getElementById('vex-countdown-label');
   if (!numEl) return;
+
+  /* The label is written from the date rather than left in the markup.
+     It used to be typed into vex.html, which meant moving the
+     competition took three edits and the box went on announcing the old
+     date from the two that were made — the countdown underneath it
+     disagreeing with it in the same bento. Short form ("Jan 31") rather
+     than the label constant, because the full month name wraps the
+     label line on a narrow board. */
+  if (labelEl) {
+    labelEl.textContent = 'Next Competition \u2014 ' +
+      vexParseIsoDateLocal(VEX_NEXT_COMPETITION)
+        .toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
 
   async function paint() {
     const pt = getPacificNow();
