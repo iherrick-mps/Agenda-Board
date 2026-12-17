@@ -1686,7 +1686,7 @@ body.board-page {
 
 .board-grid:not(.cleanup-mode-active) .box-cleanup { display: none; }
 
-.board-grid.cleanup-mode-active .box-clock,
+.board-grid.cleanup-mode-active .box-deliver,
 .board-grid.cleanup-mode-active .box-calendar,
 .board-grid.cleanup-mode-active .box-timer,
 .board-grid.cleanup-mode-active .box-standards,
@@ -1710,7 +1710,12 @@ body.board-page {
   grid-column: 1 / 9;
   grid-row: 6 / 7;
 }
-.agenda-grid.cleanup-mode-active .box-deliver {
+/* The clock takes the Due on Sunday / Connections bento's place for the
+   duration. Clean Up is the one mode where the time is the thing the
+   room actually wants: it is the end of the period, and "how long have
+   we got" beats a deliverable nobody can act on with a broom in their
+   hand. The deliverable is back the moment the mode is dismissed. */
+.agenda-grid.cleanup-mode-active .box-clock {
   grid-column: 1 / 9;
   grid-row: 7 / 10;
 }
@@ -4163,10 +4168,10 @@ body.board-page {
      12-column repositioning and let things stack normally. */
   .board-grid.cleanup-mode-active .box-focus,
   .board-grid.cleanup-mode-active .box-name,
-  .board-grid.cleanup-mode-active .box-deliver,
+  .board-grid.cleanup-mode-active .box-clock,
   .agenda-grid.cleanup-mode-active .box-focus,
   .agenda-grid.cleanup-mode-active .box-name,
-  .agenda-grid.cleanup-mode-active .box-deliver {
+  .agenda-grid.cleanup-mode-active .box-clock {
     grid-column: 1 / 2;
     grid-row: auto;
   }
