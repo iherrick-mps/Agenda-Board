@@ -1068,7 +1068,7 @@ body.board-page {
 
 .board-grid:not(.game-mode-active) .box-gamemode { display: none; }
 
-.board-grid.game-mode-active .box-clock,
+.board-grid.game-mode-active .box-deliver,
 .board-grid.game-mode-active .box-calendar,
 .board-grid.game-mode-active .box-timer,
 .board-grid.game-mode-active .box-standards,
@@ -1098,7 +1098,12 @@ body.board-page {
   grid-column: 1 / 9;
   grid-row: 5 / 6;
 }
-.agenda-grid.game-mode-active .box-deliver {
+/* The clock takes the Due on Sunday / Connections bento's place for the
+   duration, the same swap Clean Up makes. Game Time runs for a set
+   number of minutes and then stops itself, so the clock is the thing
+   the room keeps looking at; a weekly deliverable is not what anyone
+   acts on mid-game. The deliverable is back as soon as the mode ends. */
+.agenda-grid.game-mode-active .box-clock {
   grid-column: 1 / 9;
   grid-row: 6 / 10;
 }
@@ -4099,11 +4104,11 @@ body.board-page {
      just let everything stack in normal document order instead. */
   .board-grid.game-mode-active .box-focus,
   .board-grid.game-mode-active .box-name,
-  .board-grid.game-mode-active .box-deliver,
+  .board-grid.game-mode-active .box-clock,
   .board-grid.game-mode-active .box-nowplaying,
   .agenda-grid.game-mode-active .box-focus,
   .agenda-grid.game-mode-active .box-name,
-  .agenda-grid.game-mode-active .box-deliver,
+  .agenda-grid.game-mode-active .box-clock,
   .agenda-grid.game-mode-active .box-nowplaying {
     grid-column: 1 / 2;
     grid-row: auto;
