@@ -413,6 +413,7 @@ window.ROUTINES = [
       'Turn in today\'s work first.',
       'Do a Future Engineer task: the optional challenge on any assignment. It can earn points back on an earlier assignment, such as a missed exit ticket.',
       'Finished that too? Open the Early Finisher Options document (the red "Did you finish early?" box on Class Links) and pick one.',
+      'Invited to Extra Robotics? You can work there instead of the Early Finisher Options.',
       'Keep at it until the teacher calls the class back for the exit ticket or clean-up.'
     ],
     purpose: 'Early finishers stay busy with something worth doing, and the first thing they do is repair their own grade. Nobody sits idle or distracts the students still working.',
@@ -430,6 +431,7 @@ window.ROUTINES = [
     steps: [
       'The teacher invites you to the Extra Robotics class; there is no sign-up.',
       'Finish and turn in today\'s work, and do a Future Engineer task.',
+      'Then pick either one: Extra Robotics or the Early Finisher Options.',
       'Open the Extra Robotics class and pick up where you left off.',
       'Each lesson stands alone: follow its steps, and check your work against the answers in the doc.',
       'Need parts for a lesson (batteries, LEDs, building pieces)? Ask the teacher for them.',
