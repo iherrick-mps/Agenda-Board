@@ -392,7 +392,8 @@ window.ROUTINES = [
     intro: 'Students email the teacher extra-credit work ("Future Engineer" tasks) and regrade requests using a template from Class Links. It replaces the old request form.',
     steps: [
       'Open the right template on Class Links: "Future Engineer" or "Regrade Request".',
-      'Fill in every line: the exact assignment name from the gradebook, your grade now, a link to your work (shared with the teacher), and what you did.',
+      'Future Engineer: name the assignment the task is from, copy the task word for word, and add your own proof that you did it.',
+      'Regrade Request: fill in every line: the exact assignment name from the gradebook, your grade now, a link to your work (shared with the teacher), and what you fixed.',
       'Send it from your school account.',
       'Reply if the teacher asks you something.'
     ],
