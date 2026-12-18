@@ -131,14 +131,15 @@ window.ROUTINES = [
     intro: 'Before the attention getter, the teacher counts down, so students have a chance to finish what they are saying.',
     steps: [
       'Say "3… 2… 1…" out loud.',
-      'Students use the count to end their conversations.',
+      'Students use the count to end their conversations. Anyone on a Chromebook puts the lid halfway down.',
       'Give the attention getter ("waterfall, waterfall").',
-      'The room is quiet; give the next direction.'
+      'The room is quiet, lids are half down and eyes are up; give the next direction.'
     ],
     purpose: 'The countdown is a fair warning, so the attention getter lands on a room that is already winding down instead of interrupting people mid-sentence.',
     application: 'Any time the whole class is needed: before directions, before a mini-lesson, before a transition.',
     launch: [
-      'Watch for students who go quiet but keep looking at their screens; directions only land when eyes are up.',
+      'Lids half down, not closed: the screen is out of the way, and the work is still there when students open it again.',
+      'Look along the tables for any lid still up before giving the direction; directions only land when eyes are up.',
       'For a louder room, use Clap Once, Clap Twice instead.'
     ],
     related: ['clap'] },
