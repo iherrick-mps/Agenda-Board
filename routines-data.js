@@ -432,6 +432,7 @@ window.ROUTINES = [
       'Finish and turn in today\'s work, and do a Future Engineer task.',
       'Open the Extra Robotics class and pick up where you left off.',
       'Each lesson stands alone: follow its steps, and check your work against the answers in the doc.',
+      'Finished a lesson? Show the teacher in person; that is how it counts as done.',
       'Ask for help through the Help Queue only when the doc can\'t answer it.'
     ],
     purpose: 'Students who are ahead get somewhere real to go, at their own pace, without the teacher having to plan an extra lesson for them.',
@@ -440,7 +441,7 @@ window.ROUTINES = [
       'Every Extra Robotics doc is written to be finished alone: each step says what to open, click, type or build, and each challenge has its answer.',
       'Keep it separate from the class: it is a different Classroom, so regular students aren\'t buried in extra material.'
     ],
-    grading: 'Not graded. Finished Extra Robotics lessons earn Kickboard points.',
+    grading: 'Not graded. A lesson the student has shown the teacher in person earns Kickboard points.',
     related: ['finishing-early'] },
 
   // ---------------- FEEDBACK ----------------
