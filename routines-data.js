@@ -426,15 +426,16 @@ window.ROUTINES = [
 
   { slug: 'extra-robotics', group: 'early', title: 'Extra Robotics',
     tagline: 'A routine for students who want to go far beyond the class.',
-    intro: 'Extra Robotics is a separate, self-paced Google Classroom for over-achievers. It holds stand-alone lessons a student can work through with no teacher help: circuits with batteries and LEDs, digital logic, game design, 3D modeling, bridges, simple machines and more.',
+    intro: 'Extra Robotics is a separate, self-paced Google Classroom, by invitation only. It holds stand-alone lessons a student can work through with no teacher help: circuits with batteries and LEDs, digital logic, game design, 3D modeling, bridges, simple machines and more.',
     steps: [
+      'The teacher invites you to the Extra Robotics class; there is no sign-up.',
       'Finish and turn in today\'s work, and do a Future Engineer task.',
       'Open the Extra Robotics class and pick up where you left off.',
       'Each lesson stands alone: follow its steps, and check your work against the answers in the doc.',
       'Ask for help through the Help Queue only when the doc can\'t answer it.'
     ],
     purpose: 'Students who are ahead get somewhere real to go, at their own pace, without the teacher having to plan an extra lesson for them.',
-    application: 'Work time, for students who are caught up and want more; also at home.',
+    application: 'Work time, for invited students who are caught up and want more; also at home.',
     launch: [
       'Every Extra Robotics doc is written to be finished alone: each step says what to open, click, type or build, and each challenge has its answer.',
       'Keep it separate from the class: it is a different Classroom, so regular students aren\'t buried in extra material.'
