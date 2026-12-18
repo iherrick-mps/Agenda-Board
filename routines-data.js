@@ -432,6 +432,7 @@ window.ROUTINES = [
       'Finish and turn in today\'s work, and do a Future Engineer task.',
       'Open the Extra Robotics class and pick up where you left off.',
       'Each lesson stands alone: follow its steps, and check your work against the answers in the doc.',
+      'Need parts for a lesson (batteries, LEDs, building pieces)? Ask the teacher for them.',
       'Finished a lesson? Show the teacher in person; that is how it counts as done.',
       'Ask for help through the Help Queue only when the doc can\'t answer it.'
     ],
