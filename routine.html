@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Routine — Robotics &amp; Coding</title>
+<link rel="stylesheet" href="styles.css?v=202612172007">
+<style>
+  /* One routine on one page, laid out like a Project Zero thinking-routine sheet */
+  body.routine-page { background: #e7eaee; }
+  .rp-back { max-width: 8.5in; margin: 18px auto 0; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .85rem; }
+  .rp-back a { color: var(--ink-soft); }
+  .rp-back button { font: inherit; background: none; border: 1px solid var(--grid-line); border-radius: 6px; padding: 3px 10px; cursor: pointer; color: var(--ink-soft); }
+  .rp-sheet {
+    --accent: var(--c-goal);
+    max-width: 8.5in; min-height: 11in; margin: 10px auto 40px; box-sizing: border-box;
+    background: #fff; padding: .55in .7in .5in; display: flex; flex-direction: column;
+    box-shadow: 0 6px 24px rgba(22, 32, 43, 0.14); color: var(--ink);
+    font-family: var(--font-body); font-size: 10.5pt; line-height: 1.45;
+  }
+  .rp-kicker { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+  .rp-title { text-align: center; font-family: var(--font-display); font-size: 40pt; font-weight: 700; color: var(--accent); margin: 22px 0 2px; line-height: 1.05; }
+  .rp-tagline { text-align: center; font-style: italic; font-size: 12pt; margin: 0 0 22px; color: var(--ink-soft); }
+  .rp-intro { margin: 0 .3in 10px; }
+  .rp-steps { margin: 6px .3in 22px; padding-left: 1.4em; }
+  .rp-steps li { margin-bottom: 6px; padding-left: 4px; font-weight: 600; }
+  .rp-steps li::marker { color: var(--accent); font-family: var(--font-display); font-weight: 700; }
+  .rp-section { margin: 0 0 14px; }
+  .rp-section h2 { font-family: var(--font-body); font-size: 10.5pt; margin: 0 0 3px; font-weight: 700; }
+  .rp-section h2 b { color: var(--accent); }
+  .rp-section h2 span { font-weight: 600; }
+  .rp-section p { margin: 0 0 6px; }
+  .rp-grading { border: 1.5px solid var(--accent); border-radius: 8px; padding: 8px 14px; margin: 4px 0 14px; }
+  .rp-grading b { color: var(--accent); }
+  .rp-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--grid-line); font-size: 8.5pt; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .rp-foot a { color: var(--accent); }
+  .rp-group { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  @media print {
+    body.routine-page { background: #fff; }
+    .rp-back { display: none; }
+    .rp-sheet { box-shadow: none; margin: 0; min-height: 0; height: 10.6in; padding: .4in .55in .35in; }
+    @page { size: letter; margin: .2in; }
+  }
+  @media (max-width: 700px) { .rp-sheet { padding: 24px 20px; min-height: 0; } .rp-title { font-size: 30pt; } .rp-intro, .rp-steps { margin-left: 0; margin-right: 0; } }
+</style>
+</head>
+<body class="routine-page">
+<div class="rp-back"><a href="routines.html">&larr; All routines</a><button type="button" onclick="window.print()">Print</button></div>
+<article class="rp-sheet" id="sheet"><p>Loading&hellip;</p></article>
+
+<script src="routines-data.js?v=202612181130"></script>
+<script>
+(function () {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const slug = new URLSearchParams(location.search).get('r');
+  const r = ROUTINES.find(x => x.slug === slug);
+  const sheet = document.getElementById('sheet');
+  if (!r) { sheet.innerHTML = '<p>That routine isn\'t here. <a href="routines.html">See all routines</a>.</p>'; return; }
+  const g = ROUTINE_GROUPS.find(x => x.id === r.group);
+  sheet.style.setProperty('--accent', g.color);
+  document.title = r.title + ' — Classroom Routines';
+  const siblings = ROUTINES.filter(x => x.group === r.group);
+  const partOf = g.superRoutine
+    ? `Part ${siblings.indexOf(r) + 1} of ${siblings.length} in the <b>${esc(g.name)}</b> super routine: ${siblings.map(x => x === r ? `<b>${esc(x.title)}</b>` : `<a href="routine.html?r=${x.slug}">${esc(x.title)}</a>`).join(' &rarr; ')}`
+    : `<span class="rp-group">${esc(g.name)}</span>`;
+  const related = (r.related || []).map(s => ROUTINES.find(x => x.slug === s)).filter(Boolean);
+  sheet.innerHTML = `
+    <div class="rp-kicker">A classroom routine from Ms. Herrick&rsquo;s Robotics &amp; Coding room</div>
+    <h1 class="rp-title">${esc(r.title)}</h1>
+    <p class="rp-tagline">${esc(r.tagline)}</p>
+    <p class="rp-intro">${esc(r.intro)}</p>
+    <ol class="rp-steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <section class="rp-section"><h2><b>Purpose:</b> <span>What is this routine for?</span></h2><p>${esc(r.purpose)}</p></section>
+    <section class="rp-section"><h2><b>Application:</b> <span>When and where can I use it?</span></h2><p>${esc(r.application)}</p></section>
+    <section class="rp-section"><h2><b>Launch:</b> <span>What are some tips for starting and using this routine?</span></h2>${r.launch.map(p => `<p>${esc(p)}</p>`).join('')}</section>
+    ${r.grading ? `<div class="rp-grading"><b>Grading:</b> ${esc(r.grading)}</div>` : ''}
+    <footer class="rp-foot">
+      <div>${partOf}${r.credit ? `<br>${esc(r.credit)}` : ''}</div>
+      <div>${related.length ? 'Goes with: ' + related.map(x => `<a href="routine.html?r=${x.slug}">${esc(x.title)}</a>`).join(', ') : ''}</div>
+    </footer>`;
+})();
+</script>
+</body>
+</html>

@@ -40,6 +40,9 @@
     border-radius: var(--radius); padding: 16px 18px;
     box-shadow: 0 2px 6px rgba(22, 32, 43, 0.06);
   }
+  a.rt-card { text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
+  a.rt-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(22, 32, 43, 0.12); }
+  .rt-more { font-family: var(--font-mono); font-size: .75rem; font-weight: 700; color: var(--accent); }
   .rt-card h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0; color: var(--accent); display: flex; gap: 8px; align-items: baseline; }
   .rt-card h3 .rt-n { font-family: var(--font-mono); font-size: .8rem; color: var(--ink-soft); }
   .rt-tag { font-style: italic; color: var(--ink-soft); margin: 0; }
@@ -79,318 +82,40 @@
 </div>
 
 <div class="rt-body">
-  <p class="rt-sub">The routines that run this room, for teachers who want to borrow one. Each card is one routine: what it's for, its steps, and when it runs. Starting and ending class are never a single routine; each is a set of small routines that run in order.</p>
+  <p class="rt-sub">The routines that run this room, for teachers who want to borrow one. Each card is one routine: its steps and when it runs. Click a card for the full one-page routine. Starting and ending class are never a single routine; each is a set of small routines that run in order.</p>
 
-  <nav class="rt-key">
-    <a href="#start" style="--accent: var(--c-working)">Starting class</a>
-    <a href="#during" style="--accent: var(--c-goal)">During class</a>
-    <a href="#end" style="--accent: var(--c-eld)">Ending class</a>
-    <a href="#week" style="--accent: var(--c-agenda)">The week</a>
-    <a href="#email" style="--accent: var(--c-connect)">Email</a>
-    <a href="#learning" style="--accent: var(--c-standard)">Feedback &amp; learning</a>
-  </nav>
-
-  <!-- ============ STARTING CLASS (super routine) ============ -->
-  <section class="rt-group" id="start" style="--accent: var(--c-working)">
-    <div class="rt-group-head">
-      <h2>Starting class</h2><span class="rt-super">Super routine &middot; 5 parts</span>
-      <p>Class starts without me asking anyone to sit down or log in. These run in this order, every class, all three periods.</p>
-      <div class="rt-order">Door Greeting &rarr; Backpacks to the Side &rarr; Bell Timer &rarr; Wayground &rarr; Hook (new units)</div>
-    </div>
-    <div class="rt-grid">
-      <article class="rt-card">
-        <h3><span class="rt-n">1</span> Door Greeting</h3>
-        <span class="rt-badge pilot">Not tried yet</span>
-        <p class="rt-tag">Every student feels seen on the way in and the way out.</p>
-        <ol>
-          <li>Before the bell, stand at the door and say each student's name and hello.</li>
-          <li>At the bell, step in; the Bell Timer takes over.</li>
-          <li>At dismissal, goodbye by name at the door.</li>
-          <li>A new student is introduced to one group by name and given a role there for the first week.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> names are the cheapest way to tell someone they matter, and a greeted student is easier to redirect later.<br><b>When:</b> passing period and dismissal, every class.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3><span class="rt-n">2</span> Backpacks to the Side</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Keeps distractions out of reach.</p>
-        <ol>
-          <li>Come in and put your backpack at the side of the room.</li>
-          <li>Take only what you need for class to your seat.</li>
-          <li>Pick your backpack up on the way out.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> phones and toys across the room are far less tempting. It has majorly cut down on last year's issues.<br><b>Tip:</b> it applies to everyone, so no one is singled out.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3><span class="rt-n">3</span> Bell Timer</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Class starts without the teacher.</p>
-        <ol>
-          <li>The timer on the board starts by itself at the bell.</li>
-          <li>Sit, log in and join the day's Wayground (5 minutes).</li>
-          <li>Not ready by the 3-minute mark = tardy.</li>
-          <li>The time the class took comes out of the week's Time Bank.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> the timer, not the teacher, asks everyone to start, which frees the teacher to take attendance.<br><b>Grading:</b> tardy at the 3-minute mark. That is what stopped students who don't care about game time from dragging their feet.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3><span class="rt-n">4</span> Wayground</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">A daily check on what stuck from yesterday.</p>
-        <ol>
-          <li>First 5 minutes: a Wayground on the previous day's assignment.</li>
-          <li>It runs during the Bell Timer, so it doubles as the entry task.</li>
-          <li>The results decide what to go over again today.</li>
-        </ol>
-        <div class="rt-meta"><b>Pairs with:</b> the Exit Ticket at the end of class.<br><b>When:</b> every class, every day.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3><span class="rt-n">5</span> Hook</h3>
-        <span class="rt-badge draft">Draft</span>
-        <p class="rt-tag">Makes the start of a lesson stick.</p>
-        <ol>
-          <li>Pick one surprise tied to the day's main idea (a mechanism that fails, a "which lifts more?" bet).</li>
-          <li>Right after the Wayground, show it with no explanation.</li>
-          <li>Students guess or vote: what happened, and why.</li>
-          <li>The lesson answers it; the exit ticket can come back to it.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> novelty and emotion make memories stick.<br><b>When:</b> new units and new concepts only, 2&ndash;3 minutes.</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ DURING CLASS ============ -->
-  <section class="rt-group" id="during" style="--accent: var(--c-goal)">
-    <div class="rt-group-head">
-      <h2>During class</h2>
-      <p>Keeps work time running: where to look, how to get help, how to get everyone's attention, and who does what.</p>
-    </div>
-    <div class="rt-grid">
-      <article class="rt-card">
-        <h3>Agenda Board</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Answers "what should I be doing?" without asking.</p>
-        <ol>
-          <li>Today's goal, in student language.</li>
-          <li>What you should be working on right now.</li>
-          <li>The lesson's steps, each with a time.</li>
-          <li>What's due Sunday, and how today connects to yesterday and tomorrow.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> a lost student looks up and finds out; it also keeps the teacher to the plan.<br><b>When:</b> on screen all class, every day. It's this site.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3>3-2-1 Countdown</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Gets attention without cutting students off.</p>
-        <ol>
-          <li>Say "3&hellip; 2&hellip; 1&hellip;" out loud.</li>
-          <li>Students use the count to end their conversations.</li>
-          <li>Give the attention getter ("waterfall, waterfall").</li>
-          <li>The room is quiet; give the next direction.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> fair warning, so the attention getter lands on a room that's already winding down.<br><b>Still working on:</b> students go quiet but keep looking at their Chromebooks.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3>Help Queue</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Getting help without calling out.</p>
-        <ol>
-          <li>Join the queue (link on Class Links) with the code on the board.</li>
-          <li>Keep working on what you can while you wait.</li>
-          <li>The teacher comes in the order students joined.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> help is fair, and nobody calls out or leaves their seat.<br><b>When:</b> work time, whenever several students need help at once.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3>Group Roles</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Everyone in a group has a job.</p>
-        <ol>
-          <li>Before group work starts, every member gets a role.</li>
-          <li>Roles go by age, so there's no arguing.</li>
-          <li>Each role has its own job for that activity.</li>
-          <li>Students do their role's job and can say what they did.</li>
-        </ol>
-        <div class="rt-meta"><b>When:</b> every group project, including pair coding (pilot and navigator) and table builds.<br><b>Tip:</b> assigning by age is quick and can't be disputed.</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ ENDING CLASS (super routine) ============ -->
-  <section class="rt-group" id="end" style="--accent: var(--c-eld)">
-    <div class="rt-group-head">
-      <h2>Ending class</h2><span class="rt-super">Super routine &middot; 3 parts</span>
-      <p>The last minutes run the same way every day, and the board, not the teacher, keeps the clock.</p>
-      <div class="rt-order">Exit Ticket &rarr; Clean-Up &rarr; goodbye at the door</div>
-    </div>
-    <div class="rt-grid">
-      <article class="rt-card">
-        <h3><span class="rt-n">1</span> Exit Ticket</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">What stuck today decides tomorrow's reteach.</p>
-        <ol>
-          <li>Last few minutes: a graded exit ticket, due before the bell.</li>
-          <li>It is posted only once class starts, so no one does it early.</li>
-          <li>The results decide what to reteach the next day.</li>
-        </ol>
-        <div class="rt-meta"><b>Grading:</b> graded daily, which keeps attention to the end of class.<br><b>Fridays:</b> replaced by the Friday Progress Email.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3><span class="rt-n">2</span> Clean-Up</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">The day ends the same way every time.</p>
-        <ol>
-          <li>The board switches to clean-up and plays the clean-up song.</li>
-          <li>Stop working; put materials and Chromebook away.</li>
-          <li>Be ready before the bell.</li>
-        </ol>
-        <div class="rt-meta"><b>When:</b> 7 minutes before the bell in the last period (Mon&ndash;Thu), 10 minutes before the end of VEX club.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3><span class="rt-n">3</span> Goodbye at the Door</h3>
-        <span class="rt-badge pilot">Not tried yet</span>
-        <p class="rt-tag">The second half of the Door Greeting.</p>
-        <ol>
-          <li>At dismissal, stand at the door again.</li>
-          <li>Goodbye by name; one word for anyone who had a good day.</li>
-        </ol>
-        <div class="rt-meta"><b>Tip:</b> if the door clashes with setting up the board, keep only the goodbye at the door.</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ THE WEEK ============ -->
-  <section class="rt-group" id="week" style="--accent: var(--c-agenda)">
-    <div class="rt-group-head">
-      <h2>The week</h2>
-      <p>The same rhythm every week: one deadline, one bank of time, one Friday reflection.</p>
-    </div>
-    <div class="rt-grid">
-      <article class="rt-card">
-        <h3>Time Bank</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Transitions cost something visible.</p>
-        <ol>
-          <li>Monday: the class has 30 minutes in the bank.</li>
-          <li>Each day, the time it takes to get started comes out.</li>
-          <li>Slow transitions later in class can cost time too.</li>
-          <li>Friday: whatever is left is game time.</li>
-        </ol>
-        <div class="rt-meta"><b>Tip:</b> show the number before Friday so students can see what they've earned.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3>Sunday Deliverable</h3>
-        <span class="rt-badge">In use</span>
-        <p class="rt-tag">Students always know when something is due.</p>
-        <ol>
-          <li>The week's deliverable is on the board all week.</li>
-          <li>Students work toward it in class each day.</li>
-          <li>Due Sunday night.</li>
-          <li>Graded Monday morning.</li>
-        </ol>
-        <div class="rt-meta"><b>Grading:</b> the week's one summative project grade.<br><b>Tip:</b> the day and time never change; that's the point.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3>Friday Progress Email</h3>
-        <span class="rt-badge pilot">From Jan 2027</span>
-        <p class="rt-tag">Students own their progress every Friday.</p>
-        <ol>
-          <li>In the exit-ticket slot, open the Friday Email template.</li>
-          <li>Write what we did, your grade now, and what you need to do next.</li>
-          <li>Send it to a trusted adult with the teacher on Cc, or just to the teacher.</li>
-          <li>Reply to every email the teacher sent this week.</li>
-          <li>Absent Friday? Write it at the start of your next class.</li>
-        </ol>
-        <div class="rt-meta"><b>Grading:</b> a formative with a short checklist: subject, greeting, update, sign-off.<br><b>Credit:</b> adapted from @heymrsbond.</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ EMAIL ============ -->
-  <section class="rt-group" id="email" style="--accent: var(--c-connect)">
-    <div class="rt-group-head">
-      <h2>Email</h2>
-      <p>From semester 2, everything between students and the teacher runs by email. Set up in week one, then used every week.</p>
-      <div class="rt-order">Email Setup Week &rarr; Emailed Requests &rarr; Friday Progress Email (every week)</div>
-    </div>
-    <div class="rt-grid">
-      <article class="rt-card">
-        <h3>Email Setup Week</h3>
-        <span class="rt-badge pilot">From Jan 2027</span>
-        <p class="rt-tag">Every student sets up email with the teacher in week one.</p>
-        <ol>
-          <li>Send a first email from your school account (the "Hello" template).</li>
-          <li>Make a label, with a filter that catches every email from the teacher.</li>
-          <li>Make one filter that keeps some email out of your inbox.</li>
-          <li>Reply to the teacher's answer; that reply proves it works.</li>
-        </ol>
-        <div class="rt-meta"><b>Grading:</b> the first email, the label and the filter are a week-one formative.<br><b>When:</b> the first week of every semester.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3>Emailed Requests</h3>
-        <span class="rt-badge pilot">From Jan 2027</span>
-        <p class="rt-tag">Extra-credit work and regrade requests, by email.</p>
-        <ol>
-          <li>Open the right template on Class Links: "Future Engineer" or "Regrade Request".</li>
-          <li>Fill in every line: the exact assignment name, your grade now, a link to your work, and what you did.</li>
-          <li>Send it from your school account.</li>
-          <li>Reply if the teacher asks you something.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> one thread per request, and practice of the week-one email skills. It replaces the old form.</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ FEEDBACK & LEARNING ============ -->
-  <section class="rt-group" id="learning" style="--accent: var(--c-standard)">
-    <div class="rt-group-head">
-      <h2>Feedback &amp; learning</h2>
-      <p>How work that isn't there yet turns into a next step, and how new words stay with students.</p>
-    </div>
-    <div class="rt-grid">
-      <article class="rt-card">
-        <h3>Not Yet</h3>
-        <span class="rt-badge draft">Draft</span>
-        <p class="rt-tag">A low score or failed build becomes a next step.</p>
-        <ol>
-          <li>Work that isn't there is "not yet," never "wrong" or "failed."</li>
-          <li>Name what isn't working, then one thing to try: "Not yet: &hellip; Try &hellip;"</li>
-          <li>"I can't do it" gets finished with "&hellip;yet."</li>
-          <li>Praise the process: the strategy, the test, the fix.</li>
-          <li>The student tries again and asks for a regrade.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> engineering already works this way: prototypes fail, get tested and get redesigned.</div>
-      </article>
-
-      <article class="rt-card">
-        <h3>Mini-Compendium</h3>
-        <span class="rt-badge draft">Draft</span>
-        <p class="rt-tag">Each unit's words, in a booklet students make themselves.</p>
-        <ol>
-          <li>Start of a unit: fold one sheet into an eight-page booklet.</li>
-          <li>Each new word gets a page: the word, its meaning in your own words, and a sketch.</li>
-          <li>End of class: say one page back to a partner without looking.</li>
-          <li>On build days, "check your booklet" comes before "ask the teacher."</li>
-          <li>End of unit: into the folder or the portfolio.</li>
-        </ol>
-        <div class="rt-meta"><b>Why:</b> own words, said back from memory, stick better than a copied definition.<br><b>Tip:</b> start with three words, not eight.</div>
-      </article>
-    </div>
-  </section>
+  <nav class="rt-key" id="rt-key"></nav>
+  <div id="rt-groups"></div>
 </div>
 
+<script src="routines-data.js?v=202612181130"></script>
+<script>
+(function () {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const key = document.getElementById('rt-key'), out = document.getElementById('rt-groups');
+  ROUTINE_GROUPS.forEach(g => {
+    const list = ROUTINES.filter(r => r.group === g.id);
+    key.insertAdjacentHTML('beforeend', `<a href="#${g.id}" style="--accent:${g.color}">${esc(g.name)}</a>`);
+    const cards = list.map((r, i) => `
+      <a class="rt-card" href="routine.html?r=${r.slug}">
+        <h3>${g.superRoutine ? `<span class="rt-n">${i + 1}</span> ` : ''}${esc(r.title)}</h3>
+        <p class="rt-tag">${esc(r.tagline.replace(/^A routine for /, '').replace(/^./, c => c.toUpperCase()))}</p>
+        <ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        <div class="rt-meta"><b>When:</b> ${esc(r.application)}${r.grading ? `<br><b>Grading:</b> ${esc(r.grading)}` : ''}</div>
+        <span class="rt-more">Full routine &rarr;</span>
+      </a>`).join('');
+    out.insertAdjacentHTML('beforeend', `
+      <section class="rt-group" id="${g.id}" style="--accent:${g.color}">
+        <div class="rt-group-head">
+          <h2>${esc(g.name)}</h2>${g.superRoutine ? `<span class="rt-super">Super routine &middot; ${list.length} parts</span>` : ''}
+          <p>${esc(g.blurb)}</p>
+          ${g.superRoutine ? `<div class="rt-order">${list.map(r => esc(r.title)).join(' &rarr; ')}</div>` : ''}
+        </div>
+        <div class="rt-grid">${cards}</div>
+      </section>`);
+  });
+})();
+</script>
 <script src="script.js?v=202612172007"></script>
 </body>
 </html>
