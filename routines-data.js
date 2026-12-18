@@ -442,7 +442,7 @@ window.ROUTINES = [
     application: 'Work time, for invited students who are caught up and want more; also at home.',
     launch: [
       'Every Extra Robotics doc is written to be finished alone: each step says what to open, click, type or build, and each challenge has its answer.',
-      'Keep it separate from the class: it is a different Classroom, so regular students aren\'t buried in extra material.'
+      'Keep it separate from the class: it is a different Classroom, so regular students aren\'t buried in extra material. It is separate from VEX club too.'
     ],
     grading: 'Not graded. A lesson the student has shown the teacher in person earns Kickboard points.',
     related: ['finishing-early'] },
