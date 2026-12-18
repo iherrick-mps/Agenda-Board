@@ -11,6 +11,8 @@ window.ROUTINE_GROUPS = [
     blurb: 'The same rhythm every week: one deadline, one bank of time, one Friday reflection.' },
   { id: 'email', name: 'Email', color: 'var(--c-connect)',
     blurb: 'From semester 2, everything between students and the teacher runs by email. Set up in week one, then used every week.' },
+  { id: 'early', name: 'When the work is done', color: 'var(--c-deliverable)',
+    blurb: 'What a student does once today\'s work is finished and turned in: earn points back first, then go further.' },
   { id: 'learning', name: 'Feedback', color: 'var(--c-standard)',
     blurb: 'How work that isn\'t there yet turns into a next step.' }
 ];
@@ -364,6 +366,42 @@ window.ROUTINES = [
       'A fixed subject line ("Regrade Request: assignment name") lets one inbox filter gather every request for grading day.'
     ],
     related: ['email-setup', 'not-yet'] },
+
+  // ---------------- WHEN THE WORK IS DONE ----------------
+  { slug: 'finishing-early', group: 'early', title: 'Finishing Classwork Early',
+    tagline: 'A routine for knowing exactly what to do next when the work is done.',
+    intro: 'A student who has finished and turned in the day\'s work never has to ask "what now?". There is a fixed order: Future Engineer first, because it can earn points back, then something from the Early Finisher Options.',
+    steps: [
+      'Turn in today\'s work first.',
+      'Do a Future Engineer task: the optional challenge on any assignment. It can earn points back on an earlier assignment, such as a missed exit ticket.',
+      'Finished that too? Open the Early Finisher Options document (the red "Did you finish early?" box on Class Links) and pick one.',
+      'Keep at it until the teacher calls the class back for the exit ticket or clean-up.'
+    ],
+    purpose: 'Early finishers stay busy with something worth doing, and the first thing they do is repair their own grade. Nobody sits idle or distracts the students still working.',
+    application: 'Any work time, in every period, once a student\'s work is turned in.',
+    launch: [
+      'Each assignment has its Future Engineer options at the bottom, each with clear success guidelines, so students can start without asking.',
+      'Put the Early Finisher Options link somewhere bright and permanent; on Class Links it is the first thing on the page.',
+      'Students who want much more than this have their own routine: Extra Robotics.'
+    ],
+    related: ['extra-robotics', 'emailed-requests', 'help-queue'] },
+
+  { slug: 'extra-robotics', group: 'early', title: 'Extra Robotics',
+    tagline: 'A routine for students who want to go far beyond the class.',
+    intro: 'Extra Robotics is a separate, self-paced Google Classroom for over-achievers. It holds stand-alone lessons a student can work through with no teacher help: circuits with batteries and LEDs, digital logic, game design, 3D modeling, bridges, simple machines and more.',
+    steps: [
+      'Finish and turn in today\'s work, and do a Future Engineer task.',
+      'Open the Extra Robotics class and pick up where you left off.',
+      'Each lesson stands alone: follow its steps, and check your work against the answers in the doc.',
+      'Ask for help through the Help Queue only when the doc can\'t answer it.'
+    ],
+    purpose: 'Students who are ahead get somewhere real to go, at their own pace, without the teacher having to plan an extra lesson for them.',
+    application: 'Work time, for students who are caught up and want more; also at home.',
+    launch: [
+      'Every Extra Robotics doc is written to be finished alone: each step says what to open, click, type or build, and each challenge has its answer.',
+      'Keep it separate from the class: it is a different Classroom, so regular students aren\'t buried in extra material.'
+    ],
+    related: ['finishing-early'] },
 
   // ---------------- FEEDBACK ----------------
   { slug: 'not-yet', group: 'learning', title: 'Not Yet',
