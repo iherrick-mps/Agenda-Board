@@ -191,6 +191,25 @@ window.ROUTINES = [
     ],
     related: ['door-greeting'] },
 
+  { slug: 'restroom', group: 'during', title: 'Restroom and Water Breaks',
+    tagline: 'A routine for leaving the room without leaving the lesson behind.',
+    intro: 'Leaving the room follows the school\'s own convention: every trip out gets an electronic hall pass, only a few students are ever out at once, and every pass has a time limit.',
+    steps: [
+      'Make an e-hall pass before you leave the room.',
+      'No more than 2 students may be out of the room at once, for any reason.',
+      'Friends may not be out at the same time.',
+      'You have 3 minutes; up to 6 minutes in special circumstances.',
+      'Over 6 minutes is not allowed and is logged in the school\'s behavior tracking system (Kickboard).'
+    ],
+    purpose: 'Students can always take care of themselves, while the room never empties out and the hallway never turns into a meeting place. Because it is the school\'s system, the same rules hold in every classroom.',
+    application: 'Any time during class, in every period, for the restroom, water or any other reason to leave the room.',
+    launch: [
+      'Check the e-hall pass screen before approving a new pass: two students already out means wait.',
+      'Keep the pairing rule simple: if two friends ask in a row, the second waits until the first is back.',
+      'Log an over-6-minute pass the same way every time, so it never feels personal.'
+    ],
+    related: ['help-queue', 'agenda-board'] },
+
   // ---------------- ENDING CLASS ----------------
   { slug: 'exit-ticket', group: 'end', title: 'Exit Ticket',
     tagline: 'A routine for finding out what stuck today.',
