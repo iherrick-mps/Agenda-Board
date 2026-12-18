@@ -440,6 +440,7 @@ window.ROUTINES = [
       'Every Extra Robotics doc is written to be finished alone: each step says what to open, click, type or build, and each challenge has its answer.',
       'Keep it separate from the class: it is a different Classroom, so regular students aren\'t buried in extra material.'
     ],
+    grading: 'Not graded. Finished Extra Robotics lessons earn Kickboard points.',
     related: ['finishing-early'] },
 
   // ---------------- FEEDBACK ----------------
