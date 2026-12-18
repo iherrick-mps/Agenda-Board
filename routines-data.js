@@ -212,25 +212,41 @@ window.ROUTINES = [
     ],
     related: ['help-queue', 'agenda-board'] },
 
-  { slug: 'materials', group: 'during', title: 'Materials: Kits and Chromebooks',
-    tagline: 'A routine for getting kits and Chromebooks out and back without losing parts.',
-    intro: 'Every VEX kit and Chromebook has a number and a home. One student per group gets the group\'s kit, and nothing goes back on the shelf until it has been checked.',
+  { slug: 'chromebooks', group: 'during', title: 'Chromebooks',
+    tagline: 'A routine for one cart of Chromebooks shared by every class.',
+    intro: 'The room has one cart of Chromebooks, numbered 1 to 36. Students are numbered too, not tables: each student\'s number is the Chromebook they use and are responsible for, in every class.',
     steps: [
-      'The board says which materials today needs. If it doesn\'t list a kit, the kits stay on the shelf.',
-      'One student per group (whoever has the first role in Group Roles that day) gets the group\'s numbered kit.',
-      'Everyone takes the Chromebook with their number from the cart and logs in to their own account.',
-      'Use only your group\'s kit. Need a part it doesn\'t have? Ask the teacher; never take one from another group\'s kit.',
-      'At clean-up, parts go back in the kit\'s bins, the USB cable is coiled, and the robot is stored the way the board says.',
-      'Chromebooks go back in their numbered slot, plugged in. The kit carrier shows the teacher the closed kit before putting it away.'
+      'At the start of each semester, every student in a class gets a number, in alphabetical order.',
+      'Your number is your Chromebook. Use that one every day, and tell the teacher straight away if something is wrong with it.',
+      'One class (in this room, 8th grade) takes the Chromebooks out of the cart and puts them on the tables.',
+      'At the end of each class, leave your Chromebook on the table for the next class.',
+      'The last class of the day puts every Chromebook back in the cart, in its numbered slot.'
     ],
-    purpose: 'Kits only stay complete if every group returns its own kit, checked, every day. Numbers turn a missing part or a dead Chromebook into one question with one answer: which group, which number.',
-    application: 'Any class or club session that uses VEX kits or Chromebooks, at the start of work time and at clean-up.',
+    purpose: 'A number on a student is something they carry with them; a number on a table gets peeled off or ignored. If a Chromebook is damaged or missing, its number says who used it, in which class.',
+    application: 'Every class, every day. Numbers are reset at the start of each semester.',
     launch: [
-      'Tape a parts list inside each kit lid, so the check at the end takes seconds and students can do it themselves.',
-      'Check one kit at random each day rather than every kit; students keep all of them complete when any one might be looked at.',
-      'A Chromebook left unplugged is a dead Chromebook tomorrow: make "plugged in" part of what the teacher checks before dismissal.'
+      'Number students, not tables: labels and stickers on tables don\'t last.',
+      'Keep each class\'s number list where you can see it, so a problem with Chromebook 14 points to one student per period.',
+      'Make plugging in part of putting the cart away, so every Chromebook starts the next day charged.'
     ],
-    related: ['group-roles', 'clean-up', 'table-dismissal'] },
+    related: ['kit-boxes', 'clean-up'] },
+
+  { slug: 'kit-boxes', group: 'during', title: 'Kit Boxes',
+    tagline: 'A routine for hands-on materials that all come back.',
+    intro: 'Hands-on materials live in kit boxes. The teacher hands out one box per student whenever the class builds, and the box lists every part inside, so it can be checked when it comes back.',
+    steps: [
+      'On a building day, the teacher hands each student a kit box.',
+      'Use only the parts in your own box.',
+      'Before you hand it back, check your box against the parts list on it.',
+      'Hand the box to the teacher, who checks it against the same list.'
+    ],
+    purpose: 'Loose shared materials go missing. A box per student with its parts list on the outside makes a missing part visible at the moment it goes missing, and makes each student responsible for one complete kit.',
+    application: 'Any lesson where students build or work with their hands.',
+    launch: [
+      'Print the parts list on the box itself, not on a separate sheet that can get lost.',
+      'Collect the boxes before clean-up starts, so there is time to check them.'
+    ],
+    related: ['chromebooks', 'clean-up'] },
 
   // ---------------- ENDING CLASS ----------------
   { slug: 'exit-ticket', group: 'end', title: 'Exit Ticket',
@@ -263,7 +279,7 @@ window.ROUTINES = [
     launch: [
       'Start it 7 minutes before the bell in a regular class and 10 minutes before the end of a build-heavy club, which has more to put away.'
     ],
-    related: ['table-dismissal', 'exit-ticket', 'materials'] },
+    related: ['table-dismissal', 'exit-ticket', 'chromebooks', 'kit-boxes'] },
 
   { slug: 'table-dismissal', group: 'end', title: 'Table-by-Table Dismissal',
     tagline: 'A routine for getting bags back without a rush to the door.',
