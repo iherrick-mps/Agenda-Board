@@ -212,6 +212,26 @@ window.ROUTINES = [
     ],
     related: ['help-queue', 'agenda-board'] },
 
+  { slug: 'materials', group: 'during', title: 'Materials: Kits and Chromebooks',
+    tagline: 'A routine for getting kits and Chromebooks out and back without losing parts.',
+    intro: 'Every VEX kit and Chromebook has a number and a home. One student per group gets the group\'s kit, and nothing goes back on the shelf until it has been checked.',
+    steps: [
+      'The board says which materials today needs. If it doesn\'t list a kit, the kits stay on the shelf.',
+      'One student per group (whoever has the first role in Group Roles that day) gets the group\'s numbered kit.',
+      'Everyone takes the Chromebook with their number from the cart and logs in to their own account.',
+      'Use only your group\'s kit. Need a part it doesn\'t have? Ask the teacher; never take one from another group\'s kit.',
+      'At clean-up, parts go back in the kit\'s bins, the USB cable is coiled, and the robot is stored the way the board says.',
+      'Chromebooks go back in their numbered slot, plugged in. The kit carrier shows the teacher the closed kit before putting it away.'
+    ],
+    purpose: 'Kits only stay complete if every group returns its own kit, checked, every day. Numbers turn a missing part or a dead Chromebook into one question with one answer: which group, which number.',
+    application: 'Any class or club session that uses VEX kits or Chromebooks, at the start of work time and at clean-up.',
+    launch: [
+      'Tape a parts list inside each kit lid, so the check at the end takes seconds and students can do it themselves.',
+      'Check one kit at random each day rather than every kit; students keep all of them complete when any one might be looked at.',
+      'A Chromebook left unplugged is a dead Chromebook tomorrow: make "plugged in" part of what the teacher checks before dismissal.'
+    ],
+    related: ['group-roles', 'clean-up', 'table-dismissal'] },
+
   // ---------------- ENDING CLASS ----------------
   { slug: 'exit-ticket', group: 'end', title: 'Exit Ticket',
     tagline: 'A routine for finding out what stuck today.',
@@ -243,7 +263,7 @@ window.ROUTINES = [
     launch: [
       'Start it 7 minutes before the bell in a regular class and 10 minutes before the end of a build-heavy club, which has more to put away.'
     ],
-    related: ['table-dismissal', 'exit-ticket'] },
+    related: ['table-dismissal', 'exit-ticket', 'materials'] },
 
   { slug: 'table-dismissal', group: 'end', title: 'Table-by-Table Dismissal',
     tagline: 'A routine for getting bags back without a rush to the door.',
